@@ -256,6 +256,9 @@ function drawGlobe(){
   ctx.stroke();
  }
  ctx.globalAlpha=1;
+ const shade=ctx.createRadialGradient(cx-R*.15,cy-R*.22,R*.2,cx,cy,R);
+ shade.addColorStop(.55,'#001b3522');shade.addColorStop(1,'#000b1d88');
+ ctx.fillStyle=shade;ctx.fillRect(cx-R,cy-R,R*2,R*2);
  if(state.nation && state.president && state.ownedTiles.length){
   const capital=tiles.find(t=>t.id===state.ownedTiles[0]);
   if(capital){const anchor=project(capital.lon,capital.lat,w,h);if(anchor.z>0){
@@ -264,9 +267,6 @@ function drawGlobe(){
    ctx.fillStyle='#06182df2';ctx.strokeStyle=state.nationColor;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x-width/2,y-22,width,44,9);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(label,x,y-9);ctx.font='500 10px system-ui';ctx.fillStyle='#c8def4';ctx.fillText(sub,x,y+9);ctx.restore();
   }}
  }
- const shade=ctx.createRadialGradient(cx-R*.15,cy-R*.22,R*.2,cx,cy,R);
- shade.addColorStop(.55,'#001b3522');shade.addColorStop(1,'#000b1d88');
- ctx.fillStyle=shade;ctx.fillRect(cx-R,cy-R,R*2,R*2);
  ctx.restore();
  // obrys atmosfery
  ctx.strokeStyle='#78d5ff88';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
