@@ -237,7 +237,7 @@ function drawGlobe(){
  for(const item of visible){
   const t=item.t,p=item.p;
   const key=t.id,owned=state.ownedTiles.includes(key),selected=key===selectedTile;
-  const size=Math.max(2.2,Math.min(5.2,R*.017));
+  const size=3.8; // około 1 mm na typowym ekranie telefonu (w pikselach CSS)
   ctx.fillStyle=owned?'#37e49a':(selected?'#ffd66e':'#8cae9e');
   ctx.globalAlpha=.5+p.z*.5;
   ctx.fillRect(p.x-size/2,p.y-size/2,size,size);
