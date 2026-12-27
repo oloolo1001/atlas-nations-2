@@ -126,7 +126,7 @@ const state={
  answered:Array.isArray(previous.answered)?previous.answered:[]
 };
 let selectedTile=0,current=0,done=false,zoom=1,rotation=0,tilt=0,dragging=false,lastX=0,lastY=0;
-const TILE_PRICE=100000, TILE_COUNT=1400;
+const TILE_PRICE=100000, TILE_COUNT=350;
 function persist(){localStorage.setItem('atlasNations2v4',JSON.stringify(state));render();drawGlobe();updateTilePanel()}
 function money(){return state.money.toLocaleString('pl-PL')+' $'}
 function render(){
@@ -237,12 +237,12 @@ function drawGlobe(){
  for(const item of visible){
   const t=item.t,p=item.p;
   const key=t.id,owned=state.ownedTiles.includes(key),selected=key===selectedTile;
-  const size=10; // rozmiar kafelków dopasowany do zrzutu oryginalnego Atlasu
+  const size=20; // większe kafelki; mniejsza liczba pól zostawia odstępy
   ctx.fillStyle=owned?'#37e49a':(selected?'#ffd66e':'#8cae9e');
   ctx.globalAlpha=.5+p.z*.5;
   ctx.fillRect(p.x-size/2,p.y-size/2,size,size);
   ctx.strokeStyle=selected?'#fff4c2':(owned?'#c4ffe1':'#d7e8e4');
-  ctx.lineWidth=selected?1.8:.55;ctx.strokeRect(p.x-size/2,p.y-size/2,size,size);
+  ctx.lineWidth=selected?2:1.2;ctx.strokeRect(p.x-size/2,p.y-size/2,size,size);
  }
  ctx.globalAlpha=1;
  const shade=ctx.createRadialGradient(cx-R*.15,cy-R*.22,R*.2,cx,cy,R);
