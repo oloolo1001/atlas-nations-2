@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07172c">
+<title>Atlas Nations 2</title>
+<style>
+:root{--bg:#061326;--panel:#0b203b;--panel2:#102b4b;--line:#1d4975;--blue:#168cff;--gold:#f3bd45;--text:#eef6ff;--muted:#a9bfd8;--green:#4bd18b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174b7b 0,#07172c 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);background:#07182deF;position:sticky;top:0;z-index:5}
+.logo{font-size:30px}.brand{min-width:190px}.brand h1{font-size:22px;margin:0;color:#ffe09a;letter-spacing:1px}.brand small{color:#d5e5f8}
+.stats{display:flex;gap:8px;margin-left:auto}.stat{background:#0b2340;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:120px}.stat b{display:block;color:var(--gold);font-size:16px}.stat small{color:var(--muted)}
+nav{display:flex;gap:8px;padding:10px 14px;background:#081a31;border-bottom:1px solid var(--line);overflow:auto}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:9px;background:#102b4b;color:var(--text);padding:10px 13px}
+button:hover{border-color:var(--blue);background:#123a64}button.active{background:#075cb0;border-color:#39a0ff;box-shadow:0 0 14px #168cff55}
+main{display:grid;grid-template-columns:190px minmax(0,1fr) 260px;gap:12px;padding:12px;max-width:1500px;margin:auto}
+aside,.panel{background:linear-gradient(145deg,#0d2542,#091a31);border:1px solid var(--line);border-radius:12px;padding:13px}
+.sidebtn{display:block;width:100%;text-align:left;margin-bottom:7px}.sidebtn span{margin-right:8px}
+.promo{margin-top:20px;text-align:center;color:#ffdc8a;border:1px solid #80632c;padding:14px;border-radius:10px}
+h2{font-size:17px;margin:0 0 12px;color:#d9ecff}h3{font-size:15px;margin:0 0 8px}
+.mapbox{min-height:360px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#0c4770,#05213c 65%,#04172b);border-radius:12px;border:1px solid #2872aa}
+.mapbox svg{width:100%;height:100%;min-height:360px;display:block}
+.land{stroke:#d9eaff;stroke-width:2;cursor:pointer;transition:.15s}.land:hover{stroke:#fff;stroke-width:4;filter:brightness(1.25)}
+.maptools{position:absolute;left:12px;bottom:12px;display:grid;gap:6px}.maptools button{padding:7px 12px}
+.mapnote{position:absolute;right:12px;top:12px;background:#06182dcc;padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.country{display:flex;align-items:center;gap:12px}.flag{font-size:38px}.muted{color:var(--muted)}.gold{color:var(--gold)}.good{color:var(--green)}
+.quiz button{width:100%;margin:4px 0;text-align:left}.quiz button.correct{border-color:var(--green);background:#10442f}.quiz button.wrong{border-color:#e56b6b;background:#4a2028}
+.hidden{display:none!important}.page{grid-column:1/-1}.big{font-size:25px;color:var(--gold);font-weight:700}
+input{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#06172b;color:white;margin:5px 0 10px}
+footer{text-align:center;color:#8099b6;padding:20px;font-size:12px}
+@media(max-width:900px){main{grid-template-columns:1fr}.left{display:none}.stats .stat:nth-child(2){display:none}.columns{grid-template-columns:1fr}.brand h1{font-size:18px}.stats{gap:4px}.stat{min-width:auto;padding:6px}.stat small{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🌐</div><div class="brand"><h1>ATLAS NATIONS 2</h1><small>Wiedza tworzy imperia</small></div>
+ <div class="stats"><div class="stat"><small>💰 Skarbiec</small><b id="money">250 000 $</b></div><div class="stat"><small>🗺️ Terytoria</small><b id="territories">1 państwo</b></div><div class="stat"><small>🏆 Dzienny quiz</small><b id="daily">0 / 1</b></div></div>
+</header>
+<nav>
+ <button class="active" data-page="map">🏠 Mapa i quiz</button><button data-page="nation">🚩 Moje państwo</button><button data-page="wars">⚔️ Wojny</button><button data-page="loans">🏦 Pożyczki</button><button data-page="ranking">⭐ Ranking</button>
+</nav>
+<main>
+<aside class="left">
+ <button class="sidebtn active" data-page="map"><span>🌍</span>Mapa i quiz</button>
+ <button class="sidebtn" data-page="nation"><span>🚩</span>Moje państwo</button>
+ <button class="sidebtn" data-page="diplomacy"><span>🤝</span>Dyplomacja</button>
+ <button class="sidebtn" data-page="wars"><span>⚔️</span>Wojny</button>
+ <button class="sidebtn" data-page="loans"><span>💰</span>Ekonomia</button>
+ <button class="sidebtn" data-page="ranking"><span>🏆</span>Rankingi</button>
+ <div class="promo">👑<br><b>Rozwijaj swoje państwo</b><p>Zdobywaj wiedzę i buduj imperium!</p></div>
+</aside>
+<section id="mapPage">
+ <div class="mapbox">
+  <div class="mapnote">MAPA ŚWIATA • wersja demonstracyjna</div>
+  <svg viewBox="0 0 900 440" role="img" aria-label="Schematyczna mapa świata">
+   <path d="M75 100 L130 55 215 65 250 110 225 160 185 178 165 235 125 215 105 165 70 145Z" fill="#168cff" class="land" data-country="Kanada"/>
+   <path d="M175 235 L220 225 255 250 240 305 215 360 190 325 180 280Z" fill="#e0b33c" class="land" data-country="Meksyk"/>
+   <path d="M300 265 L345 250 390 275 405 330 380 395 350 370 330 320Z" fill="#39a86c" class="land" data-country="Brazylia"/>
+   <path d="M420 105 L460 75 510 85 535 115 510 145 475 140 455 165 425 145Z" fill="#d9c7a2" class="land" data-country="Europa"/>
+   <path d="M445 165 L500 155 535 190 520 260 480 315 450 275 430 220Z" fill="#e0a33c" class="land" data-country="Afryka"/>
+   <path d="M520 95 L610 55 750 80 825 130 790 185 720 190 675 160 615 175 555 145Z" fill="#45a95f" class="land" data-country="Azja"/>
+   <path d="M700 250 L760 240 800 270 785 320 735 330 700 295Z" fill="#e3c04b" class="land" data-country="Australia"/>
+   <path d="M390 60 L430 35 465 50 450 85 415 90Z" fill="#b9c9d8" class="land" data-country="Grenlandia"/>
+   <path d="M0 0H900V440H0Z" fill="none" stroke="#1b5b88" stroke-width="1"/>
+  </svg>
+  <div class="maptools"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="resetMap">◎</button></div>
+ </div>
+ <div class="columns">
+  <div class="panel"><h2>🌐 Globus 3D</h2><div style="font-size:76px;text-align:center">🌍</div><p class="muted">Podgląd symboliczny. Obracany globus 3D zostanie dodany w kolejnej wersji.</p></div>
+  <div class="panel"><h2>📊 Statystyki państwa</h2><p>Państwo: <b id="nationName">Polska</b></p><p>Stolica: Warszawa</p><p>Skarbiec: <b id="money2">250 000 $</b></p><p>Terytoria: <b id="territories2">1</b></p></div>
+ </div>
+</section>
+<section id="otherPage" class="panel page hidden"></section>
+<aside>
+ <div class="panel" style="margin-bottom:12px"><h2>🚩 Wybrane terytorium</h2><div class="country"><div class="flag" id="countryFlag">🇵🇱</div><div><b id="countryName">Polska</b><div class="muted">Stolica: Warszawa</div><div class="muted">Status: <span class="good">Twoje państwo</span></div></div></div></div>
+ <div class="panel quiz"><h2>⭐ Quiz geograficzny</h2><p id="question">Jakie państwo ma stolicę w Ankarze?</p><button data-answer="Grecja">Grecja</button><button data-answer="Turcja">Turcja</button><button data-answer="Włochy">Włochy</button><button data-answer="Hiszpania">Hiszpania</button><p id="quizResult" class="muted">Poprawna odpowiedź daje 25 000 $.</p></div>
+</aside>
+</main>
+<footer>Atlas Nations 2 • Prywatny prototyp • Postęp zapisuje się lokalnie w tej przeglądarce.</footer>
+<script>
+const state=JSON.parse(localStorage.getItem('atlasNations2')||'{"money":250000,"territories":["Polska"],"daily":false,"nation":"Polska"}');
+function save(){localStorage.setItem('atlasNations2',JSON.stringify(state));render()}
+function render(){document.querySelector('#money').textContent=state.money.toLocaleString('pl-PL')+' $';document.querySelector('#money2').textContent=state.money.toLocaleString('pl-PL')+' $';document.querySelector('#territories').textContent=state.territories.length+' państwo/a';document.querySelector('#territories2').textContent=state.territories.length;document.querySelector('#daily').textContent=state.daily?'1 / 1':'0 / 1';document.querySelector('#nationName').textContent=state.nation}
+render();
+function show(page){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.toggle('hidden',page!=='map');let box=document.querySelector('#otherPage');box.classList.toggle('hidden',page==='map');const content={
+nation:`<h2>🚩 Moje państwo</h2><p>Nazwa państwa</p><input id="newNation" value="${state.nation}" maxlength="24"><button id="saveNation">Zapisz nazwę</button><p class="muted">Twoja stolica: Warszawa • Twoje terytoria: ${state.territories.join(', ')}</p>`,
+wars:`<h2>⚔️ Wojny</h2><p>W tej wersji demonstracyjnej nie ma jeszcze przeciwników online.</p><button disabled>Wypowiedz wojnę (wymaga multiplayera)</button>`,
+loans:`<h2>🏦 Pożyczki i skarbiec</h2><p>Stan skarbca: <span class="big">${state.money.toLocaleString('pl-PL')} $</span></p><p>Pożyczki online będą dostępne po podłączeniu serwera.</p>`,
+ranking:`<h2>⭐ Ranking państw</h2><ol><li>${state.nation} — ${state.money.toLocaleString('pl-PL')} $</li><li>Królestwo Północy — dane przykładowe</li><li>Republika Zachodu — dane przykładowe</li></ol><p class="muted">To lokalny podgląd, nie ranking prawdziwych graczy.</p>`,
+diplomacy:`<h2>🤝 Dyplomacja</h2><p>Sojusze i traktaty będą działać po uruchomieniu wspólnego serwera.</p>`
+};box.innerHTML=content[page]||content.nation;const saveBtn=document.querySelector('#saveNation');if(saveBtn)saveBtn.onclick=()=>{const v=document.querySelector('#newNation').value.trim();if(v){state.nation=v;save();show('nation')}}}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+document.querySelectorAll('[data-country]').forEach(p=>p.addEventListener('click',()=>{document.querySelector('#countryName').textContent=p.dataset.country;document.querySelector('#countryFlag').textContent='🌐';document.querySelector('#quizResult').textContent='Wybrano: '+p.dataset.country+'. Odpowiedz na quiz, aby zdobywać terytoria.'}));
+document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{const result=document.querySelector('#quizResult');if(state.daily){result.textContent='Dzisiejszy quiz został już rozwiązany.';return}if(b.dataset.answer==='Turcja'){state.money+=25000;state.daily=true;b.classList.add('correct');result.textContent='Dobrze! +25 000 $';save()}else{b.classList.add('wrong');result.textContent='Nie tym razem. Spróbuj ponownie!'}}));
+let zoom=1;const svg=document.querySelector('.mapbox svg');function setZoom(){svg.style.transform=`scale(${zoom})`;svg.style.transformOrigin='center'}document.querySelector('#zoomIn').onclick=()=>{zoom=Math.min(1.5,zoom+.1);setZoom()};document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.8,zoom-.1);setZoom()};document.querySelector('#resetMap').onclick=()=>{zoom=1;setZoom()};
+</script>
+</body></html>
