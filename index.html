@@ -126,7 +126,7 @@ const state={
  answered:Array.isArray(previous.answered)?previous.answered:[]
 };
 let selectedTile=0,current=0,done=false,zoom=1,rotation=0,tilt=0,dragging=false,lastX=0,lastY=0;
-const TILE_PRICE=100000, TILE_COUNT=350;
+const TILE_PRICE=100000;
 function persist(){localStorage.setItem('atlasNations2v4',JSON.stringify(state));render();drawGlobe();updateTilePanel()}
 function money(){return state.money.toLocaleString('pl-PL')+' $'}
 function render(){
@@ -195,9 +195,10 @@ function insidePoly(lon,lat,poly){
 }
 function onLand(lon,lat){return landPolygons.some(p=>insidePoly(lon,lat,p))}
 const candidates=[];
-for(let lat=82;lat>=-58;lat-=1.1)for(let lon=-178;lon<=178;lon+=1.15){
+for(let lat=82;lat>=-58;lat-=4.5)for(let lon=-178;lon<=178;lon+=4.5){
  if(onLand(lon,lat))candidates.push({lon,lat});
 }
+const TILE_COUNT=Math.min(700,candidates.length);
 const tiles=[];
 for(let i=0;i<TILE_COUNT;i++){
  const idx=Math.floor(i*(candidates.length-1)/(TILE_COUNT-1));
@@ -237,12 +238,20 @@ function drawGlobe(){
  for(const item of visible){
   const t=item.t,p=item.p;
   const key=t.id,owned=state.ownedTiles.includes(key),selected=key===selectedTile;
-  const size=20; // większe kafelki; mniejsza liczba pól zostawia odstępy
-  ctx.fillStyle=owned?'#37e49a':(selected?'#ffd66e':'#8cae9e');
-  ctx.globalAlpha=.5+p.z*.5;
-  ctx.fillRect(p.x-size/2,p.y-size/2,size,size);
-  ctx.strokeStyle=selected?'#fff4c2':(owned?'#c4ffe1':'#d7e8e4');
-  ctx.lineWidth=selected?2:1.2;ctx.strokeRect(p.x-size/2,p.y-size/2,size,size);
+  const half=1.55; // osobne kwadratowe pola, oddzielone przerwami
+  const corners=[
+   project(t.lon-half,t.lat-half,w,h),
+   project(t.lon+half,t.lat-half,w,h),
+   project(t.lon+half,t.lat+half,w,h),
+   project(t.lon-half,t.lat+half,w,h)
+  ];
+  ctx.beginPath();corners.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();
+  ctx.globalAlpha=.96;
+  ctx.fillStyle=owned?'#28d99a':(selected?'#ffd166':'#b8d5cc');
+  ctx.fill();
+  ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':'#102b3b');
+  ctx.lineWidth=selected?2.2:1.6;
+  ctx.stroke();
  }
  ctx.globalAlpha=1;
  const shade=ctx.createRadialGradient(cx-R*.15,cy-R*.22,R*.2,cx,cy,R);
