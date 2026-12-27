@@ -170,5 +170,5 @@ document.querySelector('#buyTile').addEventListener('click',()=>{
 });
 
 const svg=document.querySelector('.mapbox svg');function setZoom(){svg.style.transform='scale('+zoom+')';svg.style.transformOrigin='center'}document.querySelector('#zoomIn').onclick=()=>{zoom=Math.min(1.5,zoom+.1);setZoom()};document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.8,zoom-.1);setZoom()};document.querySelector('#resetMap').onclick=()=>{zoom=1;setZoom()};
-render();pickQuestion();
+render();drawTiles();updateTilePanel();pickQuestion();
 </script></body></html>
