@@ -1,99 +1,134 @@
 <!doctype html>
-<html lang="pl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07172c">
-<title>Atlas Nations 2</title>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07172c"><title>Atlas Nations 2</title>
 <style>
-:root{--bg:#061326;--panel:#0b203b;--panel2:#102b4b;--line:#1d4975;--blue:#168cff;--gold:#f3bd45;--text:#eef6ff;--muted:#a9bfd8;--green:#4bd18b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174b7b 0,#07172c 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial}
-header{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);background:#07182deF;position:sticky;top:0;z-index:5}
-.logo{font-size:30px}.brand{min-width:190px}.brand h1{font-size:22px;margin:0;color:#ffe09a;letter-spacing:1px}.brand small{color:#d5e5f8}
-.stats{display:flex;gap:8px;margin-left:auto}.stat{background:#0b2340;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:120px}.stat b{display:block;color:var(--gold);font-size:16px}.stat small{color:var(--muted)}
-nav{display:flex;gap:8px;padding:10px 14px;background:#081a31;border-bottom:1px solid var(--line);overflow:auto}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:9px;background:#102b4b;color:var(--text);padding:10px 13px}
-button:hover{border-color:var(--blue);background:#123a64}button.active{background:#075cb0;border-color:#39a0ff;box-shadow:0 0 14px #168cff55}
-main{display:grid;grid-template-columns:190px minmax(0,1fr) 260px;gap:12px;padding:12px;max-width:1500px;margin:auto}
-aside,.panel{background:linear-gradient(145deg,#0d2542,#091a31);border:1px solid var(--line);border-radius:12px;padding:13px}
-.sidebtn{display:block;width:100%;text-align:left;margin-bottom:7px}.sidebtn span{margin-right:8px}
-.promo{margin-top:20px;text-align:center;color:#ffdc8a;border:1px solid #80632c;padding:14px;border-radius:10px}
-h2{font-size:17px;margin:0 0 12px;color:#d9ecff}h3{font-size:15px;margin:0 0 8px}
-.mapbox{min-height:360px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#0c4770,#05213c 65%,#04172b);border-radius:12px;border:1px solid #2872aa}
-.mapbox svg{width:100%;height:100%;min-height:360px;display:block}
-.land{stroke:#d9eaff;stroke-width:2;cursor:pointer;transition:.15s}.land:hover{stroke:#fff;stroke-width:4;filter:brightness(1.25)}
-.maptools{position:absolute;left:12px;bottom:12px;display:grid;gap:6px}.maptools button{padding:7px 12px}
-.mapnote{position:absolute;right:12px;top:12px;background:#06182dcc;padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
-.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.country{display:flex;align-items:center;gap:12px}.flag{font-size:38px}.muted{color:var(--muted)}.gold{color:var(--gold)}.good{color:var(--green)}
-.quiz button{width:100%;margin:4px 0;text-align:left}.quiz button.correct{border-color:var(--green);background:#10442f}.quiz button.wrong{border-color:#e56b6b;background:#4a2028}
-.hidden{display:none!important}.page{grid-column:1/-1}.big{font-size:25px;color:var(--gold);font-weight:700}
-input{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#06172b;color:white;margin:5px 0 10px}
-footer{text-align:center;color:#8099b6;padding:20px;font-size:12px}
-@media(max-width:900px){main{grid-template-columns:1fr}.left{display:none}.stats .stat:nth-child(2){display:none}.columns{grid-template-columns:1fr}.brand h1{font-size:18px}.stats{gap:4px}.stat{min-width:auto;padding:6px}.stat small{font-size:10px}}
-</style>
-</head>
-<body>
-<header>
- <div class="logo">🌐</div><div class="brand"><h1>ATLAS NATIONS 2</h1><small>Wiedza tworzy imperia</small></div>
- <div class="stats"><div class="stat"><small>💰 Skarbiec</small><b id="money">250 000 $</b></div><div class="stat"><small>🗺️ Terytoria</small><b id="territories">1 państwo</b></div><div class="stat"><small>🏆 Dzienny quiz</small><b id="daily">0 / 1</b></div></div>
-</header>
-<nav>
- <button class="active" data-page="map">🏠 Mapa i quiz</button><button data-page="nation">🚩 Moje państwo</button><button data-page="wars">⚔️ Wojny</button><button data-page="loans">🏦 Pożyczki</button><button data-page="ranking">⭐ Ranking</button>
-</nav>
-<main>
-<aside class="left">
- <button class="sidebtn active" data-page="map"><span>🌍</span>Mapa i quiz</button>
- <button class="sidebtn" data-page="nation"><span>🚩</span>Moje państwo</button>
- <button class="sidebtn" data-page="diplomacy"><span>🤝</span>Dyplomacja</button>
- <button class="sidebtn" data-page="wars"><span>⚔️</span>Wojny</button>
- <button class="sidebtn" data-page="loans"><span>💰</span>Ekonomia</button>
- <button class="sidebtn" data-page="ranking"><span>🏆</span>Rankingi</button>
- <div class="promo">👑<br><b>Rozwijaj swoje państwo</b><p>Zdobywaj wiedzę i buduj imperium!</p></div>
-</aside>
-<section id="mapPage">
- <div class="mapbox">
-  <div class="mapnote">MAPA ŚWIATA • wersja demonstracyjna</div>
-  <svg viewBox="0 0 900 440" role="img" aria-label="Schematyczna mapa świata">
-   <path d="M75 100 L130 55 215 65 250 110 225 160 185 178 165 235 125 215 105 165 70 145Z" fill="#168cff" class="land" data-country="Kanada"/>
-   <path d="M175 235 L220 225 255 250 240 305 215 360 190 325 180 280Z" fill="#e0b33c" class="land" data-country="Meksyk"/>
-   <path d="M300 265 L345 250 390 275 405 330 380 395 350 370 330 320Z" fill="#39a86c" class="land" data-country="Brazylia"/>
-   <path d="M420 105 L460 75 510 85 535 115 510 145 475 140 455 165 425 145Z" fill="#d9c7a2" class="land" data-country="Europa"/>
-   <path d="M445 165 L500 155 535 190 520 260 480 315 450 275 430 220Z" fill="#e0a33c" class="land" data-country="Afryka"/>
-   <path d="M520 95 L610 55 750 80 825 130 790 185 720 190 675 160 615 175 555 145Z" fill="#45a95f" class="land" data-country="Azja"/>
-   <path d="M700 250 L760 240 800 270 785 320 735 330 700 295Z" fill="#e3c04b" class="land" data-country="Australia"/>
-   <path d="M390 60 L430 35 465 50 450 85 415 90Z" fill="#b9c9d8" class="land" data-country="Grenlandia"/>
-   <path d="M0 0H900V440H0Z" fill="none" stroke="#1b5b88" stroke-width="1"/>
-  </svg>
-  <div class="maptools"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="resetMap">◎</button></div>
- </div>
- <div class="columns">
-  <div class="panel"><h2>🌐 Globus 3D</h2><div style="font-size:76px;text-align:center">🌍</div><p class="muted">Podgląd symboliczny. Obracany globus 3D zostanie dodany w kolejnej wersji.</p></div>
-  <div class="panel"><h2>📊 Statystyki państwa</h2><p>Państwo: <b id="nationName">Polska</b></p><p>Stolica: Warszawa</p><p>Skarbiec: <b id="money2">250 000 $</b></p><p>Terytoria: <b id="territories2">1</b></p></div>
- </div>
-</section>
+:root{--bg:#061326;--panel:#0b203b;--panel2:#102b4b;--line:#245078;--blue:#299cff;--gold:#ffd16b;--text:#eff7ff;--muted:#a9bfd8;--green:#4bd18b;--red:#ff7474}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b5688 0,#07172c 52%,#040d1b 100%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid #28547b;background:#07182df2;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.logo{font-size:34px;filter:drop-shadow(0 0 12px #299cff88)}.brand h1{font-size:21px;margin:0;color:#ffe1a0;letter-spacing:1.5px}.brand small{color:#c3d8ef}.stats{display:flex;gap:8px;margin-left:auto}.stat{background:linear-gradient(145deg,#102d4d,#0a1e36);border:1px solid var(--line);border-radius:11px;padding:7px 12px;min-width:105px}.stat b{display:block;color:var(--gold);font-size:16px}.stat small{color:var(--muted);font-size:11px}
+nav{display:flex;gap:8px;padding:10px 14px;background:#081a31eF;border-bottom:1px solid var(--line);overflow:auto;position:sticky;top:68px;z-index:4}button{font:inherit;cursor:pointer;border:1px solid #2a5278;border-radius:10px;background:linear-gradient(145deg,#153858,#0d2744);color:var(--text);padding:10px 13px;transition:.18s}button:hover{border-color:var(--blue);transform:translateY(-1px);box-shadow:0 5px 18px #168cff22}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.active{background:linear-gradient(145deg,#0877d7,#07509a)!important;border-color:#55b3ff!important;box-shadow:0 0 16px #168cff44}
+main{display:grid;grid-template-columns:185px minmax(0,1fr) 275px;gap:13px;padding:14px;max-width:1550px;margin:auto}aside,.panel{background:linear-gradient(145deg,#0e2948ee,#091a31f5);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 12px 30px #0002}.left{align-self:start}.sidebtn{display:block;width:100%;text-align:left;margin-bottom:8px}.sidebtn span{margin-right:8px}.promo{margin-top:22px;text-align:center;color:#ffdc8a;border:1px solid #80632c;background:#3c301b55;padding:15px;border-radius:12px}
+h2{font-size:17px;margin:0 0 12px;color:#e0efff}h3{font-size:15px;margin:0 0 8px}.mapbox{height:clamp(290px,43vw,480px);position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#0c4770,#05213c 65%,#04172b);border-radius:15px;border:1px solid #2872aa;box-shadow:inset 0 0 55px #0008}.mapbox svg{width:100%;height:100%;display:block}.land{stroke:#b9d8ed;stroke-width:1.5;cursor:pointer;transition:.18s;filter:drop-shadow(0 2px 3px #0005)}.land:hover{stroke:#fff;stroke-width:3;filter:brightness(1.25) drop-shadow(0 0 9px #fff8)}.graticule{fill:none;stroke:#5a9ac4;stroke-opacity:.18;stroke-width:1}.mapnote{position:absolute;right:12px;top:12px;background:#06182dcc;padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:#c3d8ef;font-size:11px;letter-spacing:.8px}.maptools{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}.maptools button{padding:7px 12px;background:#06182ddd}.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.country{display:flex;align-items:center;gap:12px}.flag{font-size:38px}.muted{color:var(--muted)}.gold{color:var(--gold)}.good{color:var(--green)}.quiz button{width:100%;margin:4px 0;text-align:left}.quiz button.correct{border-color:var(--green);background:#10442f}.quiz button.wrong{border-color:var(--red);background:#4a2028}.hidden{display:none!important}.page{grid-column:1/-1}.big{font-size:25px;color:var(--gold);font-weight:750}input{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#06172b;color:white;margin:5px 0 10px}.progress{height:7px;background:#06172b;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#168cff,#55d6ff);width:0;transition:.2s}.tag{display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:30px;color:#c7ddf2;font-size:11px}.quizhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.answergrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.answergrid button{margin:0}.mapstats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mapstats span{background:#071b31;border:1px solid var(--line);padding:7px 10px;border-radius:9px;font-size:12px;color:#c8def4}footer{text-align:center;color:#8099b6;padding:22px;font-size:12px}
+@media(max-width:950px){main{grid-template-columns:1fr}.left{display:none}.columns{grid-template-columns:1fr}.stats .stat:nth-child(2){display:none}nav{top:64px}.brand h1{font-size:18px}.stat{min-width:auto;padding:6px 8px}.stat small{font-size:10px}.answergrid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){header{padding:10px}.logo{font-size:27px}.brand h1{font-size:15px}.brand small{font-size:11px}.stats .stat{padding:5px}.stats .stat b{font-size:13px}.answergrid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="logo">🌐</div><div class="brand"><h1>ATLAS NATIONS 2</h1><small>Wiedza tworzy imperia</small></div><div class="stats"><div class="stat"><small>💰 Skarbiec</small><b id="money">250 000 $</b></div><div class="stat"><small>🗺️ Terytoria</small><b id="territories">1</b></div><div class="stat"><small>⭐ Quizy</small><b id="solved">0 / 100</b></div></div></header>
+<nav><button class="active" data-page="map">🌍 Mapa świata</button><button data-page="nation">🚩 Moje państwo</button><button data-page="wars">⚔️ Wojny</button><button data-page="loans">🏦 Skarbiec</button><button data-page="ranking">🏆 Ranking</button></nav>
+<main><aside class="left"><button class="sidebtn active" data-page="map"><span>🌍</span>Mapa świata</button><button class="sidebtn" data-page="nation"><span>🚩</span>Moje państwo</button><button class="sidebtn" data-page="wars"><span>⚔️</span>Wojny</button><button class="sidebtn" data-page="loans"><span>💰</span>Ekonomia</button><button class="sidebtn" data-page="ranking"><span>🏆</span>Rankingi</button><div class="promo">👑<br><b>Buduj swoje imperium</b><p>Odpowiadaj na pytania i rozwijaj państwo!</p></div></aside>
+<section id="mapPage"><div class="mapbox"><div class="mapnote">MAPA ŚWIATA • WYBIERZ REGION</div><svg viewBox="0 0 900 440" aria-label="Schematyczna mapa świata"><defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#0e5683"/><stop offset="1" stop-color="#04182e"/></linearGradient><linearGradient id="landfill" x2="0" y2="1"><stop stop-color="#6fc58a"/><stop offset="1" stop-color="#277c65"/></linearGradient></defs><rect width="900" height="440" fill="url(#ocean)"/><g class="graticule"><path d="M0 110H900M0 220H900M0 330H900M150 0V440M300 0V440M450 0V440M600 0V440M750 0V440"/><ellipse cx="450" cy="220" rx="390" ry="190"/></g>
+<g fill="url(#landfill)"><path class="land" data-country="Ameryka Północna" d="M55 92L91 55 145 43 192 63 228 55 267 87 252 126 222 142 211 181 183 204 165 247 139 233 126 191 92 174 75 140 44 124Z"/><path class="land" data-country="Ameryka Południowa" d="M220 238L260 225 295 247 307 287 289 332 271 382 247 402 231 365 220 319 204 278Z"/><path class="land" data-country="Europa" d="M414 92L444 73 473 81 491 101 479 122 454 129 437 151 413 136 397 116Z"/><path class="land" data-country="Afryka" d="M423 151L469 142 510 165 516 211 496 270 469 323 446 294 431 248 407 207Z"/><path class="land" data-country="Azja" d="M491 83L553 55 641 53 710 72 781 107 827 145 800 181 753 185 724 211 680 190 635 204 589 179 543 159 500 132Z"/><path class="land" data-country="Australia" d="M713 260L756 245 798 264 812 299 786 330 747 324 718 300Z"/><path class="land" data-country="Grenlandia" d="M285 42L326 24 360 42 349 83 316 97 286 75Z"/></g><g fill="#eaf7ff" font-size="12" opacity=".8" text-anchor="middle"><text x="155" y="145">AMERYKA PŁN.</text><text x="256" y="300">AMERYKA PŁD.</text><text x="449" y="113">EUROPA</text><text x="464" y="228">AFRYKA</text><text x="664" y="132">AZJA</text><text x="765" y="294">AUSTRALIA</text></g></svg><div class="maptools"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="resetMap">◎</button></div></div><div class="mapstats"><span>🌐 Świat strategiczny</span><span>📚 100 pytań geograficznych</span><span>💾 Zapis lokalny na tym urządzeniu</span></div><div class="columns"><div class="panel"><h2>🌍 Globus</h2><div style="font-size:74px;text-align:center;filter:drop-shadow(0 0 20px #168cff)">🌎</div><p class="muted">Podgląd globu. Interaktywny model 3D będzie osobnym rozszerzeniem.</p></div><div class="panel"><h2>📊 Twoje państwo</h2><p>Państwo: <b id="nationName">Polska</b></p><p>Skarbiec: <b id="money2" class="gold">250 000 $</b></p><p>Zdobyte regiony: <b id="territories2">Polska</b></p><p class="muted">Wersja jednoosobowa — bez synchronizacji online.</p></div></div></section>
 <section id="otherPage" class="panel page hidden"></section>
-<aside>
- <div class="panel" style="margin-bottom:12px"><h2>🚩 Wybrane terytorium</h2><div class="country"><div class="flag" id="countryFlag">🇵🇱</div><div><b id="countryName">Polska</b><div class="muted">Stolica: Warszawa</div><div class="muted">Status: <span class="good">Twoje państwo</span></div></div></div></div>
- <div class="panel quiz"><h2>⭐ Quiz geograficzny</h2><p id="question">Jakie państwo ma stolicę w Ankarze?</p><button data-answer="Grecja">Grecja</button><button data-answer="Turcja">Turcja</button><button data-answer="Włochy">Włochy</button><button data-answer="Hiszpania">Hiszpania</button><p id="quizResult" class="muted">Poprawna odpowiedź daje 25 000 $.</p></div>
-</aside>
-</main>
-<footer>Atlas Nations 2 • Prywatny prototyp • Postęp zapisuje się lokalnie w tej przeglądarce.</footer>
+<aside><div class="panel" style="margin-bottom:12px"><h2>🚩 Wybrany region</h2><div class="country"><div class="flag" id="countryFlag">🇵🇱</div><div><b id="countryName">Polska</b><div class="muted">Wybierz region na mapie</div><div class="muted">Status: <span class="good" id="regionStatus">Twoja ojczyzna</span></div></div></div></div><div class="panel quiz"><div class="quizhead"><h2>🧠 Quiz geograficzny</h2><span class="tag" id="qCount">1 / 100</span></div><div class="progress"><span id="qProgress"></span></div><p id="question">Jakie państwo ma stolicę w Ankarze?</p><div id="answers" class="answergrid"></div><p id="quizResult" class="muted">Poprawna odpowiedź: +25 000 $ i możliwość zdobycia regionu.</p><button id="nextQ" style="width:100%;margin-top:8px" disabled>Następne pytanie →</button></div></aside></main><footer>Atlas Nations 2 • Wersja rozwojowa • Postęp zapisuje się lokalnie w tej przeglądarce.</footer>
 <script>
-const state=JSON.parse(localStorage.getItem('atlasNations2')||'{"money":250000,"territories":["Polska"],"daily":false,"nation":"Polska"}');
-function save(){localStorage.setItem('atlasNations2',JSON.stringify(state));render()}
-function render(){document.querySelector('#money').textContent=state.money.toLocaleString('pl-PL')+' $';document.querySelector('#money2').textContent=state.money.toLocaleString('pl-PL')+' $';document.querySelector('#territories').textContent=state.territories.length+' państwo/a';document.querySelector('#territories2').textContent=state.territories.length;document.querySelector('#daily').textContent=state.daily?'1 / 1':'0 / 1';document.querySelector('#nationName').textContent=state.nation}
-render();
-function show(page){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.toggle('hidden',page!=='map');let box=document.querySelector('#otherPage');box.classList.toggle('hidden',page==='map');const content={
-nation:`<h2>🚩 Moje państwo</h2><p>Nazwa państwa</p><input id="newNation" value="${state.nation}" maxlength="24"><button id="saveNation">Zapisz nazwę</button><p class="muted">Twoja stolica: Warszawa • Twoje terytoria: ${state.territories.join(', ')}</p>`,
-wars:`<h2>⚔️ Wojny</h2><p>W tej wersji demonstracyjnej nie ma jeszcze przeciwników online.</p><button disabled>Wypowiedz wojnę (wymaga multiplayera)</button>`,
-loans:`<h2>🏦 Pożyczki i skarbiec</h2><p>Stan skarbca: <span class="big">${state.money.toLocaleString('pl-PL')} $</span></p><p>Pożyczki online będą dostępne po podłączeniu serwera.</p>`,
-ranking:`<h2>⭐ Ranking państw</h2><ol><li>${state.nation} — ${state.money.toLocaleString('pl-PL')} $</li><li>Królestwo Północy — dane przykładowe</li><li>Republika Zachodu — dane przykładowe</li></ol><p class="muted">To lokalny podgląd, nie ranking prawdziwych graczy.</p>`,
-diplomacy:`<h2>🤝 Dyplomacja</h2><p>Sojusze i traktaty będą działać po uruchomieniu wspólnego serwera.</p>`
-};box.innerHTML=content[page]||content.nation;const saveBtn=document.querySelector('#saveNation');if(saveBtn)saveBtn.onclick=()=>{const v=document.querySelector('#newNation').value.trim();if(v){state.nation=v;save();show('nation')}}}
+const questions = [
+["Jakie państwo ma stolicę w Ankarze?","Turcja",["Grecja","Turcja","Włochy","Hiszpania"]],
+["Jaka jest stolica Australii?","Canberra",["Sydney","Melbourne","Canberra","Perth"]],
+["Przez jakie miasto przepływa Sekwana?","Paryż",["Londyn","Paryż","Rzym","Berlin"]],
+["Jaka jest stolica Kanady?","Ottawa",["Toronto","Vancouver","Ottawa","Montreal"]],
+["Które państwo ma stolicę w Tokio?","Japonia",["Chiny","Japonia","Korea Południowa","Tajlandia"]],
+["Jaka jest stolica Egiptu?","Kair",["Kair","Tunis","Rabat","Algier"]],
+["Na którym kontynencie leży Peru?","Ameryka Południowa",["Afryka","Azja","Ameryka Południowa","Europa"]],
+["Jaka jest stolica Norwegii?","Oslo",["Bergen","Oslo","Sztokholm","Helsinki"]],
+["Która rzeka przepływa przez Londyn?","Tamiza",["Ren","Tamiza","Dunaj","Sekwana"]],
+["Jaka jest stolica Kenii?","Nairobi",["Lagos","Nairobi","Kampala","Addis Abeba"]],
+["Które państwo jest największe powierzchniowo?","Rosja",["Kanada","Chiny","Rosja","USA"]],
+["Jaka jest stolica Portugalii?","Lizbona",["Porto","Madryt","Lizbona","Sewilla"]],
+["W jakim państwie leży Machu Picchu?","Peru",["Chile","Peru","Boliwia","Ekwador"]],
+["Jaka jest stolica Islandii?","Reykjavik",["Oslo","Reykjavik","Tallinn","Dublin"]],
+["Które morze leży między Europą a Afryką?","Morze Śródziemne",["Morze Czarne","Morze Północne","Morze Śródziemne","Morze Bałtyckie"]],
+["Jaka jest stolica Argentyny?","Buenos Aires",["Santiago","Montevideo","Buenos Aires","Lima"]],
+["Które państwo ma stolicę w Seulu?","Korea Południowa",["Korea Północna","Korea Południowa","Japonia","Wietnam"]],
+["Na którym kontynencie leży Sahara?","Afryka",["Azja","Afryka","Australia","Ameryka Północna"]],
+["Jaka jest stolica Szwajcarii?","Berno",["Zurych","Genewa","Berno","Bazylea"]],
+["Który ocean jest największy?","Spokojny",["Atlantycki","Indyjski","Spokojny","Arktyczny"]],
+["Jaka jest stolica Grecji?","Ateny",["Ateny","Sofia","Skopje","Tirana"]],
+["Które państwo ma kształt buta?","Włochy",["Hiszpania","Włochy","Grecja","Chorwacja"]],
+["Jaka jest stolica Maroka?","Rabat",["Casablanca","Rabat","Fez","Marrakesz"]],
+["W jakim państwie leży Kilimandżaro?","Tanzania",["Kenia","Uganda","Tanzania","Rwanda"]],
+["Jaka jest stolica Finlandii?","Helsinki",["Oslo","Helsinki","Ryga","Sztokholm"]],
+["Który kraj leży na Półwyspie Iberyjskim?","Hiszpania",["Norwegia","Hiszpania","Polska","Rumunia"]],
+["Jaka jest stolica Meksyku?","Meksyk",["Cancun","Meksyk","Monterrey","Guadalajara"]],
+["Który kontynent jest najmniejszy?","Australia",["Europa","Antarktyda","Australia","Ameryka Południowa"]],
+["Jaka jest stolica Ukrainy?","Kijów",["Lwów","Odessa","Kijów","Charków"]],
+["Które państwo słynie z fiordów?","Norwegia",["Dania","Norwegia","Belgia","Węgry"]],
+["Jaka jest stolica Tajlandii?","Bangkok",["Hanoi","Bangkok","Manila","Dżakarta"]],
+["W jakim państwie leży Petra?","Jordania",["Egipt","Jordania","Liban","Syria"]],
+["Jaka jest stolica Irlandii?","Dublin",["Cork","Dublin","Belfast","Galway"]],
+["Która pustynia jest największa gorąca na świecie?","Sahara",["Gobi","Kalahari","Sahara","Atakama"]],
+["Jaka jest stolica Chile?","Santiago",["Lima","Santiago","La Paz","Quito"]],
+["Które państwo leży zarówno w Europie, jak i Azji?","Turcja",["Portugalia","Turcja","Maroko","Islandia"]],
+["Jaka jest stolica Austrii?","Wiedeń",["Salzburg","Graz","Wiedeń","Innsbruck"]],
+["Która rzeka jest najdłuższa w Afryce?","Nil",["Kongo","Nil","Niger","Zambezi"]],
+["Jaka jest stolica Indii?","Nowe Delhi",["Mumbaj","Kalkuta","Nowe Delhi","Ćennaj"]],
+["Które państwo ma stolicę w Kopenhadze?","Dania",["Szwecja","Dania","Holandia","Belgia"]],
+["Jaka jest stolica Czech?","Praga",["Brno","Praga","Ostrawa","Pilzno"]],
+["Na którym kontynencie leży Mongolia?","Azja",["Europa","Afryka","Azja","Ameryka Północna"]],
+["Jaka jest stolica Nowej Zelandii?","Wellington",["Auckland","Christchurch","Wellington","Hamilton"]],
+["Które państwo otacza Lesotho?","Republika Południowej Afryki",["Namibia","Botswana","Republika Południowej Afryki","Zimbabwe"]],
+["Jaka jest stolica Belgii?","Bruksela",["Antwerpia","Bruksela","Brugia","Gandawa"]],
+["Które jezioro jest najgłębsze na świecie?","Bajkał",["Wiktorii","Bajkał","Tanganika","Górne"]],
+["Jaka jest stolica Wietnamu?","Hanoi",["Ho Chi Minh","Hanoi","Hue","Da Nang"]],
+["Które państwo ma stolicę w Reykjaviku?","Islandia",["Irlandia","Islandia","Norwegia","Dania"]],
+["Jaka jest stolica Rumunii?","Bukareszt",["Kluż-Napoka","Sibiu","Bukareszt","Jassy"]],
+["Który ocean oblewa wschodnie wybrzeże Afryki?","Indyjski",["Atlantycki","Spokojny","Indyjski","Arktyczny"]],
+["Jaka jest stolica Pakistanu?","Islamabad",["Karaczi","Lahaur","Islamabad","Peszawar"]],
+["Które państwo ma stolicę w Bangkoku?","Tajlandia",["Laos","Kambodża","Tajlandia","Mjanma"]],
+["Jaka jest stolica Bułgarii?","Sofia",["War­na","Sofia","Burgas","Płowdiw"]],
+["W jakim państwie leży miasto Marrakesz?","Maroko",["Algieria","Tunezja","Maroko","Libia"]],
+["Jaka jest stolica Kolumbii?","Bogota",["Medellin","Bogota","Cali","Cartagena"]],
+["Które góry oddzielają Francję i Hiszpanię?","Pireneje",["Alpy","Karpaty","Pireneje","Apeniny"]],
+["Jaka jest stolica Serbii?","Belgrad",["Sarajewo","Belgrad","Zagrzeb","Podgorica"]],
+["Które państwo ma stolicę w Dżakarcie?","Indonezja",["Malezja","Indonezja","Filipiny","Brunei"]],
+["Jaka jest stolica Litwy?","Wilno",["Ryga","Tallinn","Wilno","Mińsk"]],
+["Który kraj leży na wyspie Borneo?","Brunei",["Nepal","Brunei","Mongolia","Laos"]],
+["Jaka jest stolica Arabii Saudyjskiej?","Rijad",["Dżudda","Mekka","Rijad","Medyna"]],
+["Które państwo ma stolicę w Zagrzebiu?","Chorwacja",["Słowenia","Chorwacja","Słowacja","Czarnogóra"]],
+["Jaka jest stolica Łotwy?","Ryga",["Wilno","Ryga","Tallinn","Mińsk"]],
+["Która wyspa jest największa na świecie?","Grenlandia",["Madagaskar","Borneo","Grenlandia","Nowa Gwinea"]],
+["Jaka jest stolica Etiopii?","Addis Abeba",["Asmara","Addis Abeba","Mogadiszu","Chartum"]],
+["Które państwo ma stolicę w Hawanie?","Kuba",["Jamajka","Kuba","Haiti","Dominikana"]],
+["Jaka jest stolica Słowacji?","Bratysława",["Koszyce","Bratysława","Praga","Lublana"]],
+["W jakim państwie leży Angkor Wat?","Kambodża",["Tajlandia","Wietnam","Kambodża","Laos"]],
+["Jaka jest stolica Nigerii?","Abudża",["Lagos","Abudża","Kano","Ibadan"]],
+["Które państwo ma stolicę w Lublanie?","Słowenia",["Słowacja","Słowenia","Serbia","Albania"]],
+["Jaka jest stolica Korei Północnej?","Pjongjang",["Seul","Pjongjang","Busan","Kaesong"]],
+["Która rzeka przepływa przez Budapeszt?","Dunaj",["Wisła","Ren","Dunaj","Łaba"]],
+["Jaka jest stolica Tanzanii?","Dodoma",["Dar es Salaam","Dodoma","Arusza","Mwanza"]],
+["Które państwo ma stolicę w Oslo?","Norwegia",["Szwecja","Finlandia","Norwegia","Dania"]],
+["Jaka jest stolica Ekwadoru?","Quito",["Guayaquil","Quito","Cuenca","Lima"]],
+["Która pustynia leży w Mongolii i Chinach?","Gobi",["Sahara","Gobi","Atakama","Namib"]],
+["Jaka jest stolica Albanii?","Tirana",["Tirana","Prisztina","Skopje","Sofia"]],
+["Które państwo ma stolicę w Maskacie?","Oman",["Jemen","Oman","Katar","Bahrajn"]],
+["Jaka jest stolica Uzbekistanu?","Taszkent",["Samarkanda","Taszkent","Buchara","Duszanbe"]],
+["Który kraj jest znany z kanałów w Amsterdamie?","Holandia",["Belgia","Holandia","Luksemburg","Niemcy"]],
+["Jaka jest stolica Senegalu?","Dakar",["Bamako","Dakar","Konakry","Lome"]],
+["Które państwo ma stolicę w Nikozji?","Cypr",["Malta","Cypr","Kreta","Liban"]],
+["Jaka jest stolica Paragwaju?","Asunción",["Montevideo","Asunción","La Paz","Sucre"]],
+["Który kraj leży na Półwyspie Skandynawskim?","Szwecja",["Dania","Szwecja","Estonia","Polska"]],
+["Jaka jest stolica Kazachstanu?","Astana",["Ałmaty","Astana","Biszkek","Taszkent"]],
+["Które państwo ma stolicę w Port-au-Prince?","Haiti",["Kuba","Haiti","Bahamy","Barbados"]],
+["Jaka jest stolica Ghany?","Akra",["Kumasi","Akra","Lome","Abidżan"]],
+["Który kanał łączy Morze Śródziemne z Czerwonym?","Kanał Sueski",["Kanał Panamski","Kanał Kiloński","Kanał Sueski","Kanał Koryncki"]],
+["Jaka jest stolica Urugwaju?","Montevideo",["Asunción","Montevideo","Buenos Aires","Cordoba"]],
+["Które państwo ma stolicę w Kigali?","Rwanda",["Burundi","Rwanda","Uganda","Kenia"]],
+["Jaka jest stolica Malty?","Valletta",["Valletta","Nicosia","Monako","Andora"]],
+["Które góry leżą w Polsce i na Słowacji?","Tatry",["Alpy","Tatry","Pireneje","Apeniny"]],
+["Jaka jest stolica Madagaskaru?","Antananarywa",["Maputo","Antananarywa","Port Louis","Moroni"]],
+["Który kraj ma stolicę w Tbilisi?","Gruzja",["Armenia","Azerbejdżan","Gruzja","Turcja"]],
+["Jaka jest stolica Boliwii (siedziba rządu)?","La Paz",["Sucre","La Paz","Santa Cruz","Cochabamba"]],
+["Które państwo ma stolicę w Dausze?","Katar",["Kuwejt","Katar","Bahrajn","Oman"]],
+["Jaka jest stolica Estonii?","Tallinn",["Ryga","Tallinn","Wilno","Helsinki"]],
+["Który kontynent jest najzimniejszy?","Antarktyda",["Europa","Antarktyda","Azja","Ameryka Południowa"]]
+];
+const state=(()=>{try{return JSON.parse(localStorage.getItem('atlasNations2v2'))||{money:250000,nation:'Polska',territories:['Polska'],answered:[],claimed:[]}}catch(e){return {money:250000,nation:'Polska',territories:['Polska'],answered:[],claimed:[]}}})();
+let selected='Polska',current=0,done=false,zoom=1;
+function persist(){localStorage.setItem('atlasNations2v2',JSON.stringify(state));render()}
+function money(){return state.money.toLocaleString('pl-PL')+' $'}
+function render(){document.querySelector('#money').textContent=money();document.querySelector('#money2').textContent=money();document.querySelector('#territories').textContent=state.territories.length;document.querySelector('#territories2').textContent=state.territories.join(', ');document.querySelector('#nationName').textContent=state.nation;document.querySelector('#solved').textContent=state.answered.length+' / 100'}
+function pickQuestion(){let available=questions.map((q,i)=>i).filter(i=>!state.answered.includes(i));if(!available.length){current=0;document.querySelector('#question').textContent='Gratulacje! Ukończono wszystkie 100 pytań.';document.querySelector('#answers').innerHTML='';document.querySelector('#qCount').textContent='100 / 100';document.querySelector('#qProgress').style.width='100%';document.querySelector('#quizResult').textContent='Wróć jutro, aby rozpocząć kolejną serię!';document.querySelector('#nextQ').disabled=true;return}current=available[0];done=false;const q=questions[current];document.querySelector('#question').textContent=q[0];document.querySelector('#answers').innerHTML='';q[2].forEach(a=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>answer(a,b);document.querySelector('#answers').appendChild(b)});document.querySelector('#qCount').textContent=(state.answered.length+1)+' / 100';document.querySelector('#qProgress').style.width=(state.answered.length/questions.length*100)+'%';document.querySelector('#quizResult').textContent='Poprawna odpowiedź: +25 000 $ oraz zdobycie wybranego regionu.';document.querySelector('#nextQ').disabled=true}
+function answer(a,btn){if(done)return;done=true;const q=questions[current],buttons=[...document.querySelectorAll('#answers button')];buttons.forEach(b=>{b.disabled=true;if(b.textContent===q[1])b.classList.add('correct')});if(a===q[1]){state.money+=25000;state.answered.push(current);if(!state.territories.includes(selected)){state.territories.push(selected);state.claimed.push(selected)}document.querySelector('#quizResult').textContent='Świetnie! +25 000 $. Region „'+selected+'” należy do Twojego państwa.';document.querySelector('#regionStatus').textContent='Kontrolowany przez Ciebie';document.querySelector('#regionStatus').className='good';persist()}else{btn.classList.add('wrong');document.querySelector('#quizResult').textContent='Niestety, poprawna odpowiedź to: '+q[1]+'. Spróbuj ponownie przy kolejnym pytaniu.'}document.querySelector('#nextQ').disabled=false}
+document.querySelector('#nextQ').onclick=pickQuestion;
+function show(page){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.toggle('hidden',page!=='map');let box=document.querySelector('#otherPage');box.classList.toggle('hidden',page==='map');const content={nation:'<h2>🚩 Moje państwo</h2><p>Nazwa państwa</p><input id="newNation" maxlength="24"><button id="saveNation">Zapisz nazwę</button><p class="muted">Kontrolowane regiony: '+state.territories.join(', ')+'</p>',wars:'<h2>⚔️ Konflikty</h2><p>Panel wojen jest przygotowany wizualnie. Do prawdziwych wojen między graczami potrzebny jest wspólny serwer online.</p>',loans:'<h2>🏦 Skarbiec</h2><p class="big">'+money()+'</p><p>W tej wersji nie ma prawdziwych pożyczek ani synchronizacji online.</p>',ranking:'<h2>🏆 Ranking lokalny</h2><ol><li>'+state.nation+' — '+money()+'</li></ol><p class="muted">To ranking na tym urządzeniu, nie ranking globalny.</p>'};box.innerHTML=content[page]||'';const inp=document.querySelector('#newNation');if(inp){inp.value=state.nation;document.querySelector('#saveNation').onclick=()=>{let n=inp.value.trim();if(n){state.nation=n;persist();show('nation')}}}}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
-document.querySelectorAll('[data-country]').forEach(p=>p.addEventListener('click',()=>{document.querySelector('#countryName').textContent=p.dataset.country;document.querySelector('#countryFlag').textContent='🌐';document.querySelector('#quizResult').textContent='Wybrano: '+p.dataset.country+'. Odpowiedz na quiz, aby zdobywać terytoria.'}));
-document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{const result=document.querySelector('#quizResult');if(state.daily){result.textContent='Dzisiejszy quiz został już rozwiązany.';return}if(b.dataset.answer==='Turcja'){state.money+=25000;state.daily=true;b.classList.add('correct');result.textContent='Dobrze! +25 000 $';save()}else{b.classList.add('wrong');result.textContent='Nie tym razem. Spróbuj ponownie!'}}));
-let zoom=1;const svg=document.querySelector('.mapbox svg');function setZoom(){svg.style.transform=`scale(${zoom})`;svg.style.transformOrigin='center'}document.querySelector('#zoomIn').onclick=()=>{zoom=Math.min(1.5,zoom+.1);setZoom()};document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.8,zoom-.1);setZoom()};document.querySelector('#resetMap').onclick=()=>{zoom=1;setZoom()};
-</script>
-</body></html>
+document.querySelectorAll('[data-country]').forEach(p=>p.addEventListener('click',()=>{selected=p.dataset.country;document.querySelector('#countryName').textContent=selected;document.querySelector('#countryFlag').textContent='🌐';document.querySelector('#regionStatus').textContent=state.territories.includes(selected)?'Kontrolowany przez Ciebie':'Niezajęty region';document.querySelector('#quizResult').textContent='Wybrano region: '+selected+'. Odpowiedz poprawnie na pytanie, aby go zdobyć.'}));
+const svg=document.querySelector('.mapbox svg');function setZoom(){svg.style.transform='scale('+zoom+')';svg.style.transformOrigin='center'}document.querySelector('#zoomIn').onclick=()=>{zoom=Math.min(1.5,zoom+.1);setZoom()};document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.8,zoom-.1);setZoom()};document.querySelector('#resetMap').onclick=()=>{zoom=1;setZoom()};
+render();pickQuestion();
+</script></body></html>
