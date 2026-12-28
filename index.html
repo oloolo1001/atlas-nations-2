@@ -1457,10 +1457,23 @@ canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX
 canvas.addEventListener('pointerup',e=>{if(dragging){dragging=false;if(!pointerMoved)selectNearestTile(e.clientX,e.clientY);else if(!inertiaFrame)inertiaFrame=requestAnimationFrame(glideGlobe)}});
 canvas.addEventListener('pointercancel',()=>{dragging=false;pointerMoved=false;spinV=0;tiltV=0});
 document.querySelector('#mapBuyTile').addEventListener('click',()=>document.querySelector('#buyTile').click());
-document.querySelector('#buyTile').addEventListener('click',()=>{
- if(state.ownedTiles.includes(selectedTile)||state.money<TILE_PRICE)return;
- state.money-=TILE_PRICE;state.ownedTiles.push(selectedTile);persist();
- document.querySelector('#quizResult').textContent='Kupiono teren '+(selectedTile+1)+'! Twoje państwo ma teraz '+state.ownedTiles.length+' pól.';
+document.querySelector('#buyTile').addEventListener('click',async()=>{
+ const button=document.querySelector('#buyTile');
+ if(state.ownedTiles.includes(selectedTile)||onlineOwned.has(selectedTile))return;
+ if(!atlasUser){atlasNotify('Zaloguj się, aby kupować pola we wspólnym świecie.','bad');return;}
+ button.disabled=true;button.textContent='⏳ Zapisywanie pola online…';
+ try{
+  const result=await atlasApi('claim',{tileIndex:selectedTile});
+  atlasNation=result.nation;state.money=Number(result.nation.balance||0);
+  state.ownedTiles=[...new Set([...state.ownedTiles,selectedTile])];
+  state.nationColor=result.nation.color||state.nationColor;persist();
+  await atlasRefreshWorld();render();updateTilePanel();
+  const count=Number(result.nation.tilesCount||0);
+  const a=document.querySelector('#territories2');if(a)a.textContent=count;
+  const b=document.querySelector('#quizResult');if(b)b.textContent='Pole '+(selectedTile+1)+' zapisane na serwerze! Twoje państwo ma teraz '+count+' pól.';
+  atlasNotify('Teren kupiony i zapisany dla wszystkich graczy.','ok');
+ }catch(e){atlasNotify(e.message,'bad');}
+ finally{button.disabled=false;updateTilePanel();}
 });
 document.querySelector('#zoomIn').onclick=()=>{zoom=Math.min(1.7,zoom+.12);drawGlobe()};
 document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.75,zoom-.12);drawGlobe()};
