@@ -1080,18 +1080,24 @@ async function atlasJoin(){
 }
 async function atlasRenderRanking(){
  const box=document.querySelector('#otherPage');
+ await atlasLoadUser();
  box.innerHTML='<h2>🏆 Ranking Atlas Nations 2</h2>'+atlasAccountMarkup()+'<div id="atlasRankingRows" class="panel">Wczytywanie rankingu…</div>';
  const rowsBox=document.querySelector('#atlasRankingRows');
  const cacheKey='atlas_nations_leaderboard_cache_v1';
  const renderRows=(rows)=>{rowsBox.innerHTML='<h3>🌐 Państwa graczy ('+rows.length+')</h3>'+(rows.length?rows.map((n,i)=>'<div style="display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #245078"><b class="gold">#'+(i+1)+'</b><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+atlasEsc(n.color||'#28d99a')+'"></span><div style="flex:1"><b>'+atlasEsc(n.nationName)+'</b><div class="muted">Prezydent: '+atlasEsc(n.president)+' • '+Number(n.tilesCount||0)+' pól</div></div></div>').join(''):'<p class="muted">Nie ma jeszcze zarejestrowanych państw. Dołącz jako pierwszy!</p>');};
  try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(Array.isArray(cached)&&cached.length)renderRows(cached);}catch(e){}
- const userPromise=atlasLoadUser();
+ if(!atlasUser){
  const email=document.querySelector('#atlasEmail'),pass=document.querySelector('#atlasPassword');
  document.querySelector('#atlasLogin').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim()||!pass.value)throw new Error('Wpisz e-mail i hasło.');await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Zalogowano i wczytano Twoje państwo.','ok');atlasRenderRanking()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
  document.querySelector('#atlasRecovery').onclick=async()=>{try{if(!email.value.trim())throw new Error('Najpierw wpisz adres e-mail.');await atlasAccount.createRecovery(email.value.trim(),window.location.origin+window.location.pathname);document.querySelector('#atlasAuthStatus').textContent='Wysłano wiadomość z linkiem do zmiany hasła. Sprawdź pocztę i spam.';atlasNotify('Wysłano link do odzyskania hasła. Sprawdź pocztę.','ok')}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message;atlasNotify(e.message,'bad')}};
  document.querySelector('#atlasSignup').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim())throw new Error('Wpisz adres e-mail.');if(pass.value.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');await atlasAccount.create(Appwrite.ID.unique(),email.value.trim(),pass.value);await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Konto utworzone, zalogowano i utworzono państwo.','ok');atlasRenderRanking()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
  document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;atlasRenderRanking()}catch(e){}};
  document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();await atlasRenderRanking()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
+
+ } else {
+  document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;atlasRenderRanking()}catch(e){}};
+  document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();await atlasRenderRanking()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
+ }
  try{const r=await atlasApi('leaderboard');const rows=r.nations||[];try{localStorage.setItem(cacheKey,JSON.stringify(rows));}catch(e){}renderRows(rows);}
  catch(e){if(!rowsBox.innerHTML.includes('<h3>'))rowsBox.textContent='Nie udało się pobrać rankingu: '+e.message;else atlasNotify('Nie udało się odświeżyć rankingu. Pokazuję ostatnio zapisane dane.','bad');}
 }
