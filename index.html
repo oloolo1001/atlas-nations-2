@@ -1059,7 +1059,7 @@ async function atlasRefreshWorld(){
 }
 function atlasAccountMarkup(){
  const auth=atlasUser
-  ? '<div class="panel" style="margin:12px 0"><h3>🔐 Konto gracza</h3><p id="atlasAuthStatus" class="muted">Zalogowano — konto jest aktywne we wszystkich zakładkach.</p><button id="atlasLogout">Wyloguj</button></div>'
+  ? ''
   : '<div class="panel" style="margin:12px 0"><h3>🔐 Konto gracza</h3><label>E-mail</label><input id="atlasEmail" type="email" placeholder="twoj@email.pl"><label>Hasło</label><input id="atlasPassword" type="password" placeholder="Minimum 8 znaków"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="atlasLogin">Zaloguj</button><button id="atlasSignup">Utwórz konto</button><button id="atlasRecovery">Odzyskaj hasło</button></div><p id="atlasAuthStatus" class="muted">Zaloguj się lub utwórz konto. Sesja będzie wspólna dla całej gry.</p></div>';
  return auth+'<div class="panel" style="margin:12px 0"><h3>🚩 Państwo w multiplayerze</h3><label>Nazwa państwa</label><input id="atlasNationName" maxlength="64" placeholder="Nazwa państwa" value="'+atlasEsc(state.nation)+'"><label>Prezydent</label><input id="atlasPresident" maxlength="64" placeholder="Imię prezydenta" value="'+atlasEsc(state.president)+'"><label>Kolor państwa</label><input id="atlasColor" type="color" value="'+state.nationColor+'" style="height:44px"><button id="atlasJoin">🌍 Dołącz / zsynchronizuj państwo</button><p class="muted">Jedno logowanie działa we wszystkich zakładkach.</p></div>';
 }
