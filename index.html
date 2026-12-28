@@ -483,7 +483,11 @@ async function atlasWireAccount(reload){
 async function atlasRenderLoans(){
  await atlasLoadUser();
  const box=document.querySelector('#otherPage');box.innerHTML='<h2>🏦 Skarbiec i pożyczki</h2>'+atlasAccountMarkup()+'<div class="panel" id="loanOnlinePanel">Wczytywanie danych skarbca…</div>';
- if(!atlasUser){await atlasWireAccount(atlasRenderLoans);return}
+ if(!atlasUser){
+  const p=document.querySelector('#loanOnlinePanel');
+  p.innerHTML='<h3>💳 Pożyczki dla państw</h3><p>Możesz otrzymać <b class="gold">50 000 $</b>. Do spłaty będzie <b class="gold">60 000 $</b>.</p><p class="muted">Zaloguj się na konto i utwórz lub wczytaj państwo, aby korzystać z pożyczek we wspólnym świecie multiplayer.</p>';
+  await atlasWireAccount(atlasRenderLoans);return
+ }
  await atlasWireAccount(atlasRenderLoans);
  try{const r=await atlasApi('me'),n=r.nation;state.money=Number(n.balance);state.debt=Number(n.debt||0);state.armyPoints=Number(n.armyPoints||0);persist();
  const p=document.querySelector('#loanOnlinePanel');p.innerHTML='<h3>💰 Saldo online</h3><p class="big">'+state.money.toLocaleString('pl-PL')+' $</p><p>Zadłużenie: <b class="gold">'+state.debt.toLocaleString('pl-PL')+' $</b></p><p class="muted">Pożyczka: otrzymujesz 50 000 $, a do spłaty masz 60 000 $. Jedna aktywna pożyczka na państwo.</p><button id="takeOnlineLoan" '+(state.debt?'disabled':'')+'>💳 Weź pożyczkę 50 000 $</button> <button id="repayOnlineLoan" '+(!state.debt||state.money<state.debt?'disabled':'')+'>Spłać '+state.debt.toLocaleString('pl-PL')+' $</button><p id="loanOnlineStatus" class="muted"></p>';
