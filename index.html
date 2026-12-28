@@ -259,11 +259,8 @@ function drawGlobe(){
  for(const item of visible){
   const t=item.t,p=item.p;
   const key=t.id,owned=state.ownedTiles.includes(key)||onlineOwned.has(key),selected=key===selectedTile;
-  // Zmniejszaj pola tam, gdzie geograficzna siatka zagęszcza się przy biegunach.
-  const nextLon=project(t.lon+6,t.lat,w,h),nextLat=project(t.lon,t.lat+6,w,h);
-  const lonGap=Math.hypot(nextLon.x-p.x,nextLon.y-p.y);
-  const latGap=Math.hypot(nextLat.x-p.x,nextLat.y-p.y);
-  const tileSize=Math.max(3,Math.min(10,Math.min(lonGap,latGap)*.68));
+  // Stały, czytelny rozmiar pól; mniejszy niż poprzednie 12 px, by zachować odstępy.
+  const tileSize=8;
   ctx.globalAlpha=.96;
   ctx.fillStyle=owned?(onlineOwned.get(key)||state.nationColor):(selected?'#ffd166':'#b8d5cc');
   ctx.fillRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
