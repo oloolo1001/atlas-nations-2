@@ -12,9 +12,9 @@ h2{font-size:17px;margin:0 0 12px;color:#e0efff}h3{font-size:15px;margin:0 0 8px
 @media(max-width:420px){header{padding:10px}.logo{font-size:27px}.brand h1{font-size:15px}.brand small{font-size:11px}.stats .stat{padding:5px}.stats .stat b{font-size:13px}.answergrid{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="logo">🌐</div><div class="brand"><h1>ATLAS NATIONS 2</h1><small>Wiedza tworzy imperia</small></div><div class="stats"><div class="stat"><small>💰 Skarbiec</small><b id="money">250 000 $</b></div><div class="stat"><small>🗺️ Terytoria</small><b id="territories">1</b></div><div class="stat"><small>⭐ Quizy</small><b id="solved">0 / 100</b></div></div></header>
-<nav><button class="active" data-page="map">🌍 Mapa świata</button><button data-page="nation">🚩 Moje państwo</button><button data-page="wars">⚔️ Wojny</button><button data-page="loans">🏦 Skarbiec</button><button data-page="ranking">🏆 Ranking</button></nav>
-<main><aside class="left"><button class="sidebtn active" data-page="map"><span>🌍</span>Mapa świata</button><button class="sidebtn" data-page="nation"><span>🚩</span>Moje państwo</button><button class="sidebtn" data-page="wars"><span>⚔️</span>Wojny</button><button class="sidebtn" data-page="loans"><span>💰</span>Ekonomia</button><button class="sidebtn" data-page="ranking"><span>🏆</span>Rankingi</button><div class="promo">👑<br><b>Buduj swoje imperium</b><p>Odpowiadaj na pytania i rozwijaj państwo!</p></div></aside>
-<section id="mapPage"><div class="mapbox globe-box"><canvas id="globeCanvas" aria-label="Obracany globus z polami do kupienia"></canvas><div class="maptools"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="resetMap">◎</button><button id="homeMap" title="Pokaż stolicę">🏠</button></div><div class="globe-legend"><span><i class="legend-free"></i> Wolne pole</span><span><i class="legend-owned"></i> Twoje pole</span><span><i class="legend-selected"></i> Wybrane</span></div></div><div class="mapstats"><span>🌐 Świat strategiczny</span><span>📚 100 pytań geograficznych</span><span>🌐 Wspólny świat online</span></div><div class="columns"><div class="panel"><h2>🌐 Twój globus</h2><p class="muted">Obracaj globus palcem lub myszką. Każdy mały kwadrat na lądzie to osobny teren.</p><p><b class="gold">1 400 pól do zdobycia</b></p></div><div class="panel"><h2>📊 Statystyki mapy</h2><p>Skarbiec: <b id="money2" class="gold">250 000 $</b></p><p>Zdobyte pola: <b id="territories2">1</b></p><p class="muted">Twoje państwo jest oznaczone na globusie wyłącznie cienką kreską nad stolicą.</p></div></div></section>
+<nav><button class="active" data-page="map">🌍 Mapa świata</button><button data-page="nation">🚩 Moje państwo</button><button data-page="wars">⚔️ Wojny</button><button data-page="loans">🏦 Skarbiec</button><button data-page="ranking">🏆 Ranking</button><button data-page="clans">🛡️ Klany</button></nav>
+<main><aside class="left"><button class="sidebtn active" data-page="map"><span>🌍</span>Mapa świata</button><button class="sidebtn" data-page="nation"><span>🚩</span>Moje państwo</button><button class="sidebtn" data-page="wars"><span>⚔️</span>Wojny</button><button class="sidebtn" data-page="loans"><span>💰</span>Ekonomia</button><button class="sidebtn" data-page="ranking"><span>🏆</span>Rankingi</button><button class="sidebtn" data-page="clans"><span>🛡️</span>Klany</button><div class="promo">👑<br><b>Buduj swoje imperium</b><p>Odpowiadaj na pytania i rozwijaj państwo!</p></div></aside>
+<section id="mapPage"><div class="mapbox globe-box"><canvas id="globeCanvas" aria-label="Obracany globus z polami do kupienia"></canvas><div class="maptools"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="resetMap">◎</button><button id="homeMap" title="Pokaż stolicę">🏠</button></div><div class="globe-legend"><span><i class="legend-free"></i> Wolne pole</span><span><i class="legend-owned"></i> Twoje pole</span><span><i class="legend-selected"></i> Wybrane</span></div></div><div class="panel" style="margin-top:12px"><h2>🗺️ Wybrane pole</h2><div class="country"><div class="flag" id="mapTileFlag">🟦</div><div><b id="mapTileName">Pole 1</b><div class="muted" id="mapTileStatus">Wolny teren</div></div></div><p class="gold" style="margin:8px 0">Cena zakupu: 100 000 $</p><button id="mapBuyTile" style="width:100%">🛒 Kup zaznaczone pole za 100 000 $</button><p class="muted" id="mapTileHint" style="font-size:12px">Dotknij kwadracika na globusie, aby wybrać pole.</p></div><div class="mapstats"><span>🌐 Świat strategiczny</span><span>📚 100 pytań geograficznych</span><span>🌐 Wspólny świat online</span></div><div class="columns"><div class="panel"><h2>🌐 Twój globus</h2><p class="muted">Obracaj globus palcem lub myszką. Każdy mały kwadrat na lądzie to osobny teren.</p><p><b class="gold">1 400 pól do zdobycia</b></p></div><div class="panel"><h2>📊 Statystyki mapy</h2><p>Skarbiec: <b id="money2" class="gold">250 000 $</b></p><p>Zdobyte pola: <b id="territories2">1</b></p><p class="muted">Twoje państwo jest oznaczone na globusie wyłącznie cienką kreską nad stolicą.</p></div></div></section>
 <section id="otherPage" class="panel page hidden"></section>
 <aside><div class="panel" style="margin-bottom:12px"><h2>🧩 Wybrane pole</h2><div class="country"><div class="flag" id="countryFlag">🟩</div><div><b id="countryName">Pole 16, 5</b><div class="muted">Cena: <b class="gold">100 000 $</b></div><div class="muted">Status: <span class="good" id="regionStatus">Twoje pierwsze pole</span></div></div></div><button id="buyTile" style="width:100%;margin-top:12px">🛒 Kup to pole — 100 000 $</button><p class="muted" id="tileHint" style="font-size:12px;margin-bottom:0">Zaczynasz z jednym polem. Klikaj kolejne kwadraty, aby je wybierać.</p></div><div class="panel quiz"><div class="quizhead"><h2>🧠 Quiz geograficzny</h2><span class="tag" id="qCount">1 / 100</span></div><div class="progress"><span id="qProgress"></span></div><p id="question">Jakie państwo ma stolicę w Ankarze?</p><div id="answers" class="answergrid"></div><p id="quizResult" class="muted">Poprawna odpowiedź: +25 000 $ i możliwość zdobycia regionu.</p><button id="nextQ" style="width:100%;margin-top:8px" disabled>Następne pytanie →</button></div></aside></main><footer>Atlas Nations 2 • Wersja rozwojowa • Postęp lokalny i wspólny świat multiplayer Atlas Nations 2.</footer><div id="atlasToast" class="atlas-toast" role="status" aria-live="polite"></div>
 
@@ -127,7 +127,9 @@ const state={
  president:previous.president||'',
  nationColor:previous.nationColor||'#28d99a',
  ownedTiles:Array.isArray(previous.ownedTiles)&&previous.ownedTiles.length&&typeof previous.ownedTiles[0]==='number'?previous.ownedTiles:[],
- answered:Array.isArray(previous.answered)?previous.answered:[]
+ answered:Array.isArray(previous.answered)?previous.answered:[],
+ debt:Number(previous.debt)||0,
+ clan:previous.clan||''
 };
 // Jednorazowe wyzerowanie starych numerów pól po zmianie siatki.
 if(localStorage.getItem('atlasGridVersion')!=='2'){
@@ -144,7 +146,7 @@ function render(){
  document.querySelector('#money2').textContent=money();
  document.querySelector('#territories').textContent=state.ownedTiles.length;
  document.querySelector('#territories2').textContent=state.ownedTiles.length+' pól';
- document.querySelector('#nationName').textContent=state.nation;
+ const nationLabel=document.querySelector('#nationName');if(nationLabel)nationLabel.textContent=state.nation;
  document.querySelector('#solved').textContent=state.answered.length+' / 100';
 }
 function pickQuestion(){
@@ -173,7 +175,643 @@ function show(page){
  const content={
  nation:'<h2>🚩 Załóż własne państwo</h2><label for="newNation">Nazwa państwa</label><input id="newNation" maxlength="28" placeholder="Np. Republika Północy"><label for="newPresident">Imię i nazwisko prezydenta</label><input id="newPresident" maxlength="32" placeholder="Wpisz prezydenta"><label for="nationColor">Kolor państwa</label><input id="nationColor" type="color" style="height:48px;padding:4px" value="'+state.nationColor+'"><button id="saveNation">Zapisz państwo</button><p class="muted">Na globusie pojawi się jedna etykieta z nazwą państwa i prezydentem.</p><p class="muted">Posiadane pola: '+state.ownedTiles.length+'</p>',
  wars:'<h2>⚔️ Konflikty</h2><p>Panel wojen jest przygotowany wizualnie. Do prawdziwych wojen między graczami potrzebny jest wspólny serwer online.</p>',
- loans:'<h2>🏦 Skarbiec</h2><p class="big">'+money()+'</p><p>Każdy teren kosztuje 100 000 $. W tej wersji nie ma prawdziwych pożyczek ani synchronizacji online.</p>',
+ loans:'<h2>🏦 Skarbiec i pożyczki</h2><p class="big">'+money()+'</p><p>Pożyczka: 50 000 $ z opłatą 10 000 $. Spłać 60 000 $, gdy będziesz mieć środki.</p><button id="takeLoan" '+((state.debt||0)>0?'disabled':'')+'>💳 Weź pożyczkę 50 000 $</button> <button id="repayLoan" '+(!(state.debt>0)||state.money<state.debt?'disabled':'')+'>Spłać '+Number(state.debt||0).toLocaleString('pl-PL')+' $</button><p id="loanStatus" class="muted">'+(state.debt?'Pozostało do spłaty: '+Number(state.debt).toLocaleString('pl-PL')+' 
+ ranking:'<h2>🏆 Ranking Atlas Nations 2</h2><p>Ranking i logowanie są dostępne bezpośrednio w tej zakładce Atlas Nations 2.</p><p class="muted">Ładowanie panelu rankingu…</p>'
+ };
+ box.innerHTML=content[page]||'';
+ const inp=document.querySelector('#newNation');
+ if(inp){inp.value=state.nation;document.querySelector('#saveNation').onclick=()=>{let n=inp.value.trim();if(n){state.nation=n;state.president=document.querySelector('#newPresident').value.trim();persist();show('nation')}}}
+ const take=document.querySelector('#takeLoan');if(take)take.onclick=()=>{if(state.debt>0)return;state.money+=50000;state.debt=60000;persist();show('loans');};
+ const repay=document.querySelector('#repayLoan');if(repay)repay.onclick=()=>{if(!(state.debt>0)||state.money<state.debt)return;state.money-=state.debt;state.debt=0;persist();show('loans');};
+ const clanSave=document.querySelector('#saveClan');if(clanSave)clanSave.onclick=()=>{const v=document.querySelector('#clanNameInput').value.trim();if(!v)return;state.clan=v;persist();show('clans');};
+}
+document.querySelectorAll('[data-page]').forEach(b=>{
+ b.addEventListener('click',e=>{e.preventDefault();try{show(b.dataset.page);window.scrollTo({top:0,behavior:'smooth'});}catch(err){console.error('Atlas navigation:',err);const box=document.querySelector('#otherPage');if(box){box.classList.remove('hidden');box.textContent='Nie udało się otworzyć zakładki: '+(err.message||err);}}
+});
+});
+// Obsługa awaryjna nawigacji także dla górnego menu na telefonach.
+document.querySelector('nav').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-page]');if(!b)return;
+ e.preventDefault();try{show(b.dataset.page);document.querySelectorAll('nav button[data-page]').forEach(x=>x.classList.toggle('active',x===b));}
+ catch(err){console.error('Atlas nav:',err);}
+});
+
+// Przybliżone kontury lądów. Na globusie znajduje się dokładnie 1400 osobnych pól.
+const landPolygons=[
+[[-168,72],[-140,70],[-125,55],[-130,48],[-117,32],[-105,22],[-98,16],[-82,9],[-78,25],[-60,48],[-82,62],[-110,72]],
+[[-82,12],[-70,8],[-50,-2],[-38,-15],[-48,-35],[-65,-56],[-76,-35],[-80,-5]],
+[[-12,72],[35,72],[65,60],[90,72],[135,65],[175,55],[160,42],[140,35],[120,20],[105,5],[80,8],[65,25],[45,35],[30,35],[15,45],[-5,35],[-15,55]],
+[[-18,36],[5,38],[35,30],[50,10],[40,-10],[30,-34],[15,-35],[-2,-20],[-15,5]],
+[[112,-11],[154,-10],[154,-39],[132,-45],[114,-30]],
+[[-52,82],[-20,80],[-25,60],[-45,58],[-55,70]],
+[[43,-13],[51,-13],[50,-25],[44,-25]],
+[[95,20],[125,20],[130,5],[115,-10],[100,0]],
+[[-10,58],[2,58],[0,50],[-8,50]]
+];
+function insidePoly(lon,lat,poly){
+ let inside=false;
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+  const intersect=((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi+1e-9)+xi);
+  if(intersect)inside=!inside;
+ }
+ return inside;
+}
+function onLand(lon,lat){return landPolygons.some(p=>insidePoly(lon,lat,p))}
+const candidates=[];
+for(let lat=78;lat>=-54;lat-=6)for(let lon=-180;lon<=174;lon+=6){
+ if(onLand(lon,lat))candidates.push({lon,lat});
+}
+// Każde pole pochodzi z regularnej siatki geograficznej 6° × 6°.
+const TILE_COUNT=candidates.length;
+const tiles=[];
+for(let i=0;i<TILE_COUNT;i++){
+ const p=candidates[i];
+ tiles.push({id:i,lon:p.lon,lat:p.lat});
+}
+const canvas=document.querySelector('#globeCanvas'),ctx=canvas.getContext('2d');
+function project(lon,lat,w,h){
+ const L=(lon*Math.PI/180)+rotation, P=lat*Math.PI/180;
+ const x=Math.cos(P)*Math.sin(L);
+ const y=Math.sin(P)*Math.cos(tilt)-Math.cos(P)*Math.cos(L)*Math.sin(tilt);
+ const z=Math.cos(P)*Math.cos(L)*Math.cos(tilt)+Math.sin(P)*Math.sin(tilt);
+ return {x:w/2+x*Math.min(w,h)*.39*zoom,y:h/2-y*Math.min(w,h)*.39*zoom,z};
+}
+const onlineOwned=new Map();
+function drawGlobe(){
+ if(!canvas)return;
+ const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+ if(rect.width<10||rect.height<10){requestAnimationFrame(drawGlobe);return}
+ const w=rect.width,h=rect.height;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);
+ const R=Math.min(w,h)*.39*zoom,cx=w/2,cy=h/2;
+ const halo=ctx.createRadialGradient(cx,cy,R*.82,cx,cy,R*1.16);
+ halo.addColorStop(0,'#2aa8ff22');halo.addColorStop(.7,'#2aa8ff18');halo.addColorStop(1,'#2aa8ff00');
+ ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*1.18,0,Math.PI*2);ctx.fill();
+ const ocean=ctx.createRadialGradient(cx-R*.3,cy-R*.4,R*.08,cx,cy,R);
+ ocean.addColorStop(0,'#1d82b8');ocean.addColorStop(.58,'#075080');ocean.addColorStop(1,'#03172f');
+ ctx.fillStyle=ocean;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();
+ // Linie siatki geograficznej
+ ctx.strokeStyle='#8bd7ff26';ctx.lineWidth=1;
+ for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let lon=-180;lon<=180;lon+=3){const p=project(lon,lat,w,h);if(lon===-180)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}ctx.stroke()}
+ for(let lon=-150;lon<180;lon+=30){ctx.beginPath();for(let lat=-88;lat<=88;lat+=3){const p=project(lon,lat,w,h);if(lat===-88)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}ctx.stroke()}
+ // Pola na regularnej siatce geograficznej.
+ const visible=[];
+ for(const t of tiles){const p=project(t.lon,t.lat,w,h);if(p.z>0)visible.push({t,p})}
+ visible.sort((a,b)=>a.p.z-b.p.z);
+ for(const item of visible){
+  const t=item.t,p=item.p;
+  const key=t.id,owned=state.ownedTiles.includes(key)||onlineOwned.has(key),selected=key===selectedTile;
+  // Stały, czytelny rozmiar pól; mniejszy niż poprzednie 12 px, by zachować odstępy.
+  const tileSize=8;
+  ctx.globalAlpha=.96;
+  ctx.fillStyle=owned?(onlineOwned.get(key)||state.nationColor):(selected?'#ffd166':'#b8d5cc');
+  ctx.fillRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
+  ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':'#102b3b');
+  ctx.lineWidth=selected?2:1;
+  ctx.strokeRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
+ }
+ ctx.globalAlpha=1;
+ const shade=ctx.createRadialGradient(cx-R*.15,cy-R*.22,R*.2,cx,cy,R);
+ shade.addColorStop(.55,'#001b3522');shade.addColorStop(1,'#000b1d88');
+ ctx.fillStyle=shade;ctx.fillRect(cx-R,cy-R,R*2,R*2);
+ if(state.ownedTiles.length){
+  const capital=tiles.find(t=>t.id===state.ownedTiles[0]);
+  if(capital){const anchor=project(capital.lon,capital.lat,w,h);if(anchor.z>0){
+   ctx.save();ctx.strokeStyle=state.nationColor;ctx.lineWidth=2.5;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(anchor.x,anchor.y-5);ctx.lineTo(anchor.x,anchor.y-19);ctx.stroke();
+   ctx.fillStyle=state.nationColor;ctx.beginPath();ctx.arc(anchor.x,anchor.y-5,3,0,Math.PI*2);ctx.fill();
+   // Mały kwadrat nad kreską oznacza stolicę państwa.
+   ctx.fillStyle=state.nationColor;ctx.fillRect(anchor.x-4,anchor.y-27,8,8);
+   ctx.strokeStyle='#ffffffcc';ctx.lineWidth=1.5;ctx.strokeRect(anchor.x-6,anchor.y-31,12,12);
+   const label=(state.nation||'Twoje państwo')+' • '+(state.president||'Prezydent');
+   ctx.font='bold 12px system-ui';const tw=ctx.measureText(label).width;ctx.fillStyle='#06182de8';ctx.fillRect(anchor.x+10,anchor.y-34,Math.min(tw+14,Math.max(100,w*.42)),24);
+   ctx.strokeStyle=state.nationColor;ctx.lineWidth=1;ctx.strokeRect(anchor.x+10,anchor.y-34,Math.min(tw+14,Math.max(100,w*.42)),24);
+   ctx.fillStyle='#ffffff';ctx.textBaseline='middle';ctx.fillText(label,anchor.x+16,anchor.y-22,Math.max(80,w*.38));
+   ctx.restore();
+  }}
+ }
+
+ ctx.restore();
+ // obrys atmosfery
+ ctx.strokeStyle='#78d5ff88';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
+}
+function updateTilePanel(){
+ const t=tiles[selectedTile],owned=state.ownedTiles.includes(selectedTile);
+ document.querySelector('#countryName').textContent='Teren '+(selectedTile+1)+' / '+TILE_COUNT;
+ document.querySelector('#countryFlag').textContent=owned?'🟩':'🟦';
+ document.querySelector('#regionStatus').textContent=owned?'Twoje terytorium':'Wolny teren';
+ document.querySelector('#regionStatus').className=owned?'good':'gold';
+ const b=document.querySelector('#buyTile');
+ b.disabled=owned||state.money<TILE_PRICE;
+ const mb=document.querySelector('#mapBuyTile');if(mb){mb.disabled=owned||state.money<TILE_PRICE;mb.textContent=owned?'✓ To pole jest Twoje':'🛒 Kup zaznaczone pole za 100 000 
+ b.textContent=owned?'✓ To pole jest Twoje':(state.money<TILE_PRICE?'Za mało pieniędzy':'🛒 Kup teren — 100 000 $');
+ document.querySelector('#tileHint').textContent=owned?'To pole należy już do Twojego państwa.':(state.money<TILE_PRICE?'Zdobądź pieniądze w quizie.':'Wybrane pole czeka na zakup.');
+}
+function selectNearestTile(clientX,clientY){
+ const rect=canvas.getBoundingClientRect(),x=clientX-rect.left,y=clientY-rect.top,w=rect.width,h=rect.height;
+ let best=-1,bestD=Infinity;
+ for(const t of tiles){const p=project(t.lon,t.lat,w,h);if(p.z<=0)continue;const d=(p.x-x)**2+(p.y-y)**2;if(d<bestD){bestD=d;best=t.id}}
+ if(best>=0&&bestD<Math.pow(Math.min(w,h)*.075,2)){selectedTile=best;updateTilePanel();drawGlobe()}
+}
+let pointerMoved=false,spinV=0,tiltV=0,inertiaFrame=0;
+function glideGlobe(){
+ if(Math.abs(spinV)+Math.abs(tiltV)<.00025){spinV=0;tiltV=0;inertiaFrame=0;return}
+ rotation+=spinV;tilt=Math.max(-.9,Math.min(.9,tilt+tiltV));spinV*=.94;tiltV*=.94;drawGlobe();
+ inertiaFrame=requestAnimationFrame(glideGlobe);
+}
+canvas.addEventListener('pointerdown',e=>{dragging=true;pointerMoved=false;spinV=0;tiltV=0;if(inertiaFrame){cancelAnimationFrame(inertiaFrame);inertiaFrame=0}lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)pointerMoved=true;rotation+=dx*.008;tilt=Math.max(-.9,Math.min(.9,tilt+dy*.005));spinV=dx*.0011;tiltV=dy*.00065;lastX=e.clientX;lastY=e.clientY;drawGlobe()});
+canvas.addEventListener('pointerup',e=>{if(dragging){dragging=false;if(!pointerMoved)selectNearestTile(e.clientX,e.clientY);else if(!inertiaFrame)inertiaFrame=requestAnimationFrame(glideGlobe)}});
+canvas.addEventListener('pointercancel',()=>{dragging=false;pointerMoved=false;spinV=0;tiltV=0});
+document.querySelector('#mapBuyTile').addEventListener('click',()=>document.querySelector('#buyTile').click());
+document.querySelector('#buyTile').addEventListener('click',()=>{
+ if(state.ownedTiles.includes(selectedTile)||state.money<TILE_PRICE)return;
+ state.money-=TILE_PRICE;state.ownedTiles.push(selectedTile);persist();
+ document.querySelector('#quizResult').textContent='Kupiono teren '+(selectedTile+1)+'! Twoje państwo ma teraz '+state.ownedTiles.length+' pól.';
+});
+document.querySelector('#zoomIn').onclick=()=>{zoom=Math.min(1.7,zoom+.12);drawGlobe()};
+document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.75,zoom-.12);drawGlobe()};
+document.querySelector('#resetMap').onclick=()=>{zoom=1;rotation=0;tilt=0;drawGlobe()};
+ document.querySelector('#homeMap').onclick=()=>{const capital=tiles.find(t=>t.id===state.ownedTiles[0]);if(capital){rotation=-(capital.lon*Math.PI/180);tilt=capital.lat*Math.PI/180;zoom=1.25;drawGlobe()}};
+window.addEventListener('resize',drawGlobe);
+render();updateTilePanel();pickQuestion();
+// Narysuj globus po zakończeniu układania strony; ponów po krótkiej chwili na telefonach.
+requestAnimationFrame(()=>{drawGlobe();setTimeout(drawGlobe,250);setTimeout(drawGlobe,900)});
+
+let atlasClient=null,atlasAccount=null,atlasFunctions=null,atlasUser=null,atlasNation=null;
+function atlasInit(){
+ if(!window.Appwrite){console.warn('Nie udało się załadować Appwrite SDK');return false}
+ atlasClient=new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b32132d00348b2669e8');
+ atlasAccount=new Appwrite.Account(atlasClient);atlasFunctions=new Appwrite.Functions(atlasClient);return true;
+}
+function atlasNotify(message,kind='bad'){
+ const el=document.querySelector('#atlasToast');if(!el)return;
+ el.textContent=(kind==='ok'?'✓ ':kind==='info'?'ℹ ':'✕ ')+String(message);
+ el.className='atlas-toast '+(kind==='ok'?'ok':kind==='info'?'info':'bad');
+ clearTimeout(window.atlasToastTimer);window.atlasToastTimer=setTimeout(()=>{el.className='atlas-toast'},6500);
+}
+async function atlasApi(action,data={}){
+ if(!atlasFunctions)throw new Error('Nie udało się połączyć z serwerem gry. Odśwież stronę.');
+ const ex=await atlasFunctions.createExecution('atlas-nations-api',JSON.stringify({action,...data}),false,'/','POST',{'Content-Type':'application/json'});
+ let body=ex.responseBody||'';
+ if(!body&&ex.$id&&ex.status!=='failed'){
+  for(let i=0;i<8&&!body;i++){await new Promise(r=>setTimeout(r,350));const check=await atlasFunctions.getExecution('atlas-nations-api',ex.$id);body=check.responseBody||'';if(check.status==='failed')throw new Error(check.errors||'Serwer gry zgłosił błąd.');}
+ }
+ let out={};try{out=JSON.parse(body||'{}')}catch(e){throw new Error('Serwer zwrócił nieczytelną odpowiedź. Spróbuj ponownie.')}
+ if(!out.ok)throw new Error(out.error||'Operacja nie powiodła się.');
+ return out;
+}
+async function atlasRefreshWorld(){
+ try{const w=await atlasApi('world');onlineOwned.clear();(w.tiles||[]).forEach(t=>onlineOwned.set(Number(t.tileIndex),t.color||'#28d99a'));drawGlobe();}catch(e){console.warn('Atlas world:',e.message)}
+}
+function atlasAccountMarkup(){
+ return '<div class="panel" style="margin:12px 0"><h3>🔐 Konto gracza</h3><label>E-mail</label><input id="atlasEmail" type="email" placeholder="twoj@email.pl"><label>Hasło</label><input id="atlasPassword" type="password" placeholder="Minimum 8 znaków"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="atlasLogin">Zaloguj</button><button id="atlasSignup">Utwórz konto</button><button id="atlasRecovery">Odzyskaj hasło</button><button id="atlasLogout" class="hidden">Wyloguj</button></div><p id="atlasAuthStatus" class="muted">Zaloguj się lub utwórz konto, aby dołączyć do wspólnego świata.</p></div><div class="panel" style="margin:12px 0"><h3>🚩 Państwo w multiplayerze</h3><label>Nazwa państwa</label><input id="atlasNationName" maxlength="64" placeholder="Nazwa państwa"><label>Prezydent</label><input id="atlasPresident" maxlength="64" placeholder="Imię prezydenta"><label>Kolor państwa</label><input id="atlasColor" type="color" value="'+state.nationColor+'" style="height:44px"><button id="atlasJoin">🌍 Dołącz / zsynchronizuj państwo</button><p class="muted">Twoja obecna gra i zapis lokalny pozostają zachowane.</p></div>';
+}
+async function atlasLoadUser(){
+ try{atlasUser=await atlasAccount.get();document.querySelector('#atlasAuthStatus').textContent='Zalogowano: '+atlasUser.email;document.querySelector('#atlasLogout').classList.remove('hidden');}
+ catch(e){atlasUser=null;const st=document.querySelector('#atlasAuthStatus');if(st)st.textContent='Nie jesteś zalogowany.'}
+}
+async function atlasJoin(){
+ if(!atlasUser)throw new Error('Najpierw zaloguj się lub utwórz konto.');
+ const nm=document.querySelector('#atlasNationName').value.trim()||state.nation;
+ const pr=document.querySelector('#atlasPresident').value.trim()||state.president||atlasUser.name||'Gracz';
+ 
+ let result=await atlasApi('register',{nationName:nm,president:pr,color:document.querySelector('#atlasColor').value||state.nationColor,balance:state.money,legacyTiles:state.ownedTiles});
+ if(result.existing&&nm&&(nm!==result.nation.nationName||pr!==result.nation.president||document.querySelector('#atlasColor').value!==result.nation.color)) result=await atlasApi('rename',{nationName:nm,president:pr,color:document.querySelector('#atlasColor').value||state.nationColor});
+ atlasNation=result.nation;state.nation=atlasNation.nationName;state.president=atlasNation.president;state.nationColor=atlasNation.color;state.money=Number(atlasNation.balance);persist();
+ document.querySelector('#atlasAuthStatus').textContent='Państwo połączone ze wspólnym światem: '+state.nation;atlasNotify('Państwo połączone ze wspólnym światem.','ok');
+ await atlasRefreshWorld();return result;
+}
+async function atlasRenderRanking(){
+ const box=document.querySelector('#otherPage');
+ box.innerHTML='<h2>🏆 Ranking Atlas Nations 2</h2>'+atlasAccountMarkup()+'<div id="atlasRankingRows" class="panel">Wczytywanie rankingu…</div>';
+ const rowsBox=document.querySelector('#atlasRankingRows');
+ const cacheKey='atlas_nations_leaderboard_cache_v1';
+ const renderRows=(rows)=>{rowsBox.innerHTML='<h3>🌐 Państwa graczy ('+rows.length+')</h3>'+(rows.length?rows.map((n,i)=>'<div style="display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #245078"><b class="gold">#'+(i+1)+'</b><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+atlasEsc(n.color||'#28d99a')+'"></span><div style="flex:1"><b>'+atlasEsc(n.nationName)+'</b><div class="muted">Prezydent: '+atlasEsc(n.president)+' • '+Number(n.tilesCount||0)+' pól</div></div></div>').join(''):'<p class="muted">Nie ma jeszcze zarejestrowanych państw. Dołącz jako pierwszy!</p>');};
+ try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(Array.isArray(cached)&&cached.length)renderRows(cached);}catch(e){}
+ const userPromise=atlasLoadUser();
+ const email=document.querySelector('#atlasEmail'),pass=document.querySelector('#atlasPassword');
+ document.querySelector('#atlasLogin').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim()||!pass.value)throw new Error('Wpisz e-mail i hasło.');await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Zalogowano i wczytano Twoje państwo.','ok');atlasRenderRanking()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasRecovery').onclick=async()=>{try{if(!email.value.trim())throw new Error('Najpierw wpisz adres e-mail.');await atlasAccount.createRecovery(email.value.trim(),window.location.origin+window.location.pathname);document.querySelector('#atlasAuthStatus').textContent='Wysłano wiadomość z linkiem do zmiany hasła. Sprawdź pocztę i spam.';atlasNotify('Wysłano link do odzyskania hasła. Sprawdź pocztę.','ok')}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasSignup').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim())throw new Error('Wpisz adres e-mail.');if(pass.value.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');await atlasAccount.create(Appwrite.ID.unique(),email.value.trim(),pass.value);await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Konto utworzone, zalogowano i utworzono państwo.','ok');atlasRenderRanking()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;atlasRenderRanking()}catch(e){}};
+ document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();await atlasRenderRanking()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
+ try{const r=await atlasApi('leaderboard');const rows=r.nations||[];try{localStorage.setItem(cacheKey,JSON.stringify(rows));}catch(e){}renderRows(rows);}
+ catch(e){if(!rowsBox.innerHTML.includes('<h3>'))rowsBox.textContent='Nie udało się pobrać rankingu: '+e.message;else atlasNotify('Nie udało się odświeżyć rankingu. Pokazuję ostatnio zapisane dane.','bad');}
+ await userPromise;
+}
+function atlasEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function atlasRenderWars(){
+ const box=document.querySelector('#otherPage');box.innerHTML='<h2>⚔️ Wojny między państwami</h2>'+atlasAccountMarkup()+'<div id="atlasWarsRows" class="panel">Pobieranie konfliktów…</div>';
+ await atlasLoadUser();
+ const email=document.querySelector('#atlasEmail'),pass=document.querySelector('#atlasPassword');
+ document.querySelector('#atlasLogin').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim()||!pass.value)throw new Error('Wpisz e-mail i hasło.');await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Zalogowano i wczytano Twoje państwo.','ok');atlasRenderWars()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};document.querySelector('#atlasRecovery').onclick=async()=>{try{if(!email.value.trim())throw new Error('Najpierw wpisz adres e-mail.');await atlasAccount.createRecovery(email.value.trim(),window.location.origin+window.location.pathname);document.querySelector('#atlasAuthStatus').textContent='Wysłano wiadomość z linkiem do zmiany hasła. Sprawdź pocztę i spam.';atlasNotify('Wysłano link do odzyskania hasła. Sprawdź pocztę.','ok')}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasSignup').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim())throw new Error('Wpisz adres e-mail.');if(pass.value.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');await atlasAccount.create(Appwrite.ID.unique(),email.value.trim(),pass.value);await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Konto utworzone, zalogowano i utworzono państwo.','ok');atlasRenderWars()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;atlasRenderWars()}catch(e){}};
+ document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();await atlasRenderWars()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
+ try{
+  const [wr,lr]=await Promise.all([atlasApi('wars'),atlasApi('leaderboard')]),wars=wr.wars||[],nations=lr.nations||[];
+  const others=nations.filter(n=>atlasUser&&n.ownerId!==atlasUser.$id);
+  const target=others.map(n=>'<option value="'+atlasEsc(n.ownerId)+'">'+atlasEsc(n.nationName)+'</option>').join('');
+  document.querySelector('#atlasWarsRows').innerHTML='<h3>Wypowiedz wojnę</h3><select id="atlasWarTarget" style="width:100%;padding:11px;border-radius:9px;background:#06172b;color:white;border:1px solid #245078;margin:5px 0 10px">'+(target||'<option value="">Brak innych państw</option>')+'</select><button id="atlasDeclareWar" '+(!atlasUser||!others.length?'disabled':'')+'>⚔️ Wypowiedz wojnę</button><p id="atlasWarMessage" class="muted"></p><h3 style="margin-top:20px">Aktywne i zakończone konflikty</h3>'+(wars.length?wars.map(w=>'<div style="padding:10px;border-bottom:1px solid #245078"><b>'+atlasEsc(w.attackerName)+' ⚔️ '+atlasEsc(w.defenderName)+'</b><div class="muted">Status: '+atlasEsc(w.status)+' • '+new Date(w.createdAt).toLocaleString('pl-PL')+'</div>'+(atlasUser&&(w.attackerId===atlasUser.$id||w.defenderId===atlasUser.$id)&&w.status==='active'?'<button data-endwar="'+atlasEsc(w.$id)+'" style="margin-top:7px">Zakończ konflikt</button>':'')+'</div>').join(''):'<p class="muted">Nie ma jeszcze konfliktów.</p>');
+  document.querySelector('#atlasDeclareWar').onclick=async()=>{try{if(!atlasUser)throw new Error('Zaloguj się i dołącz do gry.');await atlasApi('declareWar',{defenderId:document.querySelector('#atlasWarTarget').value});atlasRenderWars()}catch(e){document.querySelector('#atlasWarMessage').textContent=e.message}};
+  document.querySelectorAll('[data-endwar]').forEach(b=>b.onclick=async()=>{try{await atlasApi('endWar',{warId:b.dataset.endwar});atlasRenderWars()}catch(e){document.querySelector('#atlasWarMessage').textContent=e.message}});
+ }catch(e){document.querySelector('#atlasWarsRows').textContent='Nie udało się pobrać wojen: '+e.message}
+}
+const atlasOriginalShow=show;
+show=function(page){if(page==='clans'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.add('hidden');document.querySelector('#otherPage').classList.remove('hidden');atlasOriginalShow(page);return}if(page==='ranking'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.add('hidden');document.querySelector('#otherPage').classList.remove('hidden');atlasRenderRanking();return}if(page==='wars'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.add('hidden');document.querySelector('#otherPage').classList.remove('hidden');atlasRenderWars();return}atlasOriginalShow(page)};
+document.querySelector('#buyTile').addEventListener('click',async e=>{if(!atlasUser||!atlasNation)return; e.stopImmediatePropagation();try{const r=await atlasApi('claim',{tileIndex:selectedTile});state.money=Number(r.nation.balance);state.ownedTiles.push(selectedTile);persist();await atlasRefreshWorld();document.querySelector('#tileHint').textContent='Pole kupione i zapisane online!';atlasNotify('Terytorium kupione i zapisane online.','ok');}catch(err){document.querySelector('#tileHint').textContent=err.message;atlasNotify(err.message,'bad')}},true);
+if(atlasInit()){
+ atlasRefreshWorld();setInterval(atlasRefreshWorld,15000);atlasAccount.get().then(u=>{atlasUser=u}).catch(()=>{});
+ const recoveryParams=new URLSearchParams(window.location.search),recoveryUser=recoveryParams.get('userId'),recoverySecret=recoveryParams.get('secret');
+ if(recoveryUser&&recoverySecret){
+  setTimeout(async()=>{try{const next=prompt('Ustaw nowe hasło do Atlas Nations 2 (minimum 8 znaków):');if(!next)return;if(next.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');const again=prompt('Wpisz nowe hasło jeszcze raz:');if(again!==next)throw new Error('Hasła nie są takie same. Otwórz ponownie link z wiadomości.');await atlasAccount.updateRecovery(recoveryUser,recoverySecret,next);window.history.replaceState({},document.title,window.location.pathname);atlasNotify('Hasło zmienione! Możesz teraz zalogować się do Atlas Nations 2.','ok');}catch(e){atlasNotify(e.message||'Nie udało się zmienić hasła.','bad')}},400);
+ }
+}
+
+</script></body></html>:'Nie masz aktywnej pożyczki.')+'</p>',
+ clans:'<h2>🛡️ Klany</h2><p>Twórz klan lub wpisz nazwę klanu, aby zapisać go w swoim profilu na tym urządzeniu.</p><label>Nazwa klanu</label><input id="clanNameInput" maxlength="32" placeholder="Np. Północne Imperium"><button id="saveClan">🛡️ Utwórz / dołącz</button><p id="clanStatus" class="muted">'+(state.clan?'Twój klan: '+String(state.clan):'Nie należysz jeszcze do klanu.')+'</p><p class="muted">Uwaga: zapisy klanów są na razie lokalne; wspólne klany online wymagają osobnego modułu serwera.</p>',
+ ranking:'<h2>🏆 Ranking Atlas Nations 2</h2><p>Ranking i logowanie są dostępne bezpośrednio w tej zakładce Atlas Nations 2.</p><p class="muted">Ładowanie panelu rankingu…</p>'
+ };
+ box.innerHTML=content[page]||'';
+ const inp=document.querySelector('#newNation');
+ if(inp){inp.value=state.nation;document.querySelector('#saveNation').onclick=()=>{let n=inp.value.trim();if(n){state.nation=n;persist();show('nation')}}}
+}
+document.querySelectorAll('[data-page]').forEach(b=>{
+ b.addEventListener('click',e=>{e.preventDefault();try{show(b.dataset.page);window.scrollTo({top:0,behavior:'smooth'});}catch(err){console.error('Atlas navigation:',err);const box=document.querySelector('#otherPage');if(box){box.classList.remove('hidden');box.textContent='Nie udało się otworzyć zakładki: '+(err.message||err);}}
+});
+});
+// Obsługa awaryjna nawigacji także dla górnego menu na telefonach.
+document.querySelector('nav').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-page]');if(!b)return;
+ e.preventDefault();try{show(b.dataset.page);document.querySelectorAll('nav button[data-page]').forEach(x=>x.classList.toggle('active',x===b));}
+ catch(err){console.error('Atlas nav:',err);}
+});
+
+// Przybliżone kontury lądów. Na globusie znajduje się dokładnie 1400 osobnych pól.
+const landPolygons=[
+[[-168,72],[-140,70],[-125,55],[-130,48],[-117,32],[-105,22],[-98,16],[-82,9],[-78,25],[-60,48],[-82,62],[-110,72]],
+[[-82,12],[-70,8],[-50,-2],[-38,-15],[-48,-35],[-65,-56],[-76,-35],[-80,-5]],
+[[-12,72],[35,72],[65,60],[90,72],[135,65],[175,55],[160,42],[140,35],[120,20],[105,5],[80,8],[65,25],[45,35],[30,35],[15,45],[-5,35],[-15,55]],
+[[-18,36],[5,38],[35,30],[50,10],[40,-10],[30,-34],[15,-35],[-2,-20],[-15,5]],
+[[112,-11],[154,-10],[154,-39],[132,-45],[114,-30]],
+[[-52,82],[-20,80],[-25,60],[-45,58],[-55,70]],
+[[43,-13],[51,-13],[50,-25],[44,-25]],
+[[95,20],[125,20],[130,5],[115,-10],[100,0]],
+[[-10,58],[2,58],[0,50],[-8,50]]
+];
+function insidePoly(lon,lat,poly){
+ let inside=false;
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+  const intersect=((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi+1e-9)+xi);
+  if(intersect)inside=!inside;
+ }
+ return inside;
+}
+function onLand(lon,lat){return landPolygons.some(p=>insidePoly(lon,lat,p))}
+const candidates=[];
+for(let lat=78;lat>=-54;lat-=6)for(let lon=-180;lon<=174;lon+=6){
+ if(onLand(lon,lat))candidates.push({lon,lat});
+}
+// Każde pole pochodzi z regularnej siatki geograficznej 6° × 6°.
+const TILE_COUNT=candidates.length;
+const tiles=[];
+for(let i=0;i<TILE_COUNT;i++){
+ const p=candidates[i];
+ tiles.push({id:i,lon:p.lon,lat:p.lat});
+}
+const canvas=document.querySelector('#globeCanvas'),ctx=canvas.getContext('2d');
+function project(lon,lat,w,h){
+ const L=(lon*Math.PI/180)+rotation, P=lat*Math.PI/180;
+ const x=Math.cos(P)*Math.sin(L);
+ const y=Math.sin(P)*Math.cos(tilt)-Math.cos(P)*Math.cos(L)*Math.sin(tilt);
+ const z=Math.cos(P)*Math.cos(L)*Math.cos(tilt)+Math.sin(P)*Math.sin(tilt);
+ return {x:w/2+x*Math.min(w,h)*.39*zoom,y:h/2-y*Math.min(w,h)*.39*zoom,z};
+}
+const onlineOwned=new Map();
+function drawGlobe(){
+ if(!canvas)return;
+ const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+ if(rect.width<10||rect.height<10){requestAnimationFrame(drawGlobe);return}
+ const w=rect.width,h=rect.height;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);
+ const R=Math.min(w,h)*.39*zoom,cx=w/2,cy=h/2;
+ const halo=ctx.createRadialGradient(cx,cy,R*.82,cx,cy,R*1.16);
+ halo.addColorStop(0,'#2aa8ff22');halo.addColorStop(.7,'#2aa8ff18');halo.addColorStop(1,'#2aa8ff00');
+ ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*1.18,0,Math.PI*2);ctx.fill();
+ const ocean=ctx.createRadialGradient(cx-R*.3,cy-R*.4,R*.08,cx,cy,R);
+ ocean.addColorStop(0,'#1d82b8');ocean.addColorStop(.58,'#075080');ocean.addColorStop(1,'#03172f');
+ ctx.fillStyle=ocean;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();
+ // Linie siatki geograficznej
+ ctx.strokeStyle='#8bd7ff26';ctx.lineWidth=1;
+ for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let lon=-180;lon<=180;lon+=3){const p=project(lon,lat,w,h);if(lon===-180)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}ctx.stroke()}
+ for(let lon=-150;lon<180;lon+=30){ctx.beginPath();for(let lat=-88;lat<=88;lat+=3){const p=project(lon,lat,w,h);if(lat===-88)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}ctx.stroke()}
+ // Pola na regularnej siatce geograficznej.
+ const visible=[];
+ for(const t of tiles){const p=project(t.lon,t.lat,w,h);if(p.z>0)visible.push({t,p})}
+ visible.sort((a,b)=>a.p.z-b.p.z);
+ for(const item of visible){
+  const t=item.t,p=item.p;
+  const key=t.id,owned=state.ownedTiles.includes(key)||onlineOwned.has(key),selected=key===selectedTile;
+  // Stały, czytelny rozmiar pól; mniejszy niż poprzednie 12 px, by zachować odstępy.
+  const tileSize=8;
+  ctx.globalAlpha=.96;
+  ctx.fillStyle=owned?(onlineOwned.get(key)||state.nationColor):(selected?'#ffd166':'#b8d5cc');
+  ctx.fillRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
+  ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':'#102b3b');
+  ctx.lineWidth=selected?2:1;
+  ctx.strokeRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
+ }
+ ctx.globalAlpha=1;
+ const shade=ctx.createRadialGradient(cx-R*.15,cy-R*.22,R*.2,cx,cy,R);
+ shade.addColorStop(.55,'#001b3522');shade.addColorStop(1,'#000b1d88');
+ ctx.fillStyle=shade;ctx.fillRect(cx-R,cy-R,R*2,R*2);
+ if(state.ownedTiles.length){
+  const capital=tiles.find(t=>t.id===state.ownedTiles[0]);
+  if(capital){const anchor=project(capital.lon,capital.lat,w,h);if(anchor.z>0){
+   ctx.save();ctx.strokeStyle=state.nationColor;ctx.lineWidth=2.5;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(anchor.x,anchor.y-5);ctx.lineTo(anchor.x,anchor.y-19);ctx.stroke();
+   ctx.fillStyle=state.nationColor;ctx.beginPath();ctx.arc(anchor.x,anchor.y-5,3,0,Math.PI*2);ctx.fill();
+   // Mały kwadrat nad kreską oznacza stolicę państwa.
+   ctx.fillStyle=state.nationColor;ctx.fillRect(anchor.x-4,anchor.y-27,8,8);
+   ctx.strokeStyle='#ffffffcc';ctx.lineWidth=1;ctx.strokeRect(anchor.x-4,anchor.y-27,8,8);
+   ctx.restore();
+  }}
+ }
+
+ ctx.restore();
+ // obrys atmosfery
+ ctx.strokeStyle='#78d5ff88';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
+}
+function updateTilePanel(){
+ const t=tiles[selectedTile],owned=state.ownedTiles.includes(selectedTile);
+ document.querySelector('#countryName').textContent='Teren '+(selectedTile+1)+' / '+TILE_COUNT;
+ document.querySelector('#countryFlag').textContent=owned?'🟩':'🟦';
+ document.querySelector('#regionStatus').textContent=owned?'Twoje terytorium':'Wolny teren';
+ document.querySelector('#regionStatus').className=owned?'good':'gold';
+ const b=document.querySelector('#buyTile');
+ b.disabled=owned||state.money<TILE_PRICE;
+ b.textContent=owned?'✓ To pole jest Twoje':(state.money<TILE_PRICE?'Za mało pieniędzy':'🛒 Kup teren — 100 000 $');
+ document.querySelector('#tileHint').textContent=owned?'To pole należy już do Twojego państwa.':(state.money<TILE_PRICE?'Zdobądź pieniądze w quizie.':'Wybrane pole czeka na zakup.');
+}
+function selectNearestTile(clientX,clientY){
+ const rect=canvas.getBoundingClientRect(),x=clientX-rect.left,y=clientY-rect.top,w=rect.width,h=rect.height;
+ let best=-1,bestD=Infinity;
+ for(const t of tiles){const p=project(t.lon,t.lat,w,h);if(p.z<=0)continue;const d=(p.x-x)**2+(p.y-y)**2;if(d<bestD){bestD=d;best=t.id}}
+ if(best>=0&&bestD<Math.pow(Math.min(w,h)*.075,2)){selectedTile=best;updateTilePanel();drawGlobe()}
+}
+let pointerMoved=false,spinV=0,tiltV=0,inertiaFrame=0;
+function glideGlobe(){
+ if(Math.abs(spinV)+Math.abs(tiltV)<.00025){spinV=0;tiltV=0;inertiaFrame=0;return}
+ rotation+=spinV;tilt=Math.max(-.9,Math.min(.9,tilt+tiltV));spinV*=.94;tiltV*=.94;drawGlobe();
+ inertiaFrame=requestAnimationFrame(glideGlobe);
+}
+canvas.addEventListener('pointerdown',e=>{dragging=true;pointerMoved=false;spinV=0;tiltV=0;if(inertiaFrame){cancelAnimationFrame(inertiaFrame);inertiaFrame=0}lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)pointerMoved=true;rotation+=dx*.008;tilt=Math.max(-.9,Math.min(.9,tilt+dy*.005));spinV=dx*.0011;tiltV=dy*.00065;lastX=e.clientX;lastY=e.clientY;drawGlobe()});
+canvas.addEventListener('pointerup',e=>{if(dragging){dragging=false;if(!pointerMoved)selectNearestTile(e.clientX,e.clientY);else if(!inertiaFrame)inertiaFrame=requestAnimationFrame(glideGlobe)}});
+canvas.addEventListener('pointercancel',()=>{dragging=false;pointerMoved=false;spinV=0;tiltV=0});
+document.querySelector('#buyTile').addEventListener('click',()=>{
+ if(state.ownedTiles.includes(selectedTile)||state.money<TILE_PRICE)return;
+ state.money-=TILE_PRICE;state.ownedTiles.push(selectedTile);persist();
+ document.querySelector('#quizResult').textContent='Kupiono teren '+(selectedTile+1)+'! Twoje państwo ma teraz '+state.ownedTiles.length+' pól.';
+});
+document.querySelector('#zoomIn').onclick=()=>{zoom=Math.min(1.7,zoom+.12);drawGlobe()};
+document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.75,zoom-.12);drawGlobe()};
+document.querySelector('#resetMap').onclick=()=>{zoom=1;rotation=0;tilt=0;drawGlobe()};
+ document.querySelector('#homeMap').onclick=()=>{const capital=tiles.find(t=>t.id===state.ownedTiles[0]);if(capital){rotation=-(capital.lon*Math.PI/180);tilt=capital.lat*Math.PI/180;zoom=1.25;drawGlobe()}};
+window.addEventListener('resize',drawGlobe);
+render();updateTilePanel();pickQuestion();
+// Narysuj globus po zakończeniu układania strony; ponów po krótkiej chwili na telefonach.
+requestAnimationFrame(()=>{drawGlobe();setTimeout(drawGlobe,250);setTimeout(drawGlobe,900)});
+
+let atlasClient=null,atlasAccount=null,atlasFunctions=null,atlasUser=null,atlasNation=null;
+function atlasInit(){
+ if(!window.Appwrite){console.warn('Nie udało się załadować Appwrite SDK');return false}
+ atlasClient=new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b32132d00348b2669e8');
+ atlasAccount=new Appwrite.Account(atlasClient);atlasFunctions=new Appwrite.Functions(atlasClient);return true;
+}
+function atlasNotify(message,kind='bad'){
+ const el=document.querySelector('#atlasToast');if(!el)return;
+ el.textContent=(kind==='ok'?'✓ ':kind==='info'?'ℹ ':'✕ ')+String(message);
+ el.className='atlas-toast '+(kind==='ok'?'ok':kind==='info'?'info':'bad');
+ clearTimeout(window.atlasToastTimer);window.atlasToastTimer=setTimeout(()=>{el.className='atlas-toast'},6500);
+}
+async function atlasApi(action,data={}){
+ if(!atlasFunctions)throw new Error('Nie udało się połączyć z serwerem gry. Odśwież stronę.');
+ const ex=await atlasFunctions.createExecution('atlas-nations-api',JSON.stringify({action,...data}),false,'/','POST',{'Content-Type':'application/json'});
+ let body=ex.responseBody||'';
+ if(!body&&ex.$id&&ex.status!=='failed'){
+  for(let i=0;i<8&&!body;i++){await new Promise(r=>setTimeout(r,350));const check=await atlasFunctions.getExecution('atlas-nations-api',ex.$id);body=check.responseBody||'';if(check.status==='failed')throw new Error(check.errors||'Serwer gry zgłosił błąd.');}
+ }
+ let out={};try{out=JSON.parse(body||'{}')}catch(e){throw new Error('Serwer zwrócił nieczytelną odpowiedź. Spróbuj ponownie.')}
+ if(!out.ok)throw new Error(out.error||'Operacja nie powiodła się.');
+ return out;
+}
+async function atlasRefreshWorld(){
+ try{const w=await atlasApi('world');onlineOwned.clear();(w.tiles||[]).forEach(t=>onlineOwned.set(Number(t.tileIndex),t.color||'#28d99a'));drawGlobe();}catch(e){console.warn('Atlas world:',e.message)}
+}
+function atlasAccountMarkup(){
+ return '<div class="panel" style="margin:12px 0"><h3>🔐 Konto gracza</h3><label>E-mail</label><input id="atlasEmail" type="email" placeholder="twoj@email.pl"><label>Hasło</label><input id="atlasPassword" type="password" placeholder="Minimum 8 znaków"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="atlasLogin">Zaloguj</button><button id="atlasSignup">Utwórz konto</button><button id="atlasRecovery">Odzyskaj hasło</button><button id="atlasLogout" class="hidden">Wyloguj</button></div><p id="atlasAuthStatus" class="muted">Zaloguj się lub utwórz konto, aby dołączyć do wspólnego świata.</p></div><div class="panel" style="margin:12px 0"><h3>🚩 Państwo w multiplayerze</h3><label>Nazwa państwa</label><input id="atlasNationName" maxlength="64" placeholder="Nazwa państwa"><label>Prezydent</label><input id="atlasPresident" maxlength="64" placeholder="Imię prezydenta"><label>Kolor państwa</label><input id="atlasColor" type="color" value="'+state.nationColor+'" style="height:44px"><button id="atlasJoin">🌍 Dołącz / zsynchronizuj państwo</button><p class="muted">Twoja obecna gra i zapis lokalny pozostają zachowane.</p></div>';
+}
+async function atlasLoadUser(){
+ try{atlasUser=await atlasAccount.get();document.querySelector('#atlasAuthStatus').textContent='Zalogowano: '+atlasUser.email;document.querySelector('#atlasLogout').classList.remove('hidden');}
+ catch(e){atlasUser=null;const st=document.querySelector('#atlasAuthStatus');if(st)st.textContent='Nie jesteś zalogowany.'}
+}
+async function atlasJoin(){
+ if(!atlasUser)throw new Error('Najpierw zaloguj się lub utwórz konto.');
+ const nm=document.querySelector('#atlasNationName').value.trim()||state.nation;
+ const pr=document.querySelector('#atlasPresident').value.trim()||state.president||atlasUser.name||'Gracz';
+ 
+ let result=await atlasApi('register',{nationName:nm,president:pr,color:document.querySelector('#atlasColor').value||state.nationColor,balance:state.money,legacyTiles:state.ownedTiles});
+ if(result.existing&&nm&&(nm!==result.nation.nationName||pr!==result.nation.president||document.querySelector('#atlasColor').value!==result.nation.color)) result=await atlasApi('rename',{nationName:nm,president:pr,color:document.querySelector('#atlasColor').value||state.nationColor});
+ atlasNation=result.nation;state.nation=atlasNation.nationName;state.president=atlasNation.president;state.nationColor=atlasNation.color;state.money=Number(atlasNation.balance);persist();
+ document.querySelector('#atlasAuthStatus').textContent='Państwo połączone ze wspólnym światem: '+state.nation;atlasNotify('Państwo połączone ze wspólnym światem.','ok');
+ await atlasRefreshWorld();return result;
+}
+async function atlasRenderRanking(){
+ const box=document.querySelector('#otherPage');
+ box.innerHTML='<h2>🏆 Ranking Atlas Nations 2</h2>'+atlasAccountMarkup()+'<div id="atlasRankingRows" class="panel">Wczytywanie rankingu…</div>';
+ const rowsBox=document.querySelector('#atlasRankingRows');
+ const cacheKey='atlas_nations_leaderboard_cache_v1';
+ const renderRows=(rows)=>{rowsBox.innerHTML='<h3>🌐 Państwa graczy ('+rows.length+')</h3>'+(rows.length?rows.map((n,i)=>'<div style="display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #245078"><b class="gold">#'+(i+1)+'</b><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+atlasEsc(n.color||'#28d99a')+'"></span><div style="flex:1"><b>'+atlasEsc(n.nationName)+'</b><div class="muted">Prezydent: '+atlasEsc(n.president)+' • '+Number(n.tilesCount||0)+' pól</div></div></div>').join(''):'<p class="muted">Nie ma jeszcze zarejestrowanych państw. Dołącz jako pierwszy!</p>');};
+ try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(Array.isArray(cached)&&cached.length)renderRows(cached);}catch(e){}
+ const userPromise=atlasLoadUser();
+ const email=document.querySelector('#atlasEmail'),pass=document.querySelector('#atlasPassword');
+ document.querySelector('#atlasLogin').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim()||!pass.value)throw new Error('Wpisz e-mail i hasło.');await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Zalogowano i wczytano Twoje państwo.','ok');atlasRenderRanking()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasRecovery').onclick=async()=>{try{if(!email.value.trim())throw new Error('Najpierw wpisz adres e-mail.');await atlasAccount.createRecovery(email.value.trim(),window.location.origin+window.location.pathname);document.querySelector('#atlasAuthStatus').textContent='Wysłano wiadomość z linkiem do zmiany hasła. Sprawdź pocztę i spam.';atlasNotify('Wysłano link do odzyskania hasła. Sprawdź pocztę.','ok')}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasSignup').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim())throw new Error('Wpisz adres e-mail.');if(pass.value.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');await atlasAccount.create(Appwrite.ID.unique(),email.value.trim(),pass.value);await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Konto utworzone, zalogowano i utworzono państwo.','ok');atlasRenderRanking()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;atlasRenderRanking()}catch(e){}};
+ document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();await atlasRenderRanking()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
+ try{const r=await atlasApi('leaderboard');const rows=r.nations||[];try{localStorage.setItem(cacheKey,JSON.stringify(rows));}catch(e){}renderRows(rows);}
+ catch(e){if(!rowsBox.innerHTML.includes('<h3>'))rowsBox.textContent='Nie udało się pobrać rankingu: '+e.message;else atlasNotify('Nie udało się odświeżyć rankingu. Pokazuję ostatnio zapisane dane.','bad');}
+ await userPromise;
+}
+function atlasEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function atlasRenderWars(){
+ const box=document.querySelector('#otherPage');box.innerHTML='<h2>⚔️ Wojny między państwami</h2>'+atlasAccountMarkup()+'<div id="atlasWarsRows" class="panel">Pobieranie konfliktów…</div>';
+ await atlasLoadUser();
+ const email=document.querySelector('#atlasEmail'),pass=document.querySelector('#atlasPassword');
+ document.querySelector('#atlasLogin').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim()||!pass.value)throw new Error('Wpisz e-mail i hasło.');await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Zalogowano i wczytano Twoje państwo.','ok');atlasRenderWars()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};document.querySelector('#atlasRecovery').onclick=async()=>{try{if(!email.value.trim())throw new Error('Najpierw wpisz adres e-mail.');await atlasAccount.createRecovery(email.value.trim(),window.location.origin+window.location.pathname);document.querySelector('#atlasAuthStatus').textContent='Wysłano wiadomość z linkiem do zmiany hasła. Sprawdź pocztę i spam.';atlasNotify('Wysłano link do odzyskania hasła. Sprawdź pocztę.','ok')}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasSignup').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim())throw new Error('Wpisz adres e-mail.');if(pass.value.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');await atlasAccount.create(Appwrite.ID.unique(),email.value.trim(),pass.value);await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Konto utworzone, zalogowano i utworzono państwo.','ok');atlasRenderWars()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;atlasRenderWars()}catch(e){}};
+ document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();await atlasRenderWars()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
+ try{
+  const [wr,lr]=await Promise.all([atlasApi('wars'),atlasApi('leaderboard')]),wars=wr.wars||[],nations=lr.nations||[];
+  const others=nations.filter(n=>atlasUser&&n.ownerId!==atlasUser.$id);
+  const target=others.map(n=>'<option value="'+atlasEsc(n.ownerId)+'">'+atlasEsc(n.nationName)+'</option>').join('');
+  document.querySelector('#atlasWarsRows').innerHTML='<h3>Wypowiedz wojnę</h3><select id="atlasWarTarget" style="width:100%;padding:11px;border-radius:9px;background:#06172b;color:white;border:1px solid #245078;margin:5px 0 10px">'+(target||'<option value="">Brak innych państw</option>')+'</select><button id="atlasDeclareWar" '+(!atlasUser||!others.length?'disabled':'')+'>⚔️ Wypowiedz wojnę</button><p id="atlasWarMessage" class="muted"></p><h3 style="margin-top:20px">Aktywne i zakończone konflikty</h3>'+(wars.length?wars.map(w=>'<div style="padding:10px;border-bottom:1px solid #245078"><b>'+atlasEsc(w.attackerName)+' ⚔️ '+atlasEsc(w.defenderName)+'</b><div class="muted">Status: '+atlasEsc(w.status)+' • '+new Date(w.createdAt).toLocaleString('pl-PL')+'</div>'+(atlasUser&&(w.attackerId===atlasUser.$id||w.defenderId===atlasUser.$id)&&w.status==='active'?'<button data-endwar="'+atlasEsc(w.$id)+'" style="margin-top:7px">Zakończ konflikt</button>':'')+'</div>').join(''):'<p class="muted">Nie ma jeszcze konfliktów.</p>');
+  document.querySelector('#atlasDeclareWar').onclick=async()=>{try{if(!atlasUser)throw new Error('Zaloguj się i dołącz do gry.');await atlasApi('declareWar',{defenderId:document.querySelector('#atlasWarTarget').value});atlasRenderWars()}catch(e){document.querySelector('#atlasWarMessage').textContent=e.message}};
+  document.querySelectorAll('[data-endwar]').forEach(b=>b.onclick=async()=>{try{await atlasApi('endWar',{warId:b.dataset.endwar});atlasRenderWars()}catch(e){document.querySelector('#atlasWarMessage').textContent=e.message}});
+ }catch(e){document.querySelector('#atlasWarsRows').textContent='Nie udało się pobrać wojen: '+e.message}
+}
+const atlasOriginalShow=show;
+show=function(page){if(page==='ranking'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.add('hidden');document.querySelector('#otherPage').classList.remove('hidden');atlasRenderRanking();return}if(page==='wars'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.add('hidden');document.querySelector('#otherPage').classList.remove('hidden');atlasRenderWars();return}atlasOriginalShow(page)};
+document.querySelector('#buyTile').addEventListener('click',async e=>{if(!atlasUser||!atlasNation)return; e.stopImmediatePropagation();try{const r=await atlasApi('claim',{tileIndex:selectedTile});state.money=Number(r.nation.balance);state.ownedTiles.push(selectedTile);persist();await atlasRefreshWorld();document.querySelector('#tileHint').textContent='Pole kupione i zapisane online!';atlasNotify('Terytorium kupione i zapisane online.','ok');}catch(err){document.querySelector('#tileHint').textContent=err.message;atlasNotify(err.message,'bad')}},true);
+if(atlasInit()){
+ atlasRefreshWorld();setInterval(atlasRefreshWorld,15000);atlasAccount.get().then(u=>{atlasUser=u}).catch(()=>{});
+ const recoveryParams=new URLSearchParams(window.location.search),recoveryUser=recoveryParams.get('userId'),recoverySecret=recoveryParams.get('secret');
+ if(recoveryUser&&recoverySecret){
+  setTimeout(async()=>{try{const next=prompt('Ustaw nowe hasło do Atlas Nations 2 (minimum 8 znaków):');if(!next)return;if(next.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');const again=prompt('Wpisz nowe hasło jeszcze raz:');if(again!==next)throw new Error('Hasła nie są takie same. Otwórz ponownie link z wiadomości.');await atlasAccount.updateRecovery(recoveryUser,recoverySecret,next);window.history.replaceState({},document.title,window.location.pathname);atlasNotify('Hasło zmienione! Możesz teraz zalogować się do Atlas Nations 2.','ok');}catch(e){atlasNotify(e.message||'Nie udało się zmienić hasła.','bad')}},400);
+ }
+}
+
+</script></body></html>;}
+ const mn=document.querySelector('#mapTileName');if(mn)mn.textContent='Pole '+(selectedTile+1)+' / '+TILE_COUNT;
+ const ms=document.querySelector('#mapTileStatus');if(ms)ms.textContent=owned?'Twoje terytorium':'Wolny teren';
+ const mf=document.querySelector('#mapTileFlag');if(mf)mf.textContent=owned?'🟩':'🟦';
+ const mh=document.querySelector('#mapTileHint');if(mh)mh.textContent=owned?'To pole należy do Twojego państwa.':(state.money<TILE_PRICE?'Zdobądź więcej pieniędzy w quizie lub pożyczce.':'Zaznaczono pole. Możesz je kupić.');
+ b.textContent=owned?'✓ To pole jest Twoje':(state.money<TILE_PRICE?'Za mało pieniędzy':'🛒 Kup teren — 100 000 $');
+ document.querySelector('#tileHint').textContent=owned?'To pole należy już do Twojego państwa.':(state.money<TILE_PRICE?'Zdobądź pieniądze w quizie.':'Wybrane pole czeka na zakup.');
+}
+function selectNearestTile(clientX,clientY){
+ const rect=canvas.getBoundingClientRect(),x=clientX-rect.left,y=clientY-rect.top,w=rect.width,h=rect.height;
+ let best=-1,bestD=Infinity;
+ for(const t of tiles){const p=project(t.lon,t.lat,w,h);if(p.z<=0)continue;const d=(p.x-x)**2+(p.y-y)**2;if(d<bestD){bestD=d;best=t.id}}
+ if(best>=0&&bestD<Math.pow(Math.min(w,h)*.075,2)){selectedTile=best;updateTilePanel();drawGlobe()}
+}
+let pointerMoved=false,spinV=0,tiltV=0,inertiaFrame=0;
+function glideGlobe(){
+ if(Math.abs(spinV)+Math.abs(tiltV)<.00025){spinV=0;tiltV=0;inertiaFrame=0;return}
+ rotation+=spinV;tilt=Math.max(-.9,Math.min(.9,tilt+tiltV));spinV*=.94;tiltV*=.94;drawGlobe();
+ inertiaFrame=requestAnimationFrame(glideGlobe);
+}
+canvas.addEventListener('pointerdown',e=>{dragging=true;pointerMoved=false;spinV=0;tiltV=0;if(inertiaFrame){cancelAnimationFrame(inertiaFrame);inertiaFrame=0}lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)pointerMoved=true;rotation+=dx*.008;tilt=Math.max(-.9,Math.min(.9,tilt+dy*.005));spinV=dx*.0011;tiltV=dy*.00065;lastX=e.clientX;lastY=e.clientY;drawGlobe()});
+canvas.addEventListener('pointerup',e=>{if(dragging){dragging=false;if(!pointerMoved)selectNearestTile(e.clientX,e.clientY);else if(!inertiaFrame)inertiaFrame=requestAnimationFrame(glideGlobe)}});
+canvas.addEventListener('pointercancel',()=>{dragging=false;pointerMoved=false;spinV=0;tiltV=0});
+document.querySelector('#buyTile').addEventListener('click',()=>{
+ if(state.ownedTiles.includes(selectedTile)||state.money<TILE_PRICE)return;
+ state.money-=TILE_PRICE;state.ownedTiles.push(selectedTile);persist();
+ document.querySelector('#quizResult').textContent='Kupiono teren '+(selectedTile+1)+'! Twoje państwo ma teraz '+state.ownedTiles.length+' pól.';
+});
+document.querySelector('#zoomIn').onclick=()=>{zoom=Math.min(1.7,zoom+.12);drawGlobe()};
+document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.75,zoom-.12);drawGlobe()};
+document.querySelector('#resetMap').onclick=()=>{zoom=1;rotation=0;tilt=0;drawGlobe()};
+ document.querySelector('#homeMap').onclick=()=>{const capital=tiles.find(t=>t.id===state.ownedTiles[0]);if(capital){rotation=-(capital.lon*Math.PI/180);tilt=capital.lat*Math.PI/180;zoom=1.25;drawGlobe()}};
+window.addEventListener('resize',drawGlobe);
+render();updateTilePanel();pickQuestion();
+// Narysuj globus po zakończeniu układania strony; ponów po krótkiej chwili na telefonach.
+requestAnimationFrame(()=>{drawGlobe();setTimeout(drawGlobe,250);setTimeout(drawGlobe,900)});
+
+let atlasClient=null,atlasAccount=null,atlasFunctions=null,atlasUser=null,atlasNation=null;
+function atlasInit(){
+ if(!window.Appwrite){console.warn('Nie udało się załadować Appwrite SDK');return false}
+ atlasClient=new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b32132d00348b2669e8');
+ atlasAccount=new Appwrite.Account(atlasClient);atlasFunctions=new Appwrite.Functions(atlasClient);return true;
+}
+function atlasNotify(message,kind='bad'){
+ const el=document.querySelector('#atlasToast');if(!el)return;
+ el.textContent=(kind==='ok'?'✓ ':kind==='info'?'ℹ ':'✕ ')+String(message);
+ el.className='atlas-toast '+(kind==='ok'?'ok':kind==='info'?'info':'bad');
+ clearTimeout(window.atlasToastTimer);window.atlasToastTimer=setTimeout(()=>{el.className='atlas-toast'},6500);
+}
+async function atlasApi(action,data={}){
+ if(!atlasFunctions)throw new Error('Nie udało się połączyć z serwerem gry. Odśwież stronę.');
+ const ex=await atlasFunctions.createExecution('atlas-nations-api',JSON.stringify({action,...data}),false,'/','POST',{'Content-Type':'application/json'});
+ let body=ex.responseBody||'';
+ if(!body&&ex.$id&&ex.status!=='failed'){
+  for(let i=0;i<8&&!body;i++){await new Promise(r=>setTimeout(r,350));const check=await atlasFunctions.getExecution('atlas-nations-api',ex.$id);body=check.responseBody||'';if(check.status==='failed')throw new Error(check.errors||'Serwer gry zgłosił błąd.');}
+ }
+ let out={};try{out=JSON.parse(body||'{}')}catch(e){throw new Error('Serwer zwrócił nieczytelną odpowiedź. Spróbuj ponownie.')}
+ if(!out.ok)throw new Error(out.error||'Operacja nie powiodła się.');
+ return out;
+}
+async function atlasRefreshWorld(){
+ try{const w=await atlasApi('world');onlineOwned.clear();(w.tiles||[]).forEach(t=>onlineOwned.set(Number(t.tileIndex),t.color||'#28d99a'));drawGlobe();}catch(e){console.warn('Atlas world:',e.message)}
+}
+function atlasAccountMarkup(){
+ return '<div class="panel" style="margin:12px 0"><h3>🔐 Konto gracza</h3><label>E-mail</label><input id="atlasEmail" type="email" placeholder="twoj@email.pl"><label>Hasło</label><input id="atlasPassword" type="password" placeholder="Minimum 8 znaków"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="atlasLogin">Zaloguj</button><button id="atlasSignup">Utwórz konto</button><button id="atlasRecovery">Odzyskaj hasło</button><button id="atlasLogout" class="hidden">Wyloguj</button></div><p id="atlasAuthStatus" class="muted">Zaloguj się lub utwórz konto, aby dołączyć do wspólnego świata.</p></div><div class="panel" style="margin:12px 0"><h3>🚩 Państwo w multiplayerze</h3><label>Nazwa państwa</label><input id="atlasNationName" maxlength="64" placeholder="Nazwa państwa"><label>Prezydent</label><input id="atlasPresident" maxlength="64" placeholder="Imię prezydenta"><label>Kolor państwa</label><input id="atlasColor" type="color" value="'+state.nationColor+'" style="height:44px"><button id="atlasJoin">🌍 Dołącz / zsynchronizuj państwo</button><p class="muted">Twoja obecna gra i zapis lokalny pozostają zachowane.</p></div>';
+}
+async function atlasLoadUser(){
+ try{atlasUser=await atlasAccount.get();document.querySelector('#atlasAuthStatus').textContent='Zalogowano: '+atlasUser.email;document.querySelector('#atlasLogout').classList.remove('hidden');}
+ catch(e){atlasUser=null;const st=document.querySelector('#atlasAuthStatus');if(st)st.textContent='Nie jesteś zalogowany.'}
+}
+async function atlasJoin(){
+ if(!atlasUser)throw new Error('Najpierw zaloguj się lub utwórz konto.');
+ const nm=document.querySelector('#atlasNationName').value.trim()||state.nation;
+ const pr=document.querySelector('#atlasPresident').value.trim()||state.president||atlasUser.name||'Gracz';
+ 
+ let result=await atlasApi('register',{nationName:nm,president:pr,color:document.querySelector('#atlasColor').value||state.nationColor,balance:state.money,legacyTiles:state.ownedTiles});
+ if(result.existing&&nm&&(nm!==result.nation.nationName||pr!==result.nation.president||document.querySelector('#atlasColor').value!==result.nation.color)) result=await atlasApi('rename',{nationName:nm,president:pr,color:document.querySelector('#atlasColor').value||state.nationColor});
+ atlasNation=result.nation;state.nation=atlasNation.nationName;state.president=atlasNation.president;state.nationColor=atlasNation.color;state.money=Number(atlasNation.balance);persist();
+ document.querySelector('#atlasAuthStatus').textContent='Państwo połączone ze wspólnym światem: '+state.nation;atlasNotify('Państwo połączone ze wspólnym światem.','ok');
+ await atlasRefreshWorld();return result;
+}
+async function atlasRenderRanking(){
+ const box=document.querySelector('#otherPage');
+ box.innerHTML='<h2>🏆 Ranking Atlas Nations 2</h2>'+atlasAccountMarkup()+'<div id="atlasRankingRows" class="panel">Wczytywanie rankingu…</div>';
+ const rowsBox=document.querySelector('#atlasRankingRows');
+ const cacheKey='atlas_nations_leaderboard_cache_v1';
+ const renderRows=(rows)=>{rowsBox.innerHTML='<h3>🌐 Państwa graczy ('+rows.length+')</h3>'+(rows.length?rows.map((n,i)=>'<div style="display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #245078"><b class="gold">#'+(i+1)+'</b><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+atlasEsc(n.color||'#28d99a')+'"></span><div style="flex:1"><b>'+atlasEsc(n.nationName)+'</b><div class="muted">Prezydent: '+atlasEsc(n.president)+' • '+Number(n.tilesCount||0)+' pól</div></div></div>').join(''):'<p class="muted">Nie ma jeszcze zarejestrowanych państw. Dołącz jako pierwszy!</p>');};
+ try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(Array.isArray(cached)&&cached.length)renderRows(cached);}catch(e){}
+ const userPromise=atlasLoadUser();
+ const email=document.querySelector('#atlasEmail'),pass=document.querySelector('#atlasPassword');
+ document.querySelector('#atlasLogin').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim()||!pass.value)throw new Error('Wpisz e-mail i hasło.');await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Zalogowano i wczytano Twoje państwo.','ok');atlasRenderRanking()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasRecovery').onclick=async()=>{try{if(!email.value.trim())throw new Error('Najpierw wpisz adres e-mail.');await atlasAccount.createRecovery(email.value.trim(),window.location.origin+window.location.pathname);document.querySelector('#atlasAuthStatus').textContent='Wysłano wiadomość z linkiem do zmiany hasła. Sprawdź pocztę i spam.';atlasNotify('Wysłano link do odzyskania hasła. Sprawdź pocztę.','ok')}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasSignup').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim())throw new Error('Wpisz adres e-mail.');if(pass.value.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');await atlasAccount.create(Appwrite.ID.unique(),email.value.trim(),pass.value);await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Konto utworzone, zalogowano i utworzono państwo.','ok');atlasRenderRanking()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;atlasRenderRanking()}catch(e){}};
+ document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();await atlasRenderRanking()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
+ try{const r=await atlasApi('leaderboard');const rows=r.nations||[];try{localStorage.setItem(cacheKey,JSON.stringify(rows));}catch(e){}renderRows(rows);}
+ catch(e){if(!rowsBox.innerHTML.includes('<h3>'))rowsBox.textContent='Nie udało się pobrać rankingu: '+e.message;else atlasNotify('Nie udało się odświeżyć rankingu. Pokazuję ostatnio zapisane dane.','bad');}
+ await userPromise;
+}
+function atlasEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function atlasRenderWars(){
+ const box=document.querySelector('#otherPage');box.innerHTML='<h2>⚔️ Wojny między państwami</h2>'+atlasAccountMarkup()+'<div id="atlasWarsRows" class="panel">Pobieranie konfliktów…</div>';
+ await atlasLoadUser();
+ const email=document.querySelector('#atlasEmail'),pass=document.querySelector('#atlasPassword');
+ document.querySelector('#atlasLogin').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim()||!pass.value)throw new Error('Wpisz e-mail i hasło.');await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Zalogowano i wczytano Twoje państwo.','ok');atlasRenderWars()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};document.querySelector('#atlasRecovery').onclick=async()=>{try{if(!email.value.trim())throw new Error('Najpierw wpisz adres e-mail.');await atlasAccount.createRecovery(email.value.trim(),window.location.origin+window.location.pathname);document.querySelector('#atlasAuthStatus').textContent='Wysłano wiadomość z linkiem do zmiany hasła. Sprawdź pocztę i spam.';atlasNotify('Wysłano link do odzyskania hasła. Sprawdź pocztę.','ok')}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasSignup').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim())throw new Error('Wpisz adres e-mail.');if(pass.value.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');await atlasAccount.create(Appwrite.ID.unique(),email.value.trim(),pass.value);await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Konto utworzone, zalogowano i utworzono państwo.','ok');atlasRenderWars()}catch(e){st.textContent=e.message;atlasNotify(e.message,'bad')}};
+ document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;atlasRenderWars()}catch(e){}};
+ document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();await atlasRenderWars()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
+ try{
+  const [wr,lr]=await Promise.all([atlasApi('wars'),atlasApi('leaderboard')]),wars=wr.wars||[],nations=lr.nations||[];
+  const others=nations.filter(n=>atlasUser&&n.ownerId!==atlasUser.$id);
+  const target=others.map(n=>'<option value="'+atlasEsc(n.ownerId)+'">'+atlasEsc(n.nationName)+'</option>').join('');
+  document.querySelector('#atlasWarsRows').innerHTML='<h3>Wypowiedz wojnę</h3><select id="atlasWarTarget" style="width:100%;padding:11px;border-radius:9px;background:#06172b;color:white;border:1px solid #245078;margin:5px 0 10px">'+(target||'<option value="">Brak innych państw</option>')+'</select><button id="atlasDeclareWar" '+(!atlasUser||!others.length?'disabled':'')+'>⚔️ Wypowiedz wojnę</button><p id="atlasWarMessage" class="muted"></p><h3 style="margin-top:20px">Aktywne i zakończone konflikty</h3>'+(wars.length?wars.map(w=>'<div style="padding:10px;border-bottom:1px solid #245078"><b>'+atlasEsc(w.attackerName)+' ⚔️ '+atlasEsc(w.defenderName)+'</b><div class="muted">Status: '+atlasEsc(w.status)+' • '+new Date(w.createdAt).toLocaleString('pl-PL')+'</div>'+(atlasUser&&(w.attackerId===atlasUser.$id||w.defenderId===atlasUser.$id)&&w.status==='active'?'<button data-endwar="'+atlasEsc(w.$id)+'" style="margin-top:7px">Zakończ konflikt</button>':'')+'</div>').join(''):'<p class="muted">Nie ma jeszcze konfliktów.</p>');
+  document.querySelector('#atlasDeclareWar').onclick=async()=>{try{if(!atlasUser)throw new Error('Zaloguj się i dołącz do gry.');await atlasApi('declareWar',{defenderId:document.querySelector('#atlasWarTarget').value});atlasRenderWars()}catch(e){document.querySelector('#atlasWarMessage').textContent=e.message}};
+  document.querySelectorAll('[data-endwar]').forEach(b=>b.onclick=async()=>{try{await atlasApi('endWar',{warId:b.dataset.endwar});atlasRenderWars()}catch(e){document.querySelector('#atlasWarMessage').textContent=e.message}});
+ }catch(e){document.querySelector('#atlasWarsRows').textContent='Nie udało się pobrać wojen: '+e.message}
+}
+const atlasOriginalShow=show;
+show=function(page){if(page==='ranking'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.add('hidden');document.querySelector('#otherPage').classList.remove('hidden');atlasRenderRanking();return}if(page==='wars'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.add('hidden');document.querySelector('#otherPage').classList.remove('hidden');atlasRenderWars();return}atlasOriginalShow(page)};
+document.querySelector('#buyTile').addEventListener('click',async e=>{if(!atlasUser||!atlasNation)return; e.stopImmediatePropagation();try{const r=await atlasApi('claim',{tileIndex:selectedTile});state.money=Number(r.nation.balance);state.ownedTiles.push(selectedTile);persist();await atlasRefreshWorld();document.querySelector('#tileHint').textContent='Pole kupione i zapisane online!';atlasNotify('Terytorium kupione i zapisane online.','ok');}catch(err){document.querySelector('#tileHint').textContent=err.message;atlasNotify(err.message,'bad')}},true);
+if(atlasInit()){
+ atlasRefreshWorld();setInterval(atlasRefreshWorld,15000);atlasAccount.get().then(u=>{atlasUser=u}).catch(()=>{});
+ const recoveryParams=new URLSearchParams(window.location.search),recoveryUser=recoveryParams.get('userId'),recoverySecret=recoveryParams.get('secret');
+ if(recoveryUser&&recoverySecret){
+  setTimeout(async()=>{try{const next=prompt('Ustaw nowe hasło do Atlas Nations 2 (minimum 8 znaków):');if(!next)return;if(next.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');const again=prompt('Wpisz nowe hasło jeszcze raz:');if(again!==next)throw new Error('Hasła nie są takie same. Otwórz ponownie link z wiadomości.');await atlasAccount.updateRecovery(recoveryUser,recoverySecret,next);window.history.replaceState({},document.title,window.location.pathname);atlasNotify('Hasło zmienione! Możesz teraz zalogować się do Atlas Nations 2.','ok');}catch(e){atlasNotify(e.message||'Nie udało się zmienić hasła.','bad')}},400);
+ }
+}
+
+</script></body></html>:'Nie masz aktywnej pożyczki.')+'</p>',
+ clans:'<h2>🛡️ Klany</h2><p>Twórz klan lub wpisz nazwę klanu, aby zapisać go w swoim profilu na tym urządzeniu.</p><label>Nazwa klanu</label><input id="clanNameInput" maxlength="32" placeholder="Np. Północne Imperium"><button id="saveClan">🛡️ Utwórz / dołącz</button><p id="clanStatus" class="muted">'+(state.clan?'Twój klan: '+String(state.clan):'Nie należysz jeszcze do klanu.')+'</p><p class="muted">Uwaga: zapisy klanów są na razie lokalne; wspólne klany online wymagają osobnego modułu serwera.</p>',
  ranking:'<h2>🏆 Ranking Atlas Nations 2</h2><p>Ranking i logowanie są dostępne bezpośrednio w tej zakładce Atlas Nations 2.</p><p class="muted">Ładowanie panelu rankingu…</p>'
  };
  box.innerHTML=content[page]||'';
