@@ -243,20 +243,14 @@ function drawGlobe(){
  for(const item of visible){
   const t=item.t,p=item.p;
   const key=t.id,owned=state.ownedTiles.includes(key)||onlineOwned.has(key),selected=key===selectedTile;
-  const half=1.55; // osobne kwadratowe pola, oddzielone przerwami
-  const corners=[
-   project(t.lon-half,t.lat-half,w,h),
-   project(t.lon+half,t.lat-half,w,h),
-   project(t.lon+half,t.lat+half,w,h),
-   project(t.lon-half,t.lat+half,w,h)
-  ];
-  ctx.beginPath();corners.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();
+  // Kwadraty pól mają stały rozmiar ekranowy: około 0,5 cm na typowym telefonie.
+  const tileSize=18;
   ctx.globalAlpha=.96;
   ctx.fillStyle=owned?(onlineOwned.get(key)||state.nationColor):(selected?'#ffd166':'#b8d5cc');
-  ctx.fill();
+  ctx.fillRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
   ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':'#102b3b');
-  ctx.lineWidth=selected?2.2:1.6;
-  ctx.stroke();
+  ctx.lineWidth=selected?2:1;
+  ctx.strokeRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
  }
  ctx.globalAlpha=1;
  const shade=ctx.createRadialGradient(cx-R*.15,cy-R*.22,R*.2,cx,cy,R);
