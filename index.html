@@ -1200,6 +1200,16 @@ const questions = [
    "Turysta",
    "Urzędnik"
   ]
+ ],
+ [
+  "Jaka jest waluta Japonii?",
+  "Jen",
+  [
+   "Won",
+   "Jen",
+   "Yuan",
+   "Rupia"
+  ]
  ]
 ];
 const previous=(()=>{try{return JSON.parse(localStorage.getItem('atlasNations2v4'))||JSON.parse(localStorage.getItem('atlasNations2v3'))||{}}catch(e){return {}}})();
@@ -1215,6 +1225,7 @@ const state={
  armyPoints:Number(previous.armyPoints)||0,
  armyLog:Array.isArray(previous.armyLog)?previous.armyLog:[],
  quizDay:previous.quizDay||'',
+ quizPoolVersion:previous.quizPoolVersion||0,
  dailyOrder:Array.isArray(previous.dailyOrder)?previous.dailyOrder:[],
  dailyAttempted:Array.isArray(previous.dailyAttempted)?previous.dailyAttempted:[]
 
@@ -1240,12 +1251,12 @@ function render(){
 function quizDateKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function prepareDailyQuiz(){
  const today=quizDateKey();
- if(state.quizDay!==today||state.dailyOrder.length!==100||state.quizPoolVersion!==3){
+ if(state.quizDay!==today||state.dailyOrder.length!==100||state.quizPoolVersion!==4){
   let seed=0;for(const ch of today)seed=(seed*31+ch.charCodeAt(0))>>>0;
   const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
   const pool=questions.map((q,i)=>i);
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
-  state.quizDay=today;state.quizPoolVersion=3;state.dailyOrder=pool.slice(0,100);state.dailyAttempted=[];
+  state.quizDay=today;state.quizPoolVersion=4;state.dailyOrder=pool.slice(0,100);state.dailyAttempted=[];
   localStorage.setItem('atlasNations2v4',JSON.stringify(state));
  }
 }
