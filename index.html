@@ -319,7 +319,7 @@ render();drawGlobe();updateTilePanel();pickQuestion();
 let atlasClient=null,atlasAccount=null,atlasFunctions=null,atlasUser=null,atlasNation=null;
 function atlasInit(){
  if(!window.Appwrite){console.warn('Nie udało się załadować Appwrite SDK');return false}
- atlasClient=new Appwrite.Client().setEndpoint('https://cloud.appwrite.io/v1').setProject('6b32132d00348b2669e8');
+ atlasClient=new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b32132d00348b2669e8');
  atlasAccount=new Appwrite.Account(atlasClient);atlasFunctions=new Appwrite.Functions(atlasClient);return true;
 }
 async function atlasApi(action,data={}){
