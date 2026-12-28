@@ -185,12 +185,11 @@ function show(page){
  };
  box.innerHTML=content[page]||'';
  if(page==='nation'){
-  atlasLoadUser();
+  atlasLoadUser().then(()=>{if(atlasUser&&document.querySelector('#atlasEmail'))show('nation')});
   const email=document.querySelector('#atlasEmail'),pass=document.querySelector('#atlasPassword');
   document.querySelector('#atlasLogin').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim()||!pass.value)throw new Error('Wpisz e-mail i hasło.');await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Zalogowano i wczytano państwo multiplayer.','ok');show('nation')}catch(e){if(st)st.textContent=e.message;atlasNotify(e.message,'bad')}};
   document.querySelector('#atlasSignup').onclick=async()=>{const st=document.querySelector('#atlasAuthStatus');try{if(!email.value.trim())throw new Error('Wpisz e-mail.');if(pass.value.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');await atlasAccount.create(Appwrite.ID.unique(),email.value.trim(),pass.value);await atlasAccount.createEmailPasswordSession(email.value.trim(),pass.value);await atlasLoadUser();await atlasJoin();atlasNotify('Konto i państwo multiplayer zostały utworzone.','ok');show('nation')}catch(e){if(st)st.textContent=e.message;atlasNotify(e.message,'bad')}};
   document.querySelector('#atlasRecovery').onclick=async()=>{try{if(!email.value.trim())throw new Error('Najpierw wpisz adres e-mail.');await atlasAccount.createRecovery(email.value.trim(),window.location.origin+window.location.pathname);document.querySelector('#atlasAuthStatus').textContent='Wysłano link do odzyskania hasła.'}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
-  document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;show('nation')}catch(e){}};
   document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();atlasNotify('Państwo połączone ze wspólnym światem.','ok');show('nation')}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
  }
  const take=document.querySelector('#takeLoan');if(take)take.onclick=()=>{if(state.debt>0)return;state.money+=50000;state.debt=60000;persist();show('loans');};
