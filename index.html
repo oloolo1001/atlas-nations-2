@@ -241,7 +241,10 @@ function drawGlobe(){
  // Linie siatki geograficznej
  ctx.strokeStyle='#8bd7ff26';ctx.lineWidth=1;
  for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let lon=-180;lon<=180;lon+=3){const p=project(lon,lat,w,h);if(lon===-180)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}ctx.stroke()}
- for(let lon=-150;lon<180;lon+=30){ctx.beginPath();for(let lat=-88;lat<=88;lat+=3){const p=project(lon,lat,w,h);if(lat===-88)ctx.moveTo(p.x,p.y);else ctx. // Wszystkie pola rysujemy bez odrzucania: równe rzędy i kolumny wynikają z siatki 6°.
+ for(let lon=-150;lon<180;lon+=30){ctx.beginPath();for(let lat=-88;lat<=88;lat+=3){const p=project(lon,lat,w,h);if(lat===-88)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}ctx.stroke()}
+ // Pola na regularnej siatce geograficznej.
+ const visible=[];
+ for(const t of tiles){const p=project(t.lon,t.lat,w,h);if(p.z>0)visible.push({t,p})}
  visible.sort((a,b)=>a.p.z-b.p.z);
  for(const item of visible){
   const t=item.t,p=item.p;
@@ -250,11 +253,6 @@ function drawGlobe(){
   ctx.globalAlpha=.96;
   ctx.fillStyle=owned?(onlineOwned.get(key)||state.nationColor):(selected?'#ffd166':'#b8d5cc');
   ctx.fillRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
-  ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':'#102b3b');
-  ctx.lineWidth=selected?2:1;
-  ctx.strokeRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
- }
-/2,tileSize,tileSize);
   ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':'#102b3b');
   ctx.lineWidth=selected?2:1;
   ctx.strokeRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
