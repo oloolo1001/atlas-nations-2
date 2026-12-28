@@ -11,12 +11,12 @@ h2{font-size:17px;margin:0 0 12px;color:#e0efff}h3{font-size:15px;margin:0 0 8px
 @media(max-width:950px){main{grid-template-columns:1fr}.left{display:none}.columns{grid-template-columns:1fr}.stats .stat:nth-child(2){display:none}nav{top:64px}.brand h1{font-size:18px}.stat{min-width:auto;padding:6px 8px}.stat small{font-size:10px}.answergrid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){header{padding:10px}.logo{font-size:27px}.brand h1{font-size:15px}.brand small{font-size:11px}.stats .stat{padding:5px}.stats .stat b{font-size:13px}.answergrid{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="logo">🌐</div><div class="brand"><h1>ATLAS NATIONS 2</h1><small>Wiedza tworzy imperia</small></div><div class="stats"><div class="stat"><small>💰 Skarbiec</small><b id="money">250 000 $</b></div><div class="stat"><small>🗺️ Terytoria</small><b id="territories">1</b></div><div class="stat"><small>⭐ Quizy</small><b id="solved">0 / 100</b></div></div></header>
+<header><div class="logo">🌐</div><div class="brand"><h1>ATLAS NATIONS 2</h1><small>Wiedza tworzy imperia</small></div><div class="stats"><div class="stat"><small>💰 Skarbiec</small><b id="money">250 000 $</b></div><div class="stat"><small>🗺️ Terytoria</small><b id="territories">1</b></div><div class="stat"><small>⭐ Quizy</small><b id="solved">0 / 10</b></div></div></header>
 <nav><button class="active" data-page="map">🌍 Mapa świata</button><button data-page="nation">🚩 Moje państwo</button><button data-page="wars">⚔️ Wojny</button><button data-page="loans">🏦 Skarbiec</button><button data-page="ranking">🏆 Ranking</button><button data-page="clans">🛡️ Klany</button></nav>
 <main><aside class="left"><button class="sidebtn active" data-page="map"><span>🌍</span>Mapa świata</button><button class="sidebtn" data-page="nation"><span>🚩</span>Moje państwo</button><button class="sidebtn" data-page="wars"><span>⚔️</span>Wojny</button><button class="sidebtn" data-page="loans"><span>💰</span>Ekonomia</button><button class="sidebtn" data-page="ranking"><span>🏆</span>Rankingi</button><button class="sidebtn" data-page="clans"><span>🛡️</span>Klany</button><div class="promo">👑<br><b>Buduj swoje imperium</b><p>Odpowiadaj na pytania i rozwijaj państwo!</p></div></aside>
-<section id="mapPage"><div class="mapbox globe-box"><canvas id="globeCanvas" aria-label="Obracany globus z polami do kupienia"></canvas><div class="maptools"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="resetMap">◎</button><button id="homeMap" title="Pokaż stolicę">🏠</button></div><div class="globe-legend"><span><i class="legend-free"></i> Wolne pole</span><span><i class="legend-owned"></i> Twoje pole</span><span><i class="legend-selected"></i> Wybrane</span></div></div><div class="panel" style="margin-top:12px"><h2>🗺️ Wybrane pole</h2><div class="country"><div class="flag" id="mapTileFlag">🟦</div><div><b id="mapTileName">Pole 1</b><div class="muted" id="mapTileStatus">Wolny teren</div></div></div><p class="gold" style="margin:8px 0">Cena zakupu: 100 000 $</p><button id="mapBuyTile" style="width:100%">🛒 Kup zaznaczone pole za 100 000 $</button><p class="muted" id="mapTileHint" style="font-size:12px">Dotknij kwadracika na globusie, aby wybrać pole.</p></div><div class="mapstats"><span>🌐 Świat strategiczny</span><span>📚 100 pytań geograficznych</span><span>🌐 Wspólny świat online</span></div><div class="columns"><div class="panel"><h2>🌐 Twój globus</h2><p class="muted">Obracaj globus palcem lub myszką. Każdy mały kwadrat na lądzie to osobny teren.</p><p><b class="gold">1 400 pól do zdobycia</b></p></div><div class="panel"><h2>📊 Statystyki mapy</h2><p>Skarbiec: <b id="money2" class="gold">250 000 $</b></p><p>Zdobyte pola: <b id="territories2">1</b></p><p class="muted">Twoje państwo jest oznaczone na globusie wyłącznie cienką kreską nad stolicą.</p></div></div></section>
+<section id="mapPage"><div class="mapbox globe-box"><canvas id="globeCanvas" aria-label="Obracany globus z polami do kupienia"></canvas><div class="maptools"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="resetMap">◎</button><button id="homeMap" title="Pokaż stolicę">🏠</button></div><div class="globe-legend"><span><i class="legend-free"></i> Wolne pole</span><span><i class="legend-owned"></i> Twoje pole</span><span><i class="legend-selected"></i> Wybrane</span></div></div><div class="panel" style="margin-top:12px"><h2>🗺️ Wybrane pole</h2><div class="country"><div class="flag" id="mapTileFlag">🟦</div><div><b id="mapTileName">Pole 1</b><div class="muted" id="mapTileStatus">Wolny teren</div></div></div><p class="gold" style="margin:8px 0">Cena zakupu: 100 000 $</p><button id="mapBuyTile" style="width:100%">🛒 Kup zaznaczone pole za 100 000 $</button><p class="muted" id="mapTileHint" style="font-size:12px">Dotknij kwadracika na globusie, aby wybrać pole.</p></div><div class="mapstats"><span>🌐 Świat strategiczny</span><span>🧠 10 nowych pytań każdego dnia</span><span>🌐 Wspólny świat online</span></div><div class="columns"><div class="panel"><h2>🌐 Twój globus</h2><p class="muted">Obracaj globus palcem lub myszką. Każdy mały kwadrat na lądzie to osobny teren.</p><p><b class="gold">1 400 pól do zdobycia</b></p></div><div class="panel"><h2>📊 Statystyki mapy</h2><p>Skarbiec: <b id="money2" class="gold">250 000 $</b></p><p>Zdobyte pola: <b id="territories2">1</b></p><p class="muted">Twoje państwo jest oznaczone na globusie wyłącznie cienką kreską nad stolicą.</p></div></div></section>
 <section id="otherPage" class="panel page hidden"></section>
-<aside><div class="panel" style="margin-bottom:12px"><h2>🧩 Wybrane pole</h2><div class="country"><div class="flag" id="countryFlag">🟩</div><div><b id="countryName">Pole 16, 5</b><div class="muted">Cena: <b class="gold">100 000 $</b></div><div class="muted">Status: <span class="good" id="regionStatus">Twoje pierwsze pole</span></div></div></div><button id="buyTile" style="width:100%;margin-top:12px">🛒 Kup to pole — 100 000 $</button><p class="muted" id="tileHint" style="font-size:12px;margin-bottom:0">Zaczynasz z jednym polem. Klikaj kolejne kwadraty, aby je wybierać.</p></div><div class="panel quiz"><div class="quizhead"><h2>🧠 Quiz geograficzny</h2><span class="tag" id="qCount">1 / 100</span></div><div class="progress"><span id="qProgress"></span></div><p id="question">Jakie państwo ma stolicę w Ankarze?</p><div id="answers" class="answergrid"></div><p id="quizResult" class="muted">Poprawna odpowiedź: +25 000 $ i możliwość zdobycia regionu.</p><button id="nextQ" style="width:100%;margin-top:8px" disabled>Następne pytanie →</button></div></aside></main><footer>Atlas Nations 2 • Wersja rozwojowa • Postęp lokalny i wspólny świat multiplayer Atlas Nations 2.</footer><div id="atlasToast" class="atlas-toast" role="status" aria-live="polite"></div>
+<aside><div class="panel" style="margin-bottom:12px"><h2>🧩 Wybrane pole</h2><div class="country"><div class="flag" id="countryFlag">🟩</div><div><b id="countryName">Pole 16, 5</b><div class="muted">Cena: <b class="gold">100 000 $</b></div><div class="muted">Status: <span class="good" id="regionStatus">Twoje pierwsze pole</span></div></div></div><button id="buyTile" style="width:100%;margin-top:12px">🛒 Kup to pole — 100 000 $</button><p class="muted" id="tileHint" style="font-size:12px;margin-bottom:0">Zaczynasz z jednym polem. Klikaj kolejne kwadraty, aby je wybierać.</p></div><div class="panel quiz"><div class="quizhead"><h2>🧠 Quiz geograficzny</h2><span class="tag" id="qCount">1 / 10</span></div><div class="progress"><span id="qProgress"></span></div><p id="question">Jakie państwo ma stolicę w Ankarze?</p><div id="answers" class="answergrid"></div><p id="quizResult" class="muted">Poprawna odpowiedź: +25 000 $ i możliwość zdobycia regionu.</p><button id="nextQ" style="width:100%;margin-top:8px" disabled>Następne pytanie →</button></div></aside></main><footer>Atlas Nations 2 • Wersja rozwojowa • Postęp lokalny i wspólny świat multiplayer Atlas Nations 2.</footer><div id="atlasToast" class="atlas-toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
 <script>
@@ -132,8 +132,10 @@ const state={
  clan:previous.clan||'',
  armyPoints:Number(previous.armyPoints)||0,
  armyLog:Array.isArray(previous.armyLog)?previous.armyLog:[],
- armyPoints:Number(previous.armyPoints)||0,
- armyLog:Array.isArray(previous.armyLog)?previous.armyLog:[]
+ quizDay:previous.quizDay||'',
+ dailyOrder:Array.isArray(previous.dailyOrder)?previous.dailyOrder:[],
+ dailyAttempted:Array.isArray(previous.dailyAttempted)?previous.dailyAttempted:[]
+
 };
 // Jednorazowe wyzerowanie starych numerów pól po zmianie siatki.
 if(localStorage.getItem('atlasGridVersion')!=='2'){
@@ -151,24 +153,39 @@ function render(){
  document.querySelector('#territories').textContent=state.ownedTiles.length;
  document.querySelector('#territories2').textContent=state.ownedTiles.length+' pól';
  const nationLabel=document.querySelector('#nationName');if(nationLabel)nationLabel.textContent=state.nation;
- document.querySelector('#solved').textContent=state.answered.length+' / 100';
+ document.querySelector('#solved').textContent=state.dailyAttempted.length+' / 10';
+}
+function quizDateKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function prepareDailyQuiz(){
+ const today=quizDateKey();
+ if(state.quizDay!==today||state.dailyOrder.length!==10){
+  let seed=0;for(const ch of today)seed=(seed*31+ch.charCodeAt(0))>>>0;
+  const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+  const pool=questions.map((q,i)=>i);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  state.quizDay=today;state.dailyOrder=pool.slice(0,10);state.dailyAttempted=[];
+  localStorage.setItem('atlasNations2v4',JSON.stringify(state));
+ }
 }
 function pickQuestion(){
- let available=questions.map((q,i)=>i).filter(i=>!state.answered.includes(i));
- if(!available.length){current=0;document.querySelector('#question').textContent='Gratulacje! Ukończono wszystkie 100 pytań.';document.querySelector('#answers').innerHTML='';document.querySelector('#qCount').textContent='100 / 100';document.querySelector('#qProgress').style.width='100%';document.querySelector('#quizResult').textContent='Ukończono wszystkie pytania!';document.querySelector('#nextQ').disabled=true;return}
+ prepareDailyQuiz();
+ const available=state.dailyOrder.filter(i=>!state.dailyAttempted.includes(i));
+ if(!available.length){document.querySelector('#question').textContent='Dzisiejszy zestaw ukończony! Wróć jutro po 10 nowych pytań.';document.querySelector('#answers').innerHTML='';document.querySelector('#qCount').textContent='10 / 10';document.querySelector('#qProgress').style.width='100%';document.querySelector('#quizResult').textContent='Brawo! Dzisiejszy quiz jest zakończony.';document.querySelector('#nextQ').disabled=true;render();return}
  current=available[0];done=false;const q=questions[current];
  document.querySelector('#question').textContent=q[0];document.querySelector('#answers').innerHTML='';
  q[2].forEach(a=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>answer(a,b);document.querySelector('#answers').appendChild(b)});
- document.querySelector('#qCount').textContent=(state.answered.length+1)+' / 100';
- document.querySelector('#qProgress').style.width=(state.answered.length/questions.length*100)+'%';
- document.querySelector('#quizResult').textContent='Poprawna odpowiedź: +25 000 $ do skarbca.';
+ document.querySelector('#qCount').textContent=(state.dailyOrder.indexOf(current)+1)+' / 10';
+ document.querySelector('#qProgress').style.width=(state.dailyAttempted.length/10*100)+'%';
+ document.querySelector('#quizResult').textContent='Za poprawną odpowiedź otrzymasz 25 000 $.';
  document.querySelector('#nextQ').disabled=true;
 }
 function answer(a,btn){
  if(done)return;done=true;const q=questions[current],buttons=[...document.querySelectorAll('#answers button')];
  buttons.forEach(b=>{b.disabled=true;if(b.textContent===q[1])b.classList.add('correct')});
- if(a===q[1]){state.money+=25000;state.answered.push(current);document.querySelector('#quizResult').textContent='Świetnie! Dodano 25 000 $ do skarbca. Możesz oszczędzać na kolejne pole.';persist()}
- else{btn.classList.add('wrong');document.querySelector('#quizResult').textContent='Niestety, poprawna odpowiedź to: '+q[1]+'.'}
+ state.dailyAttempted.push(current);
+ if(a===q[1]){state.money+=25000;if(!state.answered.includes(current))state.answered.push(current);document.querySelector('#quizResult').textContent='Świetnie! +25 000 $ do skarbca.'}
+ else{btn.classList.add('wrong');document.querySelector('#quizResult').textContent='Tym razem nie! Poprawna odpowiedź: '+q[1]+'. Następne pytanie będzie inne.'}
+ persist();
  document.querySelector('#nextQ').disabled=false;
 }
 document.querySelector('#nextQ').onclick=pickQuestion;
@@ -354,7 +371,7 @@ document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.75,zoom-.12);draw
 document.querySelector('#resetMap').onclick=()=>{zoom=1;rotation=0;tilt=0;drawGlobe()};
  document.querySelector('#homeMap').onclick=()=>{const capital=tiles.find(t=>t.id===state.ownedTiles[0]);if(capital){rotation=-(capital.lon*Math.PI/180);tilt=capital.lat*Math.PI/180;zoom=1.25;drawGlobe()}};
 window.addEventListener('resize',drawGlobe);
-render();updateTilePanel();pickQuestion();
+render();updateTilePanel();prepareDailyQuiz();pickQuestion();
 // Narysuj globus po zakończeniu układania strony; ponów po krótkiej chwili na telefonach.
 requestAnimationFrame(()=>{drawGlobe();setTimeout(drawGlobe,250);setTimeout(drawGlobe,900)});
 
