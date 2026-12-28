@@ -126,9 +126,15 @@ const state={
  nation:previous.nation==='Polska'?'':(previous.nation||''),
  president:previous.president||'',
  nationColor:previous.nationColor||'#28d99a',
- ownedTiles:Array.isArray(previous.ownedTiles)&&previous.ownedTiles.length&&typeof previous.ownedTiles[0]==='number'?previous.ownedTiles:[0],
+ ownedTiles:Array.isArray(previous.ownedTiles)&&previous.ownedTiles.length&&typeof previous.ownedTiles[0]==='number'?previous.ownedTiles:[],
  answered:Array.isArray(previous.answered)?previous.answered:[]
 };
+// Jednorazowe wyzerowanie starych numerów pól po zmianie siatki.
+if(localStorage.getItem('atlasGridVersion')!=='2'){
+ state.ownedTiles=[];
+ localStorage.setItem('atlasGridVersion','2');
+ localStorage.setItem('atlasNations2v4',JSON.stringify(state));
+}
 let selectedTile=0,current=0,done=false,zoom=1,rotation=0,tilt=0,dragging=false,lastX=0,lastY=0;
 const TILE_PRICE=100000;
 function persist(){localStorage.setItem('atlasNations2v4',JSON.stringify(state));render();drawGlobe();updateTilePanel()}
@@ -199,14 +205,14 @@ function insidePoly(lon,lat,poly){
 }
 function onLand(lon,lat){return landPolygons.some(p=>insidePoly(lon,lat,p))}
 const candidates=[];
-for(let lat=82;lat>=-58;lat-=3)for(let lon=-178;lon<=178;lon+=3){
+for(let lat=78;lat>=-54;lat-=6)for(let lon=-180;lon<=174;lon+=6){
  if(onLand(lon,lat))candidates.push({lon,lat});
 }
-const TILE_COUNT=Math.min(1400,candidates.length);
+// Każde pole pochodzi z regularnej siatki geograficznej 6° × 6°.
+const TILE_COUNT=candidates.length;
 const tiles=[];
 for(let i=0;i<TILE_COUNT;i++){
- const idx=Math.floor(i*(candidates.length-1)/(TILE_COUNT-1));
- const p=candidates[idx]||{lon:-150+(i%50)*2.5,lat:55-Math.floor(i/50)*3};
+ const p=candidates[i];
  tiles.push({id:i,lon:p.lon,lat:p.lat});
 }
 const canvas=document.querySelector('#globeCanvas'),ctx=canvas.getContext('2d');
@@ -235,37 +241,20 @@ function drawGlobe(){
  // Linie siatki geograficznej
  ctx.strokeStyle='#8bd7ff26';ctx.lineWidth=1;
  for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let lon=-180;lon<=180;lon+=3){const p=project(lon,lat,w,h);if(lon===-180)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}ctx.stroke()}
- for(let lon=-150;lon<180;lon+=30){ctx.beginPath();for(let lat=-88;lat<=88;lat+=3){const p=project(lon,lat,w,h);if(lat===-88)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}ctx.stroke()}
- // Pola jako małe czworokąty rozmieszczone na lądach
- const visible=[];
- for(const t of tiles){const p=project(t.lon,t.lat,w,h);if(p.z>0)visible.push({t,p})}
- // Kwadraty zachowują rozmiar 0,5 cm. Odstępy korygujemy wyłącznie
- // w górnym obszarze globusa, gdzie projekcja mocno ściska pola.
- const priority=[...visible].sort((a,b)=>{
-  const ap=(a.t.id===selectedTile?100000:0)+(state.ownedTiles.includes(a.t.id)||onlineOwned.has(a.t.id)?10000:0)+a.p.z;
-  const bp=(b.t.id===selectedTile?100000:0)+(state.ownedTiles.includes(b.t.id)||onlineOwned.has(b.t.id)?10000:0)+b.p.z;
-  return bp-ap;
- });
- const topLimit=cy-R*.58,upper=priority.filter(item=>item.p.y<topLimit),lower=priority.filter(item=>item.p.y>=topLimit);
- const spaced=[];
- for(const item of upper){
-  if(spaced.every(q=>Math.abs(q.p.x-item.p.x)>=20||Math.abs(q.p.y-item.p.y)>=20))spaced.push(item);
- }
- // Zwykłe pola poza górnym obszarem pozostają bez zmian, poza tymi,
- // które fizycznie weszłyby na kwadraciki górnego brzegu.
- for(const item of lower){
-  const overlapsTop=spaced.some(q=>Math.abs(q.p.x-item.p.x)<20&&Math.abs(q.p.y-item.p.y)<20);
-  if(!overlapsTop)spaced.push(item);
- }
- spaced.sort((a,b)=>a.p.z-b.p.z);
- for(const item of spaced){
+ for(let lon=-150;lon<180;lon+=30){ctx.beginPath();for(let lat=-88;lat<=88;lat+=3){const p=project(lon,lat,w,h);if(lat===-88)ctx.moveTo(p.x,p.y);else ctx. // Wszystkie pola rysujemy bez odrzucania: równe rzędy i kolumny wynikają z siatki 6°.
+ visible.sort((a,b)=>a.p.z-b.p.z);
+ for(const item of visible){
   const t=item.t,p=item.p;
   const key=t.id,owned=state.ownedTiles.includes(key)||onlineOwned.has(key),selected=key===selectedTile;
-  // Kwadraty pól mają stały rozmiar ekranowy: około 0,5 cm na typowym telefonie.
-  const tileSize=18;
+  const tileSize=12;
   ctx.globalAlpha=.96;
   ctx.fillStyle=owned?(onlineOwned.get(key)||state.nationColor):(selected?'#ffd166':'#b8d5cc');
   ctx.fillRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
+  ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':'#102b3b');
+  ctx.lineWidth=selected?2:1;
+  ctx.strokeRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
+ }
+/2,tileSize,tileSize);
   ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':'#102b3b');
   ctx.lineWidth=selected?2:1;
   ctx.strokeRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
