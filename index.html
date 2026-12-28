@@ -366,7 +366,7 @@ async function atlasRenderWars(){
  await atlasLoadUser();
  const email=document.querySelector('#atlasEmail'),pass=document.querySelector('#atlasPassword');
  document.querySelector('#atlasLogin').onclick=async()=>{try{await atlasAccount.createEmailPasswordSession(email.value,pass.value);await atlasLoadUser();await atlasJoin();atlasRenderWars()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
- document.querySelector('#atlasSignup').onclick=async()=>{try{await atlasAccount.create(Appwrite.ID.unique(),email.value,email.value,pass.value);await atlasAccount.createEmailPasswordSession(email.value,pass.value);await atlasLoadUser();await atlasJoin();atlasRenderWars()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
+ document.querySelector('#atlasSignup').onclick=async()=>{try{await atlasAccount.create(Appwrite.ID.unique(),email.value,pass.value);await atlasAccount.createEmailPasswordSession(email.value,pass.value);await atlasLoadUser();await atlasJoin();atlasRenderWars()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
  document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;atlasRenderWars()}catch(e){}};
  document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();await atlasRenderWars()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
  try{
