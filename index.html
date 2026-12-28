@@ -392,6 +392,12 @@ async function atlasRenderWars(){
 const atlasOriginalShow=show;
 show=function(page){if(page==='ranking'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.add('hidden');document.querySelector('#otherPage').classList.remove('hidden');atlasRenderRanking();return}if(page==='wars'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('#mapPage').classList.add('hidden');document.querySelector('#otherPage').classList.remove('hidden');atlasRenderWars();return}atlasOriginalShow(page)};
 document.querySelector('#buyTile').addEventListener('click',async e=>{if(!atlasUser||!atlasNation)return; e.stopImmediatePropagation();try{const r=await atlasApi('claim',{tileIndex:selectedTile});state.money=Number(r.nation.balance);state.ownedTiles.push(selectedTile);persist();await atlasRefreshWorld();document.querySelector('#tileHint').textContent='Pole kupione i zapisane online!';atlasNotify('Terytorium kupione i zapisane online.','ok');}catch(err){document.querySelector('#tileHint').textContent=err.message;atlasNotify(err.message,'bad')}},true);
-if(atlasInit()){atlasRefreshWorld();setInterval(atlasRefreshWorld,15000);atlasAccount.get().then(u=>{atlasUser=u}).catch(()=>{});}
+if(atlasInit()){
+ atlasRefreshWorld();setInterval(atlasRefreshWorld,15000);atlasAccount.get().then(u=>{atlasUser=u}).catch(()=>{});
+ const recoveryParams=new URLSearchParams(window.location.search),recoveryUser=recoveryParams.get('userId'),recoverySecret=recoveryParams.get('secret');
+ if(recoveryUser&&recoverySecret){
+  setTimeout(async()=>{try{const next=prompt('Ustaw nowe hasło do Atlas Nations 2 (minimum 8 znaków):');if(!next)return;if(next.length<8)throw new Error('Hasło musi mieć co najmniej 8 znaków.');const again=prompt('Wpisz nowe hasło jeszcze raz:');if(again!==next)throw new Error('Hasła nie są takie same. Otwórz ponownie link z wiadomości.');await atlasAccount.updateRecovery(recoveryUser,recoverySecret,next);window.history.replaceState({},document.title,window.location.pathname);atlasNotify('Hasło zmienione! Możesz teraz zalogować się do Atlas Nations 2.','ok');}catch(e){atlasNotify(e.message||'Nie udało się zmienić hasła.','bad')}},400);
+ }
+}
 
 </script></body></html>
