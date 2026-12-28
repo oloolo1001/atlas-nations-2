@@ -21,104 +21,1186 @@ h2{font-size:17px;margin:0 0 12px;color:#e0efff}h3{font-size:15px;margin:0 0 8px
 <script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
 <script>
 const questions = [
-["Jakie państwo ma stolicę w Ankarze?","Turcja",["Grecja","Turcja","Włochy","Hiszpania"]],
-["Jaka jest stolica Australii?","Canberra",["Sydney","Melbourne","Canberra","Perth"]],
-["Przez jakie miasto przepływa Sekwana?","Paryż",["Londyn","Paryż","Rzym","Berlin"]],
-["Jaka jest stolica Kanady?","Ottawa",["Toronto","Vancouver","Ottawa","Montreal"]],
-["Które państwo ma stolicę w Tokio?","Japonia",["Chiny","Japonia","Korea Południowa","Tajlandia"]],
-["Jaka jest stolica Egiptu?","Kair",["Kair","Tunis","Rabat","Algier"]],
-["Na którym kontynencie leży Peru?","Ameryka Południowa",["Afryka","Azja","Ameryka Południowa","Europa"]],
-["Jaka jest stolica Norwegii?","Oslo",["Bergen","Oslo","Sztokholm","Helsinki"]],
-["Która rzeka przepływa przez Londyn?","Tamiza",["Ren","Tamiza","Dunaj","Sekwana"]],
-["Jaka jest stolica Kenii?","Nairobi",["Lagos","Nairobi","Kampala","Addis Abeba"]],
-["Które państwo jest największe powierzchniowo?","Rosja",["Kanada","Chiny","Rosja","USA"]],
-["Jaka jest stolica Portugalii?","Lizbona",["Porto","Madryt","Lizbona","Sewilla"]],
-["W jakim państwie leży Machu Picchu?","Peru",["Chile","Peru","Boliwia","Ekwador"]],
-["Jaka jest stolica Islandii?","Reykjavik",["Oslo","Reykjavik","Tallinn","Dublin"]],
-["Które morze leży między Europą a Afryką?","Morze Śródziemne",["Morze Czarne","Morze Północne","Morze Śródziemne","Morze Bałtyckie"]],
-["Jaka jest stolica Argentyny?","Buenos Aires",["Santiago","Montevideo","Buenos Aires","Lima"]],
-["Które państwo ma stolicę w Seulu?","Korea Południowa",["Korea Północna","Korea Południowa","Japonia","Wietnam"]],
-["Na którym kontynencie leży Sahara?","Afryka",["Azja","Afryka","Australia","Ameryka Północna"]],
-["Jaka jest stolica Szwajcarii?","Berno",["Zurych","Genewa","Berno","Bazylea"]],
-["Który ocean jest największy?","Spokojny",["Atlantycki","Indyjski","Spokojny","Arktyczny"]],
-["Jaka jest stolica Grecji?","Ateny",["Ateny","Sofia","Skopje","Tirana"]],
-["Które państwo ma kształt buta?","Włochy",["Hiszpania","Włochy","Grecja","Chorwacja"]],
-["Jaka jest stolica Maroka?","Rabat",["Casablanca","Rabat","Fez","Marrakesz"]],
-["W jakim państwie leży Kilimandżaro?","Tanzania",["Kenia","Uganda","Tanzania","Rwanda"]],
-["Jaka jest stolica Finlandii?","Helsinki",["Oslo","Helsinki","Ryga","Sztokholm"]],
-["Który kraj leży na Półwyspie Iberyjskim?","Hiszpania",["Norwegia","Hiszpania","Polska","Rumunia"]],
-["Jaka jest stolica Meksyku?","Meksyk",["Cancun","Meksyk","Monterrey","Guadalajara"]],
-["Który kontynent jest najmniejszy?","Australia",["Europa","Antarktyda","Australia","Ameryka Południowa"]],
-["Jaka jest stolica Ukrainy?","Kijów",["Lwów","Odessa","Kijów","Charków"]],
-["Które państwo słynie z fiordów?","Norwegia",["Dania","Norwegia","Belgia","Węgry"]],
-["Jaka jest stolica Tajlandii?","Bangkok",["Hanoi","Bangkok","Manila","Dżakarta"]],
-["W jakim państwie leży Petra?","Jordania",["Egipt","Jordania","Liban","Syria"]],
-["Jaka jest stolica Irlandii?","Dublin",["Cork","Dublin","Belfast","Galway"]],
-["Która pustynia jest największa gorąca na świecie?","Sahara",["Gobi","Kalahari","Sahara","Atakama"]],
-["Jaka jest stolica Chile?","Santiago",["Lima","Santiago","La Paz","Quito"]],
-["Które państwo leży zarówno w Europie, jak i Azji?","Turcja",["Portugalia","Turcja","Maroko","Islandia"]],
-["Jaka jest stolica Austrii?","Wiedeń",["Salzburg","Graz","Wiedeń","Innsbruck"]],
-["Która rzeka jest najdłuższa w Afryce?","Nil",["Kongo","Nil","Niger","Zambezi"]],
-["Jaka jest stolica Indii?","Nowe Delhi",["Mumbaj","Kalkuta","Nowe Delhi","Ćennaj"]],
-["Które państwo ma stolicę w Kopenhadze?","Dania",["Szwecja","Dania","Holandia","Belgia"]],
-["Jaka jest stolica Czech?","Praga",["Brno","Praga","Ostrawa","Pilzno"]],
-["Na którym kontynencie leży Mongolia?","Azja",["Europa","Afryka","Azja","Ameryka Północna"]],
-["Jaka jest stolica Nowej Zelandii?","Wellington",["Auckland","Christchurch","Wellington","Hamilton"]],
-["Które państwo otacza Lesotho?","Republika Południowej Afryki",["Namibia","Botswana","Republika Południowej Afryki","Zimbabwe"]],
-["Jaka jest stolica Belgii?","Bruksela",["Antwerpia","Bruksela","Brugia","Gandawa"]],
-["Które jezioro jest najgłębsze na świecie?","Bajkał",["Wiktorii","Bajkał","Tanganika","Górne"]],
-["Jaka jest stolica Wietnamu?","Hanoi",["Ho Chi Minh","Hanoi","Hue","Da Nang"]],
-["Które państwo ma stolicę w Reykjaviku?","Islandia",["Irlandia","Islandia","Norwegia","Dania"]],
-["Jaka jest stolica Rumunii?","Bukareszt",["Kluż-Napoka","Sibiu","Bukareszt","Jassy"]],
-["Który ocean oblewa wschodnie wybrzeże Afryki?","Indyjski",["Atlantycki","Spokojny","Indyjski","Arktyczny"]],
-["Jaka jest stolica Pakistanu?","Islamabad",["Karaczi","Lahaur","Islamabad","Peszawar"]],
-["Które państwo ma stolicę w Bangkoku?","Tajlandia",["Laos","Kambodża","Tajlandia","Mjanma"]],
-["Jaka jest stolica Bułgarii?","Sofia",["War­na","Sofia","Burgas","Płowdiw"]],
-["W jakim państwie leży miasto Marrakesz?","Maroko",["Algieria","Tunezja","Maroko","Libia"]],
-["Jaka jest stolica Kolumbii?","Bogota",["Medellin","Bogota","Cali","Cartagena"]],
-["Które góry oddzielają Francję i Hiszpanię?","Pireneje",["Alpy","Karpaty","Pireneje","Apeniny"]],
-["Jaka jest stolica Serbii?","Belgrad",["Sarajewo","Belgrad","Zagrzeb","Podgorica"]],
-["Które państwo ma stolicę w Dżakarcie?","Indonezja",["Malezja","Indonezja","Filipiny","Brunei"]],
-["Jaka jest stolica Litwy?","Wilno",["Ryga","Tallinn","Wilno","Mińsk"]],
-["Który kraj leży na wyspie Borneo?","Brunei",["Nepal","Brunei","Mongolia","Laos"]],
-["Jaka jest stolica Arabii Saudyjskiej?","Rijad",["Dżudda","Mekka","Rijad","Medyna"]],
-["Które państwo ma stolicę w Zagrzebiu?","Chorwacja",["Słowenia","Chorwacja","Słowacja","Czarnogóra"]],
-["Jaka jest stolica Łotwy?","Ryga",["Wilno","Ryga","Tallinn","Mińsk"]],
-["Która wyspa jest największa na świecie?","Grenlandia",["Madagaskar","Borneo","Grenlandia","Nowa Gwinea"]],
-["Jaka jest stolica Etiopii?","Addis Abeba",["Asmara","Addis Abeba","Mogadiszu","Chartum"]],
-["Które państwo ma stolicę w Hawanie?","Kuba",["Jamajka","Kuba","Haiti","Dominikana"]],
-["Jaka jest stolica Słowacji?","Bratysława",["Koszyce","Bratysława","Praga","Lublana"]],
-["W jakim państwie leży Angkor Wat?","Kambodża",["Tajlandia","Wietnam","Kambodża","Laos"]],
-["Jaka jest stolica Nigerii?","Abudża",["Lagos","Abudża","Kano","Ibadan"]],
-["Które państwo ma stolicę w Lublanie?","Słowenia",["Słowacja","Słowenia","Serbia","Albania"]],
-["Jaka jest stolica Korei Północnej?","Pjongjang",["Seul","Pjongjang","Busan","Kaesong"]],
-["Która rzeka przepływa przez Budapeszt?","Dunaj",["Wisła","Ren","Dunaj","Łaba"]],
-["Jaka jest stolica Tanzanii?","Dodoma",["Dar es Salaam","Dodoma","Arusza","Mwanza"]],
-["Które państwo ma stolicę w Oslo?","Norwegia",["Szwecja","Finlandia","Norwegia","Dania"]],
-["Jaka jest stolica Ekwadoru?","Quito",["Guayaquil","Quito","Cuenca","Lima"]],
-["Która pustynia leży w Mongolii i Chinach?","Gobi",["Sahara","Gobi","Atakama","Namib"]],
-["Jaka jest stolica Albanii?","Tirana",["Tirana","Prisztina","Skopje","Sofia"]],
-["Które państwo ma stolicę w Maskacie?","Oman",["Jemen","Oman","Katar","Bahrajn"]],
-["Jaka jest stolica Uzbekistanu?","Taszkent",["Samarkanda","Taszkent","Buchara","Duszanbe"]],
-["Który kraj jest znany z kanałów w Amsterdamie?","Holandia",["Belgia","Holandia","Luksemburg","Niemcy"]],
-["Jaka jest stolica Senegalu?","Dakar",["Bamako","Dakar","Konakry","Lome"]],
-["Które państwo ma stolicę w Nikozji?","Cypr",["Malta","Cypr","Kreta","Liban"]],
-["Jaka jest stolica Paragwaju?","Asunción",["Montevideo","Asunción","La Paz","Sucre"]],
-["Który kraj leży na Półwyspie Skandynawskim?","Szwecja",["Dania","Szwecja","Estonia","Polska"]],
-["Jaka jest stolica Kazachstanu?","Astana",["Ałmaty","Astana","Biszkek","Taszkent"]],
-["Które państwo ma stolicę w Port-au-Prince?","Haiti",["Kuba","Haiti","Bahamy","Barbados"]],
-["Jaka jest stolica Ghany?","Akra",["Kumasi","Akra","Lome","Abidżan"]],
-["Który kanał łączy Morze Śródziemne z Czerwonym?","Kanał Sueski",["Kanał Panamski","Kanał Kiloński","Kanał Sueski","Kanał Koryncki"]],
-["Jaka jest stolica Urugwaju?","Montevideo",["Asunción","Montevideo","Buenos Aires","Cordoba"]],
-["Które państwo ma stolicę w Kigali?","Rwanda",["Burundi","Rwanda","Uganda","Kenia"]],
-["Jaka jest stolica Malty?","Valletta",["Valletta","Nicosia","Monako","Andora"]],
-["Które góry leżą w Polsce i na Słowacji?","Tatry",["Alpy","Tatry","Pireneje","Apeniny"]],
-["Jaka jest stolica Madagaskaru?","Antananarywa",["Maputo","Antananarywa","Port Louis","Moroni"]],
-["Który kraj ma stolicę w Tbilisi?","Gruzja",["Armenia","Azerbejdżan","Gruzja","Turcja"]],
-["Jaka jest stolica Boliwii (siedziba rządu)?","La Paz",["Sucre","La Paz","Santa Cruz","Cochabamba"]],
-["Które państwo ma stolicę w Dausze?","Katar",["Kuwejt","Katar","Bahrajn","Oman"]],
-["Jaka jest stolica Estonii?","Tallinn",["Ryga","Tallinn","Wilno","Helsinki"]],
-["Który kontynent jest najzimniejszy?","Antarktyda",["Europa","Antarktyda","Azja","Ameryka Południowa"]]
+ [
+  "Jakie państwo ma stolicę w Ankarze?",
+  "Turcja",
+  [
+   "Grecja",
+   "Turcja",
+   "Włochy",
+   "Hiszpania"
+  ]
+ ],
+ [
+  "Jaka jest stolica Australii?",
+  "Canberra",
+  [
+   "Sydney",
+   "Melbourne",
+   "Canberra",
+   "Perth"
+  ]
+ ],
+ [
+  "Przez jakie miasto przepływa Sekwana?",
+  "Paryż",
+  [
+   "Londyn",
+   "Paryż",
+   "Rzym",
+   "Berlin"
+  ]
+ ],
+ [
+  "Jaka jest stolica Kanady?",
+  "Ottawa",
+  [
+   "Toronto",
+   "Vancouver",
+   "Ottawa",
+   "Montreal"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Tokio?",
+  "Japonia",
+  [
+   "Chiny",
+   "Japonia",
+   "Korea Południowa",
+   "Tajlandia"
+  ]
+ ],
+ [
+  "Jaka jest stolica Egiptu?",
+  "Kair",
+  [
+   "Kair",
+   "Tunis",
+   "Rabat",
+   "Algier"
+  ]
+ ],
+ [
+  "Na którym kontynencie leży Peru?",
+  "Ameryka Południowa",
+  [
+   "Afryka",
+   "Azja",
+   "Ameryka Południowa",
+   "Europa"
+  ]
+ ],
+ [
+  "Jaka jest stolica Norwegii?",
+  "Oslo",
+  [
+   "Bergen",
+   "Oslo",
+   "Sztokholm",
+   "Helsinki"
+  ]
+ ],
+ [
+  "Która rzeka przepływa przez Londyn?",
+  "Tamiza",
+  [
+   "Ren",
+   "Tamiza",
+   "Dunaj",
+   "Sekwana"
+  ]
+ ],
+ [
+  "Jaka jest stolica Kenii?",
+  "Nairobi",
+  [
+   "Lagos",
+   "Nairobi",
+   "Kampala",
+   "Addis Abeba"
+  ]
+ ],
+ [
+  "Które państwo jest największe powierzchniowo?",
+  "Rosja",
+  [
+   "Kanada",
+   "Chiny",
+   "Rosja",
+   "USA"
+  ]
+ ],
+ [
+  "Jaka jest stolica Portugalii?",
+  "Lizbona",
+  [
+   "Porto",
+   "Madryt",
+   "Lizbona",
+   "Sewilla"
+  ]
+ ],
+ [
+  "W jakim państwie leży Machu Picchu?",
+  "Peru",
+  [
+   "Chile",
+   "Peru",
+   "Boliwia",
+   "Ekwador"
+  ]
+ ],
+ [
+  "Jaka jest stolica Islandii?",
+  "Reykjavik",
+  [
+   "Oslo",
+   "Reykjavik",
+   "Tallinn",
+   "Dublin"
+  ]
+ ],
+ [
+  "Które morze leży między Europą a Afryką?",
+  "Morze Śródziemne",
+  [
+   "Morze Czarne",
+   "Morze Północne",
+   "Morze Śródziemne",
+   "Morze Bałtyckie"
+  ]
+ ],
+ [
+  "Jaka jest stolica Argentyny?",
+  "Buenos Aires",
+  [
+   "Santiago",
+   "Montevideo",
+   "Buenos Aires",
+   "Lima"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Seulu?",
+  "Korea Południowa",
+  [
+   "Korea Północna",
+   "Korea Południowa",
+   "Japonia",
+   "Wietnam"
+  ]
+ ],
+ [
+  "Na którym kontynencie leży Sahara?",
+  "Afryka",
+  [
+   "Azja",
+   "Afryka",
+   "Australia",
+   "Ameryka Północna"
+  ]
+ ],
+ [
+  "Jaka jest stolica Szwajcarii?",
+  "Berno",
+  [
+   "Zurych",
+   "Genewa",
+   "Berno",
+   "Bazylea"
+  ]
+ ],
+ [
+  "Który ocean jest największy?",
+  "Spokojny",
+  [
+   "Atlantycki",
+   "Indyjski",
+   "Spokojny",
+   "Arktyczny"
+  ]
+ ],
+ [
+  "Jaka jest stolica Grecji?",
+  "Ateny",
+  [
+   "Ateny",
+   "Sofia",
+   "Skopje",
+   "Tirana"
+  ]
+ ],
+ [
+  "Które państwo ma kształt buta?",
+  "Włochy",
+  [
+   "Hiszpania",
+   "Włochy",
+   "Grecja",
+   "Chorwacja"
+  ]
+ ],
+ [
+  "Jaka jest stolica Maroka?",
+  "Rabat",
+  [
+   "Casablanca",
+   "Rabat",
+   "Fez",
+   "Marrakesz"
+  ]
+ ],
+ [
+  "W jakim państwie leży Kilimandżaro?",
+  "Tanzania",
+  [
+   "Kenia",
+   "Uganda",
+   "Tanzania",
+   "Rwanda"
+  ]
+ ],
+ [
+  "Jaka jest stolica Finlandii?",
+  "Helsinki",
+  [
+   "Oslo",
+   "Helsinki",
+   "Ryga",
+   "Sztokholm"
+  ]
+ ],
+ [
+  "Który kraj leży na Półwyspie Iberyjskim?",
+  "Hiszpania",
+  [
+   "Norwegia",
+   "Hiszpania",
+   "Polska",
+   "Rumunia"
+  ]
+ ],
+ [
+  "Jaka jest stolica Meksyku?",
+  "Meksyk",
+  [
+   "Cancun",
+   "Meksyk",
+   "Monterrey",
+   "Guadalajara"
+  ]
+ ],
+ [
+  "Który kontynent jest najmniejszy?",
+  "Australia",
+  [
+   "Europa",
+   "Antarktyda",
+   "Australia",
+   "Ameryka Południowa"
+  ]
+ ],
+ [
+  "Jaka jest stolica Ukrainy?",
+  "Kijów",
+  [
+   "Lwów",
+   "Odessa",
+   "Kijów",
+   "Charków"
+  ]
+ ],
+ [
+  "Które państwo słynie z fiordów?",
+  "Norwegia",
+  [
+   "Dania",
+   "Norwegia",
+   "Belgia",
+   "Węgry"
+  ]
+ ],
+ [
+  "Jaka jest stolica Tajlandii?",
+  "Bangkok",
+  [
+   "Hanoi",
+   "Bangkok",
+   "Manila",
+   "Dżakarta"
+  ]
+ ],
+ [
+  "W jakim państwie leży Petra?",
+  "Jordania",
+  [
+   "Egipt",
+   "Jordania",
+   "Liban",
+   "Syria"
+  ]
+ ],
+ [
+  "Jaka jest stolica Irlandii?",
+  "Dublin",
+  [
+   "Cork",
+   "Dublin",
+   "Belfast",
+   "Galway"
+  ]
+ ],
+ [
+  "Która pustynia jest największa gorąca na świecie?",
+  "Sahara",
+  [
+   "Gobi",
+   "Kalahari",
+   "Sahara",
+   "Atakama"
+  ]
+ ],
+ [
+  "Jaka jest stolica Chile?",
+  "Santiago",
+  [
+   "Lima",
+   "Santiago",
+   "La Paz",
+   "Quito"
+  ]
+ ],
+ [
+  "Które państwo leży zarówno w Europie, jak i Azji?",
+  "Turcja",
+  [
+   "Portugalia",
+   "Turcja",
+   "Maroko",
+   "Islandia"
+  ]
+ ],
+ [
+  "Jaka jest stolica Austrii?",
+  "Wiedeń",
+  [
+   "Salzburg",
+   "Graz",
+   "Wiedeń",
+   "Innsbruck"
+  ]
+ ],
+ [
+  "Która rzeka jest najdłuższa w Afryce?",
+  "Nil",
+  [
+   "Kongo",
+   "Nil",
+   "Niger",
+   "Zambezi"
+  ]
+ ],
+ [
+  "Jaka jest stolica Indii?",
+  "Nowe Delhi",
+  [
+   "Mumbaj",
+   "Kalkuta",
+   "Nowe Delhi",
+   "Ćennaj"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Kopenhadze?",
+  "Dania",
+  [
+   "Szwecja",
+   "Dania",
+   "Holandia",
+   "Belgia"
+  ]
+ ],
+ [
+  "Jaka jest stolica Czech?",
+  "Praga",
+  [
+   "Brno",
+   "Praga",
+   "Ostrawa",
+   "Pilzno"
+  ]
+ ],
+ [
+  "Na którym kontynencie leży Mongolia?",
+  "Azja",
+  [
+   "Europa",
+   "Afryka",
+   "Azja",
+   "Ameryka Północna"
+  ]
+ ],
+ [
+  "Jaka jest stolica Nowej Zelandii?",
+  "Wellington",
+  [
+   "Auckland",
+   "Christchurch",
+   "Wellington",
+   "Hamilton"
+  ]
+ ],
+ [
+  "Które państwo otacza Lesotho?",
+  "Republika Południowej Afryki",
+  [
+   "Namibia",
+   "Botswana",
+   "Republika Południowej Afryki",
+   "Zimbabwe"
+  ]
+ ],
+ [
+  "Jaka jest stolica Belgii?",
+  "Bruksela",
+  [
+   "Antwerpia",
+   "Bruksela",
+   "Brugia",
+   "Gandawa"
+  ]
+ ],
+ [
+  "Które jezioro jest najgłębsze na świecie?",
+  "Bajkał",
+  [
+   "Wiktorii",
+   "Bajkał",
+   "Tanganika",
+   "Górne"
+  ]
+ ],
+ [
+  "Jaka jest stolica Wietnamu?",
+  "Hanoi",
+  [
+   "Ho Chi Minh",
+   "Hanoi",
+   "Hue",
+   "Da Nang"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Reykjaviku?",
+  "Islandia",
+  [
+   "Irlandia",
+   "Islandia",
+   "Norwegia",
+   "Dania"
+  ]
+ ],
+ [
+  "Jaka jest stolica Rumunii?",
+  "Bukareszt",
+  [
+   "Kluż-Napoka",
+   "Sibiu",
+   "Bukareszt",
+   "Jassy"
+  ]
+ ],
+ [
+  "Który ocean oblewa wschodnie wybrzeże Afryki?",
+  "Indyjski",
+  [
+   "Atlantycki",
+   "Spokojny",
+   "Indyjski",
+   "Arktyczny"
+  ]
+ ],
+ [
+  "Jaka jest stolica Pakistanu?",
+  "Islamabad",
+  [
+   "Karaczi",
+   "Lahaur",
+   "Islamabad",
+   "Peszawar"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Bangkoku?",
+  "Tajlandia",
+  [
+   "Laos",
+   "Kambodża",
+   "Tajlandia",
+   "Mjanma"
+  ]
+ ],
+ [
+  "Jaka jest stolica Bułgarii?",
+  "Sofia",
+  [
+   "War­na",
+   "Sofia",
+   "Burgas",
+   "Płowdiw"
+  ]
+ ],
+ [
+  "W jakim państwie leży miasto Marrakesz?",
+  "Maroko",
+  [
+   "Algieria",
+   "Tunezja",
+   "Maroko",
+   "Libia"
+  ]
+ ],
+ [
+  "Jaka jest stolica Kolumbii?",
+  "Bogota",
+  [
+   "Medellin",
+   "Bogota",
+   "Cali",
+   "Cartagena"
+  ]
+ ],
+ [
+  "Które góry oddzielają Francję i Hiszpanię?",
+  "Pireneje",
+  [
+   "Alpy",
+   "Karpaty",
+   "Pireneje",
+   "Apeniny"
+  ]
+ ],
+ [
+  "Jaka jest stolica Serbii?",
+  "Belgrad",
+  [
+   "Sarajewo",
+   "Belgrad",
+   "Zagrzeb",
+   "Podgorica"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Dżakarcie?",
+  "Indonezja",
+  [
+   "Malezja",
+   "Indonezja",
+   "Filipiny",
+   "Brunei"
+  ]
+ ],
+ [
+  "Jaka jest stolica Litwy?",
+  "Wilno",
+  [
+   "Ryga",
+   "Tallinn",
+   "Wilno",
+   "Mińsk"
+  ]
+ ],
+ [
+  "Który kraj leży na wyspie Borneo?",
+  "Brunei",
+  [
+   "Nepal",
+   "Brunei",
+   "Mongolia",
+   "Laos"
+  ]
+ ],
+ [
+  "Jaka jest stolica Arabii Saudyjskiej?",
+  "Rijad",
+  [
+   "Dżudda",
+   "Mekka",
+   "Rijad",
+   "Medyna"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Zagrzebiu?",
+  "Chorwacja",
+  [
+   "Słowenia",
+   "Chorwacja",
+   "Słowacja",
+   "Czarnogóra"
+  ]
+ ],
+ [
+  "Jaka jest stolica Łotwy?",
+  "Ryga",
+  [
+   "Wilno",
+   "Ryga",
+   "Tallinn",
+   "Mińsk"
+  ]
+ ],
+ [
+  "Która wyspa jest największa na świecie?",
+  "Grenlandia",
+  [
+   "Madagaskar",
+   "Borneo",
+   "Grenlandia",
+   "Nowa Gwinea"
+  ]
+ ],
+ [
+  "Jaka jest stolica Etiopii?",
+  "Addis Abeba",
+  [
+   "Asmara",
+   "Addis Abeba",
+   "Mogadiszu",
+   "Chartum"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Hawanie?",
+  "Kuba",
+  [
+   "Jamajka",
+   "Kuba",
+   "Haiti",
+   "Dominikana"
+  ]
+ ],
+ [
+  "Jaka jest stolica Słowacji?",
+  "Bratysława",
+  [
+   "Koszyce",
+   "Bratysława",
+   "Praga",
+   "Lublana"
+  ]
+ ],
+ [
+  "W jakim państwie leży Angkor Wat?",
+  "Kambodża",
+  [
+   "Tajlandia",
+   "Wietnam",
+   "Kambodża",
+   "Laos"
+  ]
+ ],
+ [
+  "Jaka jest stolica Nigerii?",
+  "Abudża",
+  [
+   "Lagos",
+   "Abudża",
+   "Kano",
+   "Ibadan"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Lublanie?",
+  "Słowenia",
+  [
+   "Słowacja",
+   "Słowenia",
+   "Serbia",
+   "Albania"
+  ]
+ ],
+ [
+  "Jaka jest stolica Korei Północnej?",
+  "Pjongjang",
+  [
+   "Seul",
+   "Pjongjang",
+   "Busan",
+   "Kaesong"
+  ]
+ ],
+ [
+  "Która rzeka przepływa przez Budapeszt?",
+  "Dunaj",
+  [
+   "Wisła",
+   "Ren",
+   "Dunaj",
+   "Łaba"
+  ]
+ ],
+ [
+  "Jaka jest stolica Tanzanii?",
+  "Dodoma",
+  [
+   "Dar es Salaam",
+   "Dodoma",
+   "Arusza",
+   "Mwanza"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Oslo?",
+  "Norwegia",
+  [
+   "Szwecja",
+   "Finlandia",
+   "Norwegia",
+   "Dania"
+  ]
+ ],
+ [
+  "Jaka jest stolica Ekwadoru?",
+  "Quito",
+  [
+   "Guayaquil",
+   "Quito",
+   "Cuenca",
+   "Lima"
+  ]
+ ],
+ [
+  "Która pustynia leży w Mongolii i Chinach?",
+  "Gobi",
+  [
+   "Sahara",
+   "Gobi",
+   "Atakama",
+   "Namib"
+  ]
+ ],
+ [
+  "Jaka jest stolica Albanii?",
+  "Tirana",
+  [
+   "Tirana",
+   "Prisztina",
+   "Skopje",
+   "Sofia"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Maskacie?",
+  "Oman",
+  [
+   "Jemen",
+   "Oman",
+   "Katar",
+   "Bahrajn"
+  ]
+ ],
+ [
+  "Jaka jest stolica Uzbekistanu?",
+  "Taszkent",
+  [
+   "Samarkanda",
+   "Taszkent",
+   "Buchara",
+   "Duszanbe"
+  ]
+ ],
+ [
+  "Który kraj jest znany z kanałów w Amsterdamie?",
+  "Holandia",
+  [
+   "Belgia",
+   "Holandia",
+   "Luksemburg",
+   "Niemcy"
+  ]
+ ],
+ [
+  "Jaka jest stolica Senegalu?",
+  "Dakar",
+  [
+   "Bamako",
+   "Dakar",
+   "Konakry",
+   "Lome"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Nikozji?",
+  "Cypr",
+  [
+   "Malta",
+   "Cypr",
+   "Kreta",
+   "Liban"
+  ]
+ ],
+ [
+  "Jaka jest stolica Paragwaju?",
+  "Asunción",
+  [
+   "Montevideo",
+   "Asunción",
+   "La Paz",
+   "Sucre"
+  ]
+ ],
+ [
+  "Który kraj leży na Półwyspie Skandynawskim?",
+  "Szwecja",
+  [
+   "Dania",
+   "Szwecja",
+   "Estonia",
+   "Polska"
+  ]
+ ],
+ [
+  "Jaka jest stolica Kazachstanu?",
+  "Astana",
+  [
+   "Ałmaty",
+   "Astana",
+   "Biszkek",
+   "Taszkent"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Port-au-Prince?",
+  "Haiti",
+  [
+   "Kuba",
+   "Haiti",
+   "Bahamy",
+   "Barbados"
+  ]
+ ],
+ [
+  "Jaka jest stolica Ghany?",
+  "Akra",
+  [
+   "Kumasi",
+   "Akra",
+   "Lome",
+   "Abidżan"
+  ]
+ ],
+ [
+  "Który kanał łączy Morze Śródziemne z Czerwonym?",
+  "Kanał Sueski",
+  [
+   "Kanał Panamski",
+   "Kanał Kiloński",
+   "Kanał Sueski",
+   "Kanał Koryncki"
+  ]
+ ],
+ [
+  "Jaka jest stolica Urugwaju?",
+  "Montevideo",
+  [
+   "Asunción",
+   "Montevideo",
+   "Buenos Aires",
+   "Cordoba"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Kigali?",
+  "Rwanda",
+  [
+   "Burundi",
+   "Rwanda",
+   "Uganda",
+   "Kenia"
+  ]
+ ],
+ [
+  "Jaka jest stolica Malty?",
+  "Valletta",
+  [
+   "Valletta",
+   "Nicosia",
+   "Monako",
+   "Andora"
+  ]
+ ],
+ [
+  "Które góry leżą w Polsce i na Słowacji?",
+  "Tatry",
+  [
+   "Alpy",
+   "Tatry",
+   "Pireneje",
+   "Apeniny"
+  ]
+ ],
+ [
+  "Jaka jest stolica Madagaskaru?",
+  "Antananarywa",
+  [
+   "Maputo",
+   "Antananarywa",
+   "Port Louis",
+   "Moroni"
+  ]
+ ],
+ [
+  "Który kraj ma stolicę w Tbilisi?",
+  "Gruzja",
+  [
+   "Armenia",
+   "Azerbejdżan",
+   "Gruzja",
+   "Turcja"
+  ]
+ ],
+ [
+  "Jaka jest stolica Boliwii (siedziba rządu)?",
+  "La Paz",
+  [
+   "Sucre",
+   "La Paz",
+   "Santa Cruz",
+   "Cochabamba"
+  ]
+ ],
+ [
+  "Które państwo ma stolicę w Dausze?",
+  "Katar",
+  [
+   "Kuwejt",
+   "Katar",
+   "Bahrajn",
+   "Oman"
+  ]
+ ],
+ [
+  "Jaka jest stolica Estonii?",
+  "Tallinn",
+  [
+   "Ryga",
+   "Tallinn",
+   "Wilno",
+   "Helsinki"
+  ]
+ ],
+ [
+  "Który kontynent jest najzimniejszy?",
+  "Antarktyda",
+  [
+   "Europa",
+   "Antarktyda",
+   "Azja",
+   "Ameryka Południowa"
+  ]
+ ],
+ [
+  "Ile boków ma sześciokąt?",
+  "6",
+  [
+   "5",
+   "6",
+   "7",
+   "8"
+  ]
+ ],
+ [
+  "Jaki gaz rośliny pobierają podczas fotosyntezy?",
+  "Dwutlenek węgla",
+  [
+   "Tlen",
+   "Azot",
+   "Dwutlenek węgla",
+   "Hel"
+  ]
+ ],
+ [
+  "Która planeta jest najbliżej Słońca?",
+  "Merkury",
+  [
+   "Wenus",
+   "Merkury",
+   "Mars",
+   "Ziemia"
+  ]
+ ],
+ [
+  "Jak nazywa się proces zamiany cieczy w gaz?",
+  "Parowanie",
+  [
+   "Zamarzanie",
+   "Skraplanie",
+   "Parowanie",
+   "Topnienie"
+  ]
+ ],
+ [
+  "Który narząd pompuje krew?",
+  "Serce",
+  [
+   "Płuca",
+   "Serce",
+   "Wątroba",
+   "Żołądek"
+  ]
+ ],
+ [
+  "Jaki jest wynik 12 × 8?",
+  "96",
+  [
+   "86",
+   "92",
+   "96",
+   "108"
+  ]
+ ],
+ [
+  "Kto napisał „Pana Tadeusza”?",
+  "Adam Mickiewicz",
+  [
+   "Juliusz Słowacki",
+   "Adam Mickiewicz",
+   "Henryk Sienkiewicz",
+   "Bolesław Prus"
+  ]
+ ],
+ [
+  "W którym roku Polska odzyskała niepodległość?",
+  "1918",
+  [
+   "1795",
+   "1914",
+   "1918",
+   "1939"
+  ]
+ ],
+ [
+  "Kto był pierwszym królem Polski?",
+  "Bolesław Chrobry",
+  [
+   "Mieszko I",
+   "Bolesław Chrobry",
+   "Kazimierz Wielki",
+   "Władysław Jagiełło"
+  ]
+ ],
+ [
+  "Kto był pierwszym człowiekiem na Księżycu?",
+  "Neil Armstrong",
+  [
+   "Jurij Gagarin",
+   "Neil Armstrong",
+   "Buzz Aldrin",
+   "Michael Collins"
+  ]
+ ],
+ [
+  "Jaki symbol chemiczny ma tlen?",
+  "O",
+  [
+   "T",
+   "Ox",
+   "O",
+   "Tl"
+  ]
+ ],
+ [
+  "Ile stopni ma kąt prosty?",
+  "90°",
+  [
+   "45°",
+   "90°",
+   "120°",
+   "180°"
+  ]
+ ],
+ [
+  "Ile nóg ma pająk?",
+  "8",
+  [
+   "6",
+   "8",
+   "10",
+   "12"
+  ]
+ ],
+ [
+  "Który ssak jest największy na świecie?",
+  "Płetwal błękitny",
+  [
+   "Słoń afrykański",
+   "Żyrafa",
+   "Płetwal błękitny",
+   "Rekin wielorybi"
+  ]
+ ],
+ [
+  "Kto namalował „Mona Lisę”?",
+  "Leonardo da Vinci",
+  [
+   "Pablo Picasso",
+   "Vincent van Gogh",
+   "Leonardo da Vinci",
+   "Claude Monet"
+  ]
+ ],
+ [
+  "Ilu zawodników jednej drużyny gra na boisku w piłce nożnej?",
+  "11",
+  [
+   "7",
+   "9",
+   "11",
+   "12"
+  ]
+ ],
+ [
+  "Jakim skrótem oznacza się sztuczną inteligencję po angielsku?",
+  "AI",
+  [
+   "IT",
+   "AI",
+   "VR",
+   "CPU"
+  ]
+ ],
+ [
+  "Ile bitów ma jeden bajt?",
+  "8",
+  [
+   "4",
+   "8",
+   "16",
+   "32"
+  ]
+ ],
+ [
+  "Ile gramów ma kilogram?",
+  "1000",
+  [
+   "100",
+   "500",
+   "1000",
+   "10 000"
+  ]
+ ],
+ [
+  "Jak nazywa się osoba zakładająca i prowadząca firmę?",
+  "Przedsiębiorca",
+  [
+   "Konsument",
+   "Przedsiębiorca",
+   "Turysta",
+   "Urzędnik"
+  ]
+ ]
 ];
 const previous=(()=>{try{return JSON.parse(localStorage.getItem('atlasNations2v4'))||JSON.parse(localStorage.getItem('atlasNations2v3'))||{}}catch(e){return {}}})();
 const state={
@@ -158,12 +1240,12 @@ function render(){
 function quizDateKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function prepareDailyQuiz(){
  const today=quizDateKey();
- if(state.quizDay!==today||state.dailyOrder.length!==100){
+ if(state.quizDay!==today||state.dailyOrder.length!==100||state.quizPoolVersion!==3){
   let seed=0;for(const ch of today)seed=(seed*31+ch.charCodeAt(0))>>>0;
   const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
   const pool=questions.map((q,i)=>i);
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
-  state.quizDay=today;state.dailyOrder=pool.slice(0,100);state.dailyAttempted=[];
+  state.quizDay=today;state.quizPoolVersion=3;state.dailyOrder=pool.slice(0,100);state.dailyAttempted=[];
   localStorage.setItem('atlasNations2v4',JSON.stringify(state));
  }
 }
@@ -267,6 +1349,7 @@ function project(lon,lat,w,h){
  return {x:w/2+x*Math.min(w,h)*.39*zoom,y:h/2-y*Math.min(w,h)*.39*zoom,z};
 }
 const onlineOwned=new Map();
+const onlineNationMarkers=[];
 function drawGlobe(){
  if(!canvas)return;
  const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
@@ -298,7 +1381,7 @@ function drawGlobe(){
   ctx.globalAlpha=.96;
   ctx.fillStyle=owned?(onlineOwned.get(key)||state.nationColor):(selected?'#ffd166':'#b8d5cc');
   ctx.fillRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
-  ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':'#102b3b');
+  ctx.strokeStyle=selected?'#fff7d6':(owned?'#ffffff':'#102b3b');
   ctx.lineWidth=selected?2:1;
   ctx.strokeRect(p.x-tileSize/2,p.y-tileSize/2,tileSize,tileSize);
  }
@@ -306,6 +1389,8 @@ function drawGlobe(){
  const shade=ctx.createRadialGradient(cx-R*.15,cy-R*.22,R*.2,cx,cy,R);
  shade.addColorStop(.55,'#001b3522');shade.addColorStop(1,'#000b1d88');
  ctx.fillStyle=shade;ctx.fillRect(cx-R,cy-R,R*2,R*2);
+ for(const marker of onlineNationMarkers){const cap=tiles.find(t=>t.id===Number(marker.tileIndex));if(!cap)continue;const a=project(cap.lon,cap.lat,w,h);if(a.z<=0)continue;ctx.save();ctx.strokeStyle=marker.color||'#fff';ctx.fillStyle=marker.color||'#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.x,a.y-5);ctx.lineTo(a.x,a.y-17);ctx.stroke();ctx.fillRect(a.x-4,a.y-25,8,8);ctx.strokeStyle='#fff';ctx.strokeRect(a.x-5,a.y-26,10,10);if(marker.nationName){ctx.font='bold 10px system-ui';const label=marker.nationName;ctx.fillStyle='#06182de8';ctx.fillRect(a.x+8,a.y-30,Math.min(ctx.measureText(label).width+10,100),17);ctx.fillStyle='#fff';ctx.fillText(label,a.x+12,a.y-18,90);}ctx.restore();}
+
  if(state.ownedTiles.length){
   const capital=tiles.find(t=>t.id===state.ownedTiles[0]);
   if(capital){const anchor=project(capital.lon,capital.lat,w,h);if(anchor.z>0){
@@ -399,14 +1484,29 @@ async function atlasApi(action,data={}){
  return out;
 }
 async function atlasRefreshWorld(){
- try{const w=await atlasApi('world');onlineOwned.clear();(w.tiles||[]).forEach(t=>onlineOwned.set(Number(t.tileIndex),t.color||'#28d99a'));drawGlobe();}catch(e){console.warn('Atlas world:',e.message)}
+ try{
+  const w=await atlasApi('world');onlineOwned.clear();onlineNationMarkers.length=0;
+  (w.tiles||[]).forEach(t=>onlineOwned.set(Number(t.tileIndex),t.color||'#28d99a'));
+  const grouped=new Map();
+  (w.tiles||[]).forEach(t=>{const owner=t.nationId||t.ownerId||t.userId;if(owner&&!grouped.has(owner))grouped.set(owner,{tileIndex:Number(t.tileIndex),nationName:t.nationName||'',color:t.color||'#fff'});});
+  onlineNationMarkers.push(...grouped.values());
+  drawGlobe();
+ }catch(e){console.warn('Atlas world:',e.message)}
 }
 function atlasAccountMarkup(){
- return '<div class="panel" style="margin:12px 0"><h3>🔐 Konto gracza</h3><label>E-mail</label><input id="atlasEmail" type="email" placeholder="twoj@email.pl"><label>Hasło</label><input id="atlasPassword" type="password" placeholder="Minimum 8 znaków"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="atlasLogin">Zaloguj</button><button id="atlasSignup">Utwórz konto</button><button id="atlasRecovery">Odzyskaj hasło</button><button id="atlasLogout" class="hidden">Wyloguj</button></div><p id="atlasAuthStatus" class="muted">Zaloguj się lub utwórz konto, aby dołączyć do wspólnego świata.</p></div><div class="panel" style="margin:12px 0"><h3>🚩 Utwórz swoje państwo w multiplayerze</h3><label>Nazwa państwa</label><input id="atlasNationName" maxlength="64" placeholder="Nazwa państwa"><label>Prezydent</label><input id="atlasPresident" maxlength="64" placeholder="Imię prezydenta"><label>Kolor państwa</label><input id="atlasColor" type="color" value="'+state.nationColor+'" style="height:44px"><button id="atlasJoin">🌍 Utwórz / wczytaj moje państwo</button><p class="muted">Jedno konto = jedno państwo we wspólnym świecie online.</p></div>';
+ return '<div class="panel" id="atlasAuthPanel" style="margin:12px 0"><h3>🔐 Konto gracza</h3><label>E-mail</label><input id="atlasEmail" type="email" placeholder="Adres e-mail"><label>Hasło</label><input id="atlasPassword" type="password" placeholder="Minimum 8 znaków"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="atlasLogin">Zaloguj</button><button id="atlasSignup">Utwórz konto</button><button id="atlasRecovery">Odzyskaj hasło</button><button id="atlasLogout" class="hidden">Wyloguj</button></div><p id="atlasAuthStatus" class="muted">Zaloguj się lub utwórz konto.</p></div><div class="panel" id="atlasNationEditor" style="margin:12px 0"><h3>🚩 Państwo multiplayer</h3><label>Nazwa państwa</label><input id="atlasNationName" maxlength="64" placeholder="Nazwa państwa"><label>Prezydent</label><input id="atlasPresident" maxlength="64" placeholder="Imię prezydenta"><label>Kolor państwa</label><input id="atlasColor" type="color" value="'+state.nationColor+'" style="height:44px"><button id="atlasJoin">🌍 '+(atlasNation?'Edytuj państwo':'Utwórz państwo')+'</button><p class="muted" id="atlasNationHelp">'+(atlasNation?'Masz już państwo. Edytuj jego dane.':'Na jednym koncie można mieć tylko jedno państwo.')+'</p></div>';
 }
 async function atlasLoadUser(){
- try{atlasUser=await atlasAccount.get();document.querySelector('#atlasAuthStatus').textContent='Zalogowano: '+atlasUser.email;document.querySelector('#atlasLogout').classList.remove('hidden');}
- catch(e){atlasUser=null;const st=document.querySelector('#atlasAuthStatus');if(st)st.textContent='Nie jesteś zalogowany.'}
+ try{
+  atlasUser=await atlasAccount.get();
+  const panel=document.querySelector('#atlasAuthPanel');if(panel)panel.classList.add('hidden');
+  const st=document.querySelector('#atlasAuthStatus');if(st)st.textContent='Zalogowano: '+atlasUser.email;
+  const logout=document.querySelector('#atlasLogout');if(logout)logout.classList.remove('hidden');
+  try{const me=await atlasApi('me');if(me.nation){atlasNation=me.nation;state.nation=me.nation.nationName||state.nation;state.president=me.nation.president||state.president;state.nationColor=me.nation.color||state.nationColor;}}catch(e){}
+  const btn=document.querySelector('#atlasJoin');if(btn)btn.textContent=atlasNation?'✏️ Edytuj państwo':'🌍 Utwórz państwo';
+  const help=document.querySelector('#atlasNationHelp');if(help)help.textContent=atlasNation?'Masz już państwo. Możesz edytować jego nazwę, prezydenta i kolor.':'Na jednym koncie można mieć tylko jedno państwo.';
+  if(atlasNation){const n=document.querySelector('#atlasNationName'),p=document.querySelector('#atlasPresident'),c=document.querySelector('#atlasColor');if(n)n.value=atlasNation.nationName||'';if(p)p.value=atlasNation.president||'';if(c)c.value=atlasNation.color||state.nationColor;}
+ }catch(e){atlasUser=null;const panel=document.querySelector('#atlasAuthPanel');if(panel)panel.classList.remove('hidden');const st=document.querySelector('#atlasAuthStatus');if(st)st.textContent='Nie jesteś zalogowany.'}
 }
 async function atlasJoin(){
  if(!atlasUser)throw new Error('Najpierw zaloguj się lub utwórz konto.');
@@ -417,6 +1517,7 @@ async function atlasJoin(){
  if(result.existing&&nm&&(nm!==result.nation.nationName||pr!==result.nation.president||document.querySelector('#atlasColor').value!==result.nation.color)) result=await atlasApi('rename',{nationName:nm,president:pr,color:document.querySelector('#atlasColor').value||state.nationColor});
  atlasNation=result.nation;state.nation=atlasNation.nationName;state.president=atlasNation.president;state.nationColor=atlasNation.color;state.money=Number(atlasNation.balance);persist();
  document.querySelector('#atlasAuthStatus').textContent='Państwo połączone ze wspólnym światem: '+state.nation;atlasNotify('Państwo połączone ze wspólnym światem.','ok');
+ const joinBtn=document.querySelector('#atlasJoin');if(joinBtn)joinBtn.textContent='✏️ Edytuj państwo';const help=document.querySelector('#atlasNationHelp');if(help)help.textContent='Masz już państwo. Możesz edytować jego nazwę, prezydenta i kolor.';
  await atlasRefreshWorld();return result;
 }
 async function atlasRenderRanking(){
