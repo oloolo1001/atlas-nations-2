@@ -139,8 +139,6 @@ function render(){
  document.querySelector('#territories').textContent=state.ownedTiles.length;
  document.querySelector('#territories2').textContent=state.ownedTiles.length+' pól';
  document.querySelector('#nationName').textContent=state.nation;
- document.querySelector('#globeNationName').textContent=state.nation||'Nieustawione państwo';
- document.querySelector('#globePresidentName').textContent='Prezydent: '+(state.president||'nieustawiony');
  document.querySelector('#solved').textContent=state.answered.length+' / 100';
 }
 function pickQuestion(){
