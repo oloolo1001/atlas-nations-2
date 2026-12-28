@@ -14,7 +14,7 @@ h2{font-size:17px;margin:0 0 12px;color:#e0efff}h3{font-size:15px;margin:0 0 8px
 <header><div class="logo">🌐</div><div class="brand"><h1>ATLAS NATIONS 2</h1><small>Wiedza tworzy imperia</small></div><div class="stats"><div class="stat"><small>💰 Skarbiec</small><b id="money">250 000 $</b></div><div class="stat"><small>🗺️ Terytoria</small><b id="territories">1</b></div><div class="stat"><small>⭐ Quizy</small><b id="solved">0 / 100</b></div></div></header>
 <nav><button class="active" data-page="map">🌍 Mapa świata</button><button data-page="nation">🚩 Moje państwo</button><button data-page="wars">⚔️ Wojny</button><button data-page="loans">🏦 Skarbiec</button><button data-page="ranking">🏆 Ranking</button></nav>
 <main><aside class="left"><button class="sidebtn active" data-page="map"><span>🌍</span>Mapa świata</button><button class="sidebtn" data-page="nation"><span>🚩</span>Moje państwo</button><button class="sidebtn" data-page="wars"><span>⚔️</span>Wojny</button><button class="sidebtn" data-page="loans"><span>💰</span>Ekonomia</button><button class="sidebtn" data-page="ranking"><span>🏆</span>Rankingi</button><div class="promo">👑<br><b>Buduj swoje imperium</b><p>Odpowiadaj na pytania i rozwijaj państwo!</p></div></aside>
-<section id="mapPage"><div class="mapbox globe-box"><div class="mapnote">GLOBUS 3D • PRZECIĄGAJ, ABY OBRACAĆ</div><div class="nation-globe-card" id="nationGlobeCard"><span>🏳️ TWOJE PAŃSTWO</span><b id="globeNationName">Nieustawione państwo</b><small id="globePresidentName">Prezydent: nieustawiony</small></div><canvas id="globeCanvas" aria-label="Obracany globus z polami do kupienia"></canvas><div class="maptools"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="resetMap">◎</button><button id="homeMap" title="Pokaż stolicę">🏠</button></div><div class="globe-legend"><span><i class="legend-free"></i> Wolne pole</span><span><i class="legend-owned"></i> Twoje pole</span><span><i class="legend-selected"></i> Wybrane</span></div></div><div class="mapstats"><span>🌐 Świat strategiczny</span><span>📚 100 pytań geograficznych</span><span>💾 Zapis lokalny na tym urządzeniu</span></div><div class="columns"><div class="panel"><h2>🌐 Twój globus</h2><p class="muted">Obracaj globus palcem lub myszką. Każdy mały kwadrat na lądzie to osobny teren.</p><p><b class="gold">1 400 pól do zdobycia</b></p></div><div class="panel"><h2>📊 Twoje państwo</h2><p>Państwo: <b id="nationName">Polska</b></p><p>Skarbiec: <b id="money2" class="gold">250 000 $</b></p><p>Zdobyte regiony: <b id="territories2">Polska</b></p><p class="muted">Wersja jednoosobowa — bez synchronizacji online.</p></div></div></section>
+<section id="mapPage"><div class="mapbox globe-box"><div class="mapnote">GLOBUS 3D • PRZECIĄGAJ, ABY OBRACAĆ</div><div class="nation-globe-card" id="nationGlobeCard"><span>🏳️ TWOJE PAŃSTWO</span><b id="globeNationName">Nieustawione państwo</b><small id="globePresidentName">Prezydent: nieustawiony</small></div><canvas id="globeCanvas" aria-label="Obracany globus z polami do kupienia"></canvas><div class="maptools"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="resetMap">◎</button><button id="homeMap" title="Pokaż stolicę">🏠</button></div><div class="globe-legend"><span><i class="legend-free"></i> Wolne pole</span><span><i class="legend-owned"></i> Twoje pole</span><span><i class="legend-selected"></i> Wybrane</span><span><i style="background:#8cae9e"></i> Inne państwa</span></div></div><div class="mapstats"><span>🌐 Świat strategiczny</span><span>📚 100 pytań geograficznych</span><span>💾 Zapis lokalny na tym urządzeniu</span></div><div class="columns"><div class="panel"><h2>🌐 Twój globus</h2><p class="muted">Obracaj globus palcem lub myszką. Każdy mały kwadrat na lądzie to osobny teren.</p><p><b class="gold">1 400 pól do zdobycia</b></p></div><div class="panel"><h2>📊 Twoje państwo</h2><p>Państwo: <b id="nationName">Polska</b></p><p>Skarbiec: <b id="money2" class="gold">250 000 $</b></p><p>Zdobyte regiony: <b id="territories2">Polska</b></p><p class="muted">Wersja jednoosobowa — bez synchronizacji online.</p></div></div></section>
 <section id="otherPage" class="panel page hidden"></section>
 <aside><div class="panel" style="margin-bottom:12px"><h2>🧩 Wybrane pole</h2><div class="country"><div class="flag" id="countryFlag">🟩</div><div><b id="countryName">Pole 16, 5</b><div class="muted">Cena: <b class="gold">100 000 $</b></div><div class="muted">Status: <span class="good" id="regionStatus">Twoje pierwsze pole</span></div></div></div><button id="buyTile" style="width:100%;margin-top:12px">🛒 Kup to pole — 100 000 $</button><p class="muted" id="tileHint" style="font-size:12px;margin-bottom:0">Zaczynasz z jednym polem. Klikaj kolejne kwadraty, aby je wybierać.</p></div><div class="panel quiz"><div class="quizhead"><h2>🧠 Quiz geograficzny</h2><span class="tag" id="qCount">1 / 100</span></div><div class="progress"><span id="qProgress"></span></div><p id="question">Jakie państwo ma stolicę w Ankarze?</p><div id="answers" class="answergrid"></div><p id="quizResult" class="muted">Poprawna odpowiedź: +25 000 $ i możliwość zdobycia regionu.</p><button id="nextQ" style="width:100%;margin-top:8px" disabled>Następne pytanie →</button></div></aside></main><footer>Atlas Nations 2 • Wersja rozwojowa • Postęp zapisuje się lokalnie w tej przeglądarce.</footer>
 
@@ -242,7 +242,7 @@ function drawGlobe(){
  visible.sort((a,b)=>a.p.z-b.p.z);
  for(const item of visible){
   const t=item.t,p=item.p;
-  const key=t.id,owned=state.ownedTiles.includes(key),selected=key===selectedTile;
+  const key=t.id,owned=state.ownedTiles.includes(key),remote=window.AtlasMP?.tileOwners?.get(key),selected=key===selectedTile;
   const half=1.55; // osobne kwadratowe pola, oddzielone przerwami
   const corners=[
    project(t.lon-half,t.lat-half,w,h),
@@ -252,9 +252,9 @@ function drawGlobe(){
   ];
   ctx.beginPath();corners.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();
   ctx.globalAlpha=.96;
-  ctx.fillStyle=owned?state.nationColor:(selected?'#ffd166':'#b8d5cc');
+  ctx.fillStyle=owned?state.nationColor:(remote?(remote.color||'#8cae9e'):(selected?'#ffd166':'#b8d5cc'));
   ctx.fill();
-  ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':'#102b3b');
+  ctx.strokeStyle=selected?'#fff7d6':(owned?'#073d31':(remote?'#fff':'#102b3b'));
   ctx.lineWidth=selected?2.2:1.6;
   ctx.stroke();
  }
@@ -276,14 +276,68 @@ function drawGlobe(){
  ctx.strokeStyle='#78d5ff88';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
 }
 function updateTilePanel(){
- const t=tiles[selectedTile],owned=state.ownedTiles.includes(selectedTile);
+ const t=tiles[selectedTile],remote=window.AtlasMP?.tileOwners?.get(selectedTile),owned=state.ownedTiles.includes(selectedTile);
  document.querySelector('#countryName').textContent='Teren '+(selectedTile+1)+' / '+TILE_COUNT;
  document.querySelector('#countryFlag').textContent=owned?'🟩':'🟦';
- document.querySelector('#regionStatus').textContent=owned?'Twoje terytorium':'Wolny teren';
+ document.querySelector('#regionStatus').textContent=owned?'Twoje terytorium':(remote?'Państwo: '+remote.empireName:'Wolny teren');
  document.querySelector('#regionStatus').className=owned?'good':'gold';
  const b=document.querySelector('#buyTile');
- b.disabled=owned||state.money<TILE_PRICE;
- b.textContent=owned?'✓ To pole jest Twoje':(state.money<TILE_PRICE?'Za mało pieniędzy':'🛒 Kup teren — 100 000 $');
+ b.disabled=owned||!!remote||state.money<TILE_PRICE;
+ b.textContent=owned?'✓ To pole jest Twoje':(remote?'Pole zajęte przez inne państwo':(state.money<TILE_PRICE?'Za mało pieniędzy':'🛒 Kup teren — 100 000 
+ document.querySelector('#tileHint').textContent=owned?'To pole należy już do Twojego państwa.':(remote?'To terytorium należy do '+remote.empireName+'.':(state.money<TILE_PRICE?'Zdobądź pieniądze w quizie.':'Wybrane pole czeka na zakup.'));
+}
+function selectNearestTile(clientX,clientY){
+ const rect=canvas.getBoundingClientRect(),x=clientX-rect.left,y=clientY-rect.top,w=rect.width,h=rect.height;
+ let best=-1,bestD=Infinity;
+ for(const t of tiles){const p=project(t.lon,t.lat,w,h);if(p.z<=0)continue;const d=(p.x-x)**2+(p.y-y)**2;if(d<bestD){bestD=d;best=t.id}}
+ if(best>=0&&bestD<Math.pow(Math.min(w,h)*.075,2)){selectedTile=best;updateTilePanel();drawGlobe()}
+}
+let pointerMoved=false,spinV=0,tiltV=0,inertiaFrame=0;
+function glideGlobe(){
+ if(Math.abs(spinV)+Math.abs(tiltV)<.00025){spinV=0;tiltV=0;inertiaFrame=0;return}
+ rotation+=spinV;tilt=Math.max(-.9,Math.min(.9,tilt+tiltV));spinV*=.94;tiltV*=.94;drawGlobe();
+ inertiaFrame=requestAnimationFrame(glideGlobe);
+}
+canvas.addEventListener('pointerdown',e=>{dragging=true;pointerMoved=false;spinV=0;tiltV=0;if(inertiaFrame){cancelAnimationFrame(inertiaFrame);inertiaFrame=0}lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)pointerMoved=true;rotation+=dx*.008;tilt=Math.max(-.9,Math.min(.9,tilt+dy*.005));spinV=dx*.0011;tiltV=dy*.00065;lastX=e.clientX;lastY=e.clientY;drawGlobe()});
+canvas.addEventListener('pointerup',e=>{if(dragging){dragging=false;if(!pointerMoved)selectNearestTile(e.clientX,e.clientY);else if(!inertiaFrame)inertiaFrame=requestAnimationFrame(glideGlobe)}});
+canvas.addEventListener('pointercancel',()=>{dragging=false;pointerMoved=false;spinV=0;tiltV=0});
+document.querySelector('#buyTile').addEventListener('click',()=>{
+ if(state.ownedTiles.includes(selectedTile)||state.money<TILE_PRICE)return;
+ state.money-=TILE_PRICE;state.ownedTiles.push(selectedTile);persist();
+ document.querySelector('#quizResult').textContent='Kupiono teren '+(selectedTile+1)+'! Twoje państwo ma teraz '+state.ownedTiles.length+' pól.';
+});
+document.querySelector('#zoomIn').onclick=()=>{zoom=Math.min(1.7,zoom+.12);drawGlobe()};
+document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.75,zoom-.12);drawGlobe()};
+document.querySelector('#resetMap').onclick=()=>{zoom=1;rotation=0;tilt=0;drawGlobe()};
+ document.querySelector('#homeMap').onclick=()=>{const capital=tiles.find(t=>t.id===state.ownedTiles[0]);if(capital){rotation=-(capital.lon*Math.PI/180);tilt=capital.lat*Math.PI/180;zoom=1.25;drawGlobe()}};
+window.addEventListener('resize',drawGlobe);
+render();drawGlobe();updateTilePanel();pickQuestion();
+</script><script src="https://sdk.appwrite.io/web/30.1.0/sdk.min.js"></script><script src="multiplayer.js"></script></body></html>);
+ document.querySelector('#tileHint').textContent=owned?'To pole należy już do Twojego państwa.':(state.money<TILE_PRICE?'Zdobądź pieniądze w quizie, aby kupić to pole.':'Kliknij przycisk, aby dodać to pole do swojego państwa.');
+}
+function drawTiles(){
+ tileLayer.innerHTML='';
+ const cell=24,ox=90,oy=52,size=19;
+ for(let y=0;y<14;y++)for(let x=0;x<30;x++)if(isLand(x,y)){
+  const key=x+'-'+y,owned=state.ownedTiles.includes(key),selected=key===selectedTile;
+  const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  r.setAttribute('x',ox+x*cell);r.setAttribute('y',oy+y*cell);r.setAttribute('width',size);r.setAttribute('height',size);r.setAttribute('rx','3');
+  r.setAttribute('fill',owned?'#37c7a0':'#668b9e');r.setAttribute('stroke',selected?'#ffe08a':(owned?'#b8ffe6':'#b4d3e2'));r.setAttribute('stroke-width',selected?'3':'1.1');r.setAttribute('opacity',owned?'1':'.82');
+  r.style.cursor='pointer';r.style.filter=selected?'drop-shadow(0 0 7px #ffe08a)':'drop-shadow(0 1px 2px #001)';
+  r.addEventListener('click',()=>{selectedTile=key;updateTilePanel();drawTiles();});
+  tileLayer.appendChild(r);
+ }
+}
+document.querySelector('#buyTile').addEventListener('click',()=>{
+ if(state.ownedTiles.includes(selectedTile)||state.money<TILE_PRICE)return;
+ state.money-=TILE_PRICE;state.ownedTiles.push(selectedTile);persist();
+ document.querySelector('#quizResult').textContent='Kupiono '+tileName(selectedTile)+'! Twoje państwo powiększyło się o jedno pole.';
+});
+
+const svg=document.querySelector('.mapbox svg');function setZoom(){svg.style.transform='scale('+zoom+')';svg.style.transformOrigin='center'}document.querySelector('#zoomIn').onclick=()=>{zoom=Math.min(1.5,zoom+.1);setZoom()};document.querySelector('#zoomOut').onclick=()=>{zoom=Math.max(.8,zoom-.1);setZoom()};document.querySelector('#resetMap').onclick=()=>{zoom=1;setZoom()};
+render();drawTiles();updateTilePanel();pickQuestion();
+</script></body></html>));
  document.querySelector('#tileHint').textContent=owned?'To pole należy już do Twojego państwa.':(state.money<TILE_PRICE?'Zdobądź pieniądze w quizie.':'Wybrane pole czeka na zakup.');
 }
 function selectNearestTile(clientX,clientY){
