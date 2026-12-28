@@ -300,15 +300,20 @@ function drawGlobe(){
  ctx.strokeStyle='#78d5ff88';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
 }
 function updateTilePanel(){
- const t=tiles[selectedTile],owned=state.ownedTiles.includes(selectedTile);
+ const t=tiles[selectedTile],owned=state.ownedTiles.includes(selectedTile)||onlineOwned.has(selectedTile);
  document.querySelector('#countryName').textContent='Teren '+(selectedTile+1)+' / '+TILE_COUNT;
  document.querySelector('#countryFlag').textContent=owned?'🟩':'🟦';
  document.querySelector('#regionStatus').textContent=owned?'Twoje terytorium':'Wolny teren';
  document.querySelector('#regionStatus').className=owned?'good':'gold';
  const b=document.querySelector('#buyTile');
  b.disabled=owned||state.money<TILE_PRICE;
- const mb=document.querySelector('#mapBuyTile');if(mb){mb.disabled=owned||state.money<TILE_PRICE;mb.textContent=owned?'✓ To pole jest Twoje':'🛒 Kup zaznaczone pole za 100 000 
  b.textContent=owned?'✓ To pole jest Twoje':(state.money<TILE_PRICE?'Za mało pieniędzy':'🛒 Kup teren — 100 000 $');
+ const mb=document.querySelector('#mapBuyTile');
+ if(mb){mb.disabled=owned||state.money<TILE_PRICE;mb.textContent=owned?'✓ To pole jest Twoje':(state.money<TILE_PRICE?'Za mało pieniędzy':'🛒 Kup zaznaczone pole za 100 000 $');}
+ const mn=document.querySelector('#mapTileName');if(mn)mn.textContent='Pole '+(selectedTile+1)+' / '+TILE_COUNT;
+ const ms=document.querySelector('#mapTileStatus');if(ms)ms.textContent=owned?'Twoje terytorium':'Wolny teren';
+ const mf=document.querySelector('#mapTileFlag');if(mf)mf.textContent=owned?'🟩':'🟦';
+ const mh=document.querySelector('#mapTileHint');if(mh)mh.textContent=owned?'To pole należy do Twojego państwa.':(state.money<TILE_PRICE?'Zdobądź więcej pieniędzy w quizie lub pożyczce.':'Zaznaczono pole. Możesz je kupić.');
  document.querySelector('#tileHint').textContent=owned?'To pole należy już do Twojego państwa.':(state.money<TILE_PRICE?'Zdobądź pieniądze w quizie.':'Wybrane pole czeka na zakup.');
 }
 function selectNearestTile(clientX,clientY){
