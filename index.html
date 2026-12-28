@@ -129,7 +129,9 @@ const state={
  ownedTiles:Array.isArray(previous.ownedTiles)&&previous.ownedTiles.length&&typeof previous.ownedTiles[0]==='number'?previous.ownedTiles:[],
  answered:Array.isArray(previous.answered)?previous.answered:[],
  debt:Number(previous.debt)||0,
- clan:previous.clan||''
+ clan:previous.clan||'',
+ armyPoints:Number(previous.armyPoints)||0,
+ armyLog:Array.isArray(previous.armyLog)?previous.armyLog:[]
 };
 // Jednorazowe wyzerowanie starych numerów pól po zmianie siatki.
 if(localStorage.getItem('atlasGridVersion')!=='2'){
@@ -423,6 +425,16 @@ async function atlasRenderWars(){
   const others=nations.filter(n=>atlasUser&&n.ownerId!==atlasUser.$id);
   const target=others.map(n=>'<option value="'+atlasEsc(n.ownerId)+'">'+atlasEsc(n.nationName)+'</option>').join('');
   document.querySelector('#atlasWarsRows').innerHTML='<h3>Wypowiedz wojnę</h3><select id="atlasWarTarget" style="width:100%;padding:11px;border-radius:9px;background:#06172b;color:white;border:1px solid #245078;margin:5px 0 10px">'+(target||'<option value="">Brak innych państw</option>')+'</select><button id="atlasDeclareWar" '+(!atlasUser||!others.length?'disabled':'')+'>⚔️ Wypowiedz wojnę</button><p id="atlasWarMessage" class="muted"></p><h3 style="margin-top:20px">Aktywne i zakończone konflikty</h3>'+(wars.length?wars.map(w=>'<div style="padding:10px;border-bottom:1px solid #245078"><b>'+atlasEsc(w.attackerName)+' ⚔️ '+atlasEsc(w.defenderName)+'</b><div class="muted">Status: '+atlasEsc(w.status)+' • '+new Date(w.createdAt).toLocaleString('pl-PL')+'</div>'+(atlasUser&&(w.attackerId===atlasUser.$id||w.defenderId===atlasUser.$id)&&w.status==='active'?'<button data-endwar="'+atlasEsc(w.$id)+'" style="margin-top:7px">Zakończ konflikt</button>':'')+'</div>').join(''):'<p class="muted">Nie ma jeszcze konfliktów.</p>');
+  const armyPanel=document.createElement('div');
+  armyPanel.className='panel';
+  armyPanel.style.marginTop='14px';
+  armyPanel.innerHTML='<h3>🪖 Wojsko i punkty siły</h3><p>Twoje punkty wojska: <b id="armyPointsCount" class="gold">'+Number(state.armyPoints||0).toLocaleString('pl-PL')+'</b></p><p class="muted">Kup 10 punktów siły za 10 000 $. Aby wysłać atak, najpierw wypowiedz wojnę wybranemu państwu.</p><button id="buyArmyPoints">➕ Kup 10 punktów — 10 000 $</button> <button id="sendArmyAttack">⚔️ Wyślij 10 punktów do ataku</button><p id="armyActionStatus" class="muted"></p><div id="armyLogRows"></div>';
+  document.querySelector('#atlasWarsRows').appendChild(armyPanel);
+  const logBox=armyPanel.querySelector('#armyLogRows');
+  const paintArmyLog=()=>{logBox.innerHTML='<h3 style="margin-top:14px">📜 Ostatnie rozkazy</h3>'+(state.armyLog.length?state.armyLog.slice(-8).reverse().map(x=>'<p class="muted">⚔️ '+atlasEsc(x.target)+' — wysłano '+Number(x.points)+' pkt. ('+atlasEsc(x.date)+')</p>').join(''):'<p class="muted">Nie wydano jeszcze rozkazów.</p>')};
+  paintArmyLog();
+  armyPanel.querySelector('#buyArmyPoints').onclick=()=>{if(state.money<10000){armyPanel.querySelector('#armyActionStatus').textContent='Za mało dolarów. Potrzebujesz 10 000 $.';return}state.money-=10000;state.armyPoints=Number(state.armyPoints||0)+10;persist();armyPanel.querySelector('#armyPointsCount').textContent=state.armyPoints.toLocaleString('pl-PL');armyPanel.querySelector('#armyActionStatus').textContent='Kupiono 10 punktów wojska!';atlasNotify('Kupiono 10 punktów wojska.','ok')};
+  armyPanel.querySelector('#sendArmyAttack').onclick=async()=>{try{if(!atlasUser)throw new Error('Zaloguj się do wspólnego świata.');const targetId=document.querySelector('#atlasWarTarget').value;const targetNation=nations.find(n=>n.ownerId===targetId);if(!targetNation)throw new Error('Wybierz państwo przeciwnika.');if(state.armyPoints<10)throw new Error('Potrzebujesz co najmniej 10 punktów wojska.');const active=wars.some(x=>x.status==='active'&&((x.attackerId===atlasUser.$id&&x.defenderId===targetId)||(x.attackerId===targetId&&x.defenderId===atlasUser.$id)));if(!active)throw new Error('Najpierw wypowiedz wojnę temu państwu.');state.armyPoints-=10;state.armyLog.push({target:targetNation.nationName,points:10,date:new Date().toLocaleString('pl-PL')});persist();armyPanel.querySelector('#armyPointsCount').textContent=state.armyPoints.toLocaleString('pl-PL');armyPanel.querySelector('#armyActionStatus').textContent='Rozkaz zapisany: 10 punktów siły wysłano przeciwko '+targetNation.nationName+'.';paintArmyLog();atlasNotify('Wysłano rozkaz ataku.','ok')}catch(e){armyPanel.querySelector('#armyActionStatus').textContent=e.message;atlasNotify(e.message,'bad')}};
   document.querySelector('#atlasDeclareWar').onclick=async()=>{try{if(!atlasUser)throw new Error('Zaloguj się i dołącz do gry.');await atlasApi('declareWar',{defenderId:document.querySelector('#atlasWarTarget').value});atlasRenderWars()}catch(e){document.querySelector('#atlasWarMessage').textContent=e.message}};
   document.querySelectorAll('[data-endwar]').forEach(b=>b.onclick=async()=>{try{await atlasApi('endWar',{warId:b.dataset.endwar});atlasRenderWars()}catch(e){document.querySelector('#atlasWarMessage').textContent=e.message}});
  }catch(e){document.querySelector('#atlasWarsRows').textContent='Nie udało się pobrać wojen: '+e.message}
