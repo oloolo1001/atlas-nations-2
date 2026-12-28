@@ -239,24 +239,9 @@ function drawGlobe(){
  // Pola jako małe czworokąty rozmieszczone na lądach
  const visible=[];
  for(const t of tiles){const p=project(t.lon,t.lat,w,h);if(p.z>0)visible.push({t,p})}
- // Zachowujemy dotychczasowy wygląd całego globusa. Dodatkowe rozdzielanie
- // stosujemy wyłącznie w wąskim obszarze samego górnego bieguna.
- const priority=[...visible].sort((a,b)=>{
-  const ap=(a.t.id===selectedTile?100000:0)+(state.ownedTiles.includes(a.t.id)||onlineOwned.has(a.t.id)?10000:0)+a.p.z;
-  const bp=(b.t.id===selectedTile?100000:0)+(state.ownedTiles.includes(b.t.id)||onlineOwned.has(b.t.id)?10000:0)+b.p.z;
-  return bp-ap;
- });
- const spaced=[],upper=[];
- for(const item of priority){
-  if(item.p.y<cy-R*.72){
-   if(upper.every(q=>Math.hypot(q.p.x-item.p.x,q.p.y-item.p.y)>=20))upper.push(item);
-  }else{
-   spaced.push(item);
-  }
- }
- spaced.push(...upper);
- spaced.sort((a,b)=>a.p.z-b.p.z);
- for(const item of spaced){
+ // Oryginalne wyświetlanie wszystkich widocznych pól — kwadraty 0,5 cm.
+ visible.sort((a,b)=>a.p.z-b.p.z);
+ for(const item of visible){
   const t=item.t,p=item.p;
   const key=t.id,owned=state.ownedTiles.includes(key)||onlineOwned.has(key),selected=key===selectedTile;
   // Kwadraty pól mają stały rozmiar ekranowy: około 0,5 cm na typowym telefonie.
