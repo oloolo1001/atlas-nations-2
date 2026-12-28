@@ -201,10 +201,10 @@ function insidePoly(lon,lat,poly){
 }
 function onLand(lon,lat){return landPolygons.some(p=>insidePoly(lon,lat,p))}
 const candidates=[];
-for(let lat=82;lat>=-58;lat-=4.5)for(let lon=-178;lon<=178;lon+=4.5){
+for(let lat=82;lat>=-58;lat-=3)for(let lon=-178;lon<=178;lon+=3){
  if(onLand(lon,lat))candidates.push({lon,lat});
 }
-const TILE_COUNT=Math.min(700,candidates.length);
+const TILE_COUNT=Math.min(1400,candidates.length);
 const tiles=[];
 for(let i=0;i<TILE_COUNT;i++){
  const idx=Math.floor(i*(candidates.length-1)/(TILE_COUNT-1));
