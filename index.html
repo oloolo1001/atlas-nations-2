@@ -692,8 +692,19 @@ function atlasAccountMarkup(){
  return '<div class="panel" style="margin:12px 0"><h3>🔐 Konto gracza</h3><label>E-mail</label><input id="atlasEmail" type="email" placeholder="twoj@email.pl"><label>Hasło</label><input id="atlasPassword" type="password" placeholder="Minimum 8 znaków"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="atlasLogin">Zaloguj</button><button id="atlasSignup">Utwórz konto</button><button id="atlasRecovery">Odzyskaj hasło</button><button id="atlasLogout" class="hidden">Wyloguj</button></div><p id="atlasAuthStatus" class="muted">Zaloguj się lub utwórz konto, aby dołączyć do wspólnego świata.</p></div><div class="panel" style="margin:12px 0"><h3>🚩 Państwo w multiplayerze</h3><label>Nazwa państwa</label><input id="atlasNationName" maxlength="64" placeholder="Nazwa państwa"><label>Prezydent</label><input id="atlasPresident" maxlength="64" placeholder="Imię prezydenta"><label>Kolor państwa</label><input id="atlasColor" type="color" value="'+state.nationColor+'" style="height:44px"><button id="atlasJoin">🌍 Dołącz / zsynchronizuj państwo</button><p class="muted">Twoja obecna gra i zapis lokalny pozostają zachowane.</p></div>';
 }
 async function atlasLoadUser(){
- try{atlasUser=await atlasAccount.get();document.querySelector('#atlasAuthStatus').textContent='Zalogowano: '+atlasUser.email;document.querySelector('#atlasLogout').classList.remove('hidden');}
- catch(e){atlasUser=null;const st=document.querySelector('#atlasAuthStatus');if(st)st.textContent='Nie jesteś zalogowany.'}
+ try{
+  atlasUser=await atlasAccount.get();
+  const status=document.querySelector('#atlasAuthStatus');
+  if(status)status.textContent='';
+  const logout=document.querySelector('#atlasLogout');
+  if(logout)logout.classList.remove('hidden');
+  return atlasUser;
+ }catch(e){
+  atlasUser=null;
+  const status=document.querySelector('#atlasAuthStatus');
+  if(status)status.textContent='Nie jesteś zalogowany.';
+  return null;
+ }
 }
 async function atlasJoin(){
  if(!atlasUser)throw new Error('Najpierw zaloguj się lub utwórz konto.');
@@ -819,8 +830,19 @@ function atlasAccountMarkup(){
  return '<div class="panel" style="margin:12px 0"><h3>🔐 Konto gracza</h3><label>E-mail</label><input id="atlasEmail" type="email" placeholder="twoj@email.pl"><label>Hasło</label><input id="atlasPassword" type="password" placeholder="Minimum 8 znaków"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="atlasLogin">Zaloguj</button><button id="atlasSignup">Utwórz konto</button><button id="atlasRecovery">Odzyskaj hasło</button><button id="atlasLogout" class="hidden">Wyloguj</button></div><p id="atlasAuthStatus" class="muted">Zaloguj się lub utwórz konto, aby dołączyć do wspólnego świata.</p></div><div class="panel" style="margin:12px 0"><h3>🚩 Państwo w multiplayerze</h3><label>Nazwa państwa</label><input id="atlasNationName" maxlength="64" placeholder="Nazwa państwa"><label>Prezydent</label><input id="atlasPresident" maxlength="64" placeholder="Imię prezydenta"><label>Kolor państwa</label><input id="atlasColor" type="color" value="'+state.nationColor+'" style="height:44px"><button id="atlasJoin">🌍 Dołącz / zsynchronizuj państwo</button><p class="muted">Twoja obecna gra i zapis lokalny pozostają zachowane.</p></div>';
 }
 async function atlasLoadUser(){
- try{atlasUser=await atlasAccount.get();document.querySelector('#atlasAuthStatus').textContent='Zalogowano: '+atlasUser.email;document.querySelector('#atlasLogout').classList.remove('hidden');}
- catch(e){atlasUser=null;const st=document.querySelector('#atlasAuthStatus');if(st)st.textContent='Nie jesteś zalogowany.'}
+ try{
+  atlasUser=await atlasAccount.get();
+  const status=document.querySelector('#atlasAuthStatus');
+  if(status)status.textContent='';
+  const logout=document.querySelector('#atlasLogout');
+  if(logout)logout.classList.remove('hidden');
+  return atlasUser;
+ }catch(e){
+  atlasUser=null;
+  const status=document.querySelector('#atlasAuthStatus');
+  if(status)status.textContent='Nie jesteś zalogowany.';
+  return null;
+ }
 }
 async function atlasJoin(){
  if(!atlasUser)throw new Error('Najpierw zaloguj się lub utwórz konto.');
@@ -1069,8 +1091,19 @@ function atlasAccountMarkup(){
  return auth+'<div class="panel" style="margin:12px 0"><h3>🚩 Państwo w multiplayerze</h3><label>Nazwa państwa</label><input id="atlasNationName" maxlength="64" placeholder="Nazwa państwa" value="'+atlasEsc(state.nation)+'"><label>Prezydent</label><input id="atlasPresident" maxlength="64" placeholder="Imię prezydenta" value="'+atlasEsc(state.president)+'"><label>Kolor państwa</label><input id="atlasColor" type="color" value="'+state.nationColor+'" style="height:44px"><button id="atlasJoin">🌍 Dołącz / zsynchronizuj państwo</button><p class="muted">Jedno logowanie działa we wszystkich zakładkach.</p></div>';
 }
 async function atlasLoadUser(){
- try{atlasUser=await atlasAccount.get();document.querySelector('#atlasAuthStatus').textContent='Zalogowano: '+atlasUser.email;document.querySelector('#atlasLogout').classList.remove('hidden');}
- catch(e){atlasUser=null;const st=document.querySelector('#atlasAuthStatus');if(st)st.textContent='Nie jesteś zalogowany.'}
+ try{
+  atlasUser=await atlasAccount.get();
+  const status=document.querySelector('#atlasAuthStatus');
+  if(status)status.textContent='';
+  const logout=document.querySelector('#atlasLogout');
+  if(logout)logout.classList.remove('hidden');
+  return atlasUser;
+ }catch(e){
+  atlasUser=null;
+  const status=document.querySelector('#atlasAuthStatus');
+  if(status)status.textContent='Nie jesteś zalogowany.';
+  return null;
+ }
 }
 async function atlasJoin(){
  if(!atlasUser)throw new Error('Najpierw zaloguj się lub utwórz konto.');
