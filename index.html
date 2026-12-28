@@ -180,7 +180,16 @@ function show(page){
  const inp=document.querySelector('#newNation');
  if(inp){inp.value=state.nation;document.querySelector('#saveNation').onclick=()=>{let n=inp.value.trim();if(n){state.nation=n;persist();show('nation')}}}
 }
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+document.querySelectorAll('[data-page]').forEach(b=>{
+ b.addEventListener('click',e=>{e.preventDefault();try{show(b.dataset.page);window.scrollTo({top:0,behavior:'smooth'});}catch(err){console.error('Atlas navigation:',err);const box=document.querySelector('#otherPage');if(box){box.classList.remove('hidden');box.textContent='Nie udało się otworzyć zakładki: '+(err.message||err);}});
+});
+});
+// Obsługa awaryjna nawigacji także dla górnego menu na telefonach.
+document.querySelector('nav').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-page]');if(!b)return;
+ e.preventDefault();try{show(b.dataset.page);document.querySelectorAll('nav button[data-page]').forEach(x=>x.classList.toggle('active',x===b));}
+ catch(err){console.error('Atlas nav:',err);}
+});
 
 // Przybliżone kontury lądów. Na globusie znajduje się dokładnie 1400 osobnych pól.
 const landPolygons=[
