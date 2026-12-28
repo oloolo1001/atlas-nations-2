@@ -219,6 +219,7 @@ function project(lon,lat,w,h){
  const z=Math.cos(P)*Math.cos(L)*Math.cos(tilt)+Math.sin(P)*Math.sin(tilt);
  return {x:w/2+x*Math.min(w,h)*.39*zoom,y:h/2-y*Math.min(w,h)*.39*zoom,z};
 }
+const onlineOwned=new Map();
 function drawGlobe(){
  if(!canvas)return;
  const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
@@ -315,7 +316,6 @@ document.querySelector('#resetMap').onclick=()=>{zoom=1;rotation=0;tilt=0;drawGl
 window.addEventListener('resize',drawGlobe);
 render();drawGlobe();updateTilePanel();pickQuestion();
 
-const onlineOwned=new Map();
 let atlasClient=null,atlasAccount=null,atlasFunctions=null,atlasUser=null,atlasNation=null;
 function atlasInit(){
  if(!window.Appwrite){console.warn('Nie udało się załadować Appwrite SDK');return false}
@@ -353,7 +353,7 @@ async function atlasRenderRanking(){
  await atlasLoadUser();
  const email=document.querySelector('#atlasEmail'),pass=document.querySelector('#atlasPassword');
  document.querySelector('#atlasLogin').onclick=async()=>{try{await atlasAccount.createEmailPasswordSession(email.value,pass.value);await atlasLoadUser();await atlasJoin();atlasRenderRanking()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
- document.querySelector('#atlasSignup').onclick=async()=>{try{await atlasAccount.create(Appwrite.ID.unique(),email.value,email.value,pass.value);await atlasAccount.createEmailPasswordSession(email.value,pass.value);await atlasLoadUser();await atlasJoin();atlasRenderRanking()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
+ document.querySelector('#atlasSignup').onclick=async()=>{try{await atlasAccount.create(Appwrite.ID.unique(),email.value,pass.value);await atlasAccount.createEmailPasswordSession(email.value,pass.value);await atlasLoadUser();await atlasJoin();atlasRenderRanking()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
  document.querySelector('#atlasLogout').onclick=async()=>{try{await atlasAccount.deleteSession('current');atlasUser=null;atlasNation=null;atlasRenderRanking()}catch(e){}};
  document.querySelector('#atlasJoin').onclick=async()=>{try{await atlasJoin();await atlasRenderRanking()}catch(e){document.querySelector('#atlasAuthStatus').textContent=e.message}};
  try{const r=await atlasApi('leaderboard');const rows=r.nations||[];document.querySelector('#atlasRankingRows').innerHTML='<h3>🌐 Państwa graczy ('+rows.length+')</h3>'+(rows.length?rows.map((n,i)=>'<div style="display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #245078"><b class="gold">#'+(i+1)+'</b><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+n.color+'"></span><div style="flex:1"><b>'+atlasEsc(n.nationName)+'</b><div class="muted">Prezydent: '+atlasEsc(n.president)+' • '+n.tilesCount+' pól</div></div></div>').join(''):'<p class="muted">Nie ma jeszcze zarejestrowanych państw. Dołącz jako pierwszy!</p>');}
