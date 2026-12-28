@@ -342,7 +342,7 @@ async function atlasJoin(){
  if(!atlasUser)throw new Error('Najpierw zaloguj się lub utwórz konto.');
  const nm=document.querySelector('#atlasNationName').value.trim()||state.nation;
  const pr=document.querySelector('#atlasPresident').value.trim()||state.president||atlasUser.name||'Gracz';
- if(!nm)throw new Error('Najpierw wpisz nazwę państwa w zakładce „Moje państwo” lub tutaj.');
+ 
  const result=await atlasApi('register',{nationName:nm,president:pr,color:document.querySelector('#atlasColor').value||state.nationColor,balance:state.money,legacyTiles:state.ownedTiles});
  atlasNation=result.nation;state.nation=atlasNation.nationName;state.president=atlasNation.president;state.nationColor=atlasNation.color;state.money=Number(atlasNation.balance);persist();
  document.querySelector('#atlasAuthStatus').textContent='Państwo połączone ze wspólnym światem: '+state.nation;
