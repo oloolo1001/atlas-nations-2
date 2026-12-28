@@ -239,22 +239,24 @@ function drawGlobe(){
  // Pola jako małe czworokąty rozmieszczone na lądach
  const visible=[];
  for(const t of tiles){const p=project(t.lon,t.lat,w,h);if(p.z>0)visible.push({t,p})}
- // Kwadraty zachowują rozmiar 0,5 cm. Korekta odstępów działa tylko
- // przy samym górnym brzegu globusa, gdzie pola zbiegają się w jednym punkcie.
+ // Kwadraty zachowują rozmiar 0,5 cm. Odstępy korygujemy wyłącznie
+ // w górnym obszarze globusa, gdzie projekcja mocno ściska pola.
  const priority=[...visible].sort((a,b)=>{
   const ap=(a.t.id===selectedTile?100000:0)+(state.ownedTiles.includes(a.t.id)||onlineOwned.has(a.t.id)?10000:0)+a.p.z;
   const bp=(b.t.id===selectedTile?100000:0)+(state.ownedTiles.includes(b.t.id)||onlineOwned.has(b.t.id)?10000:0)+b.p.z;
   return bp-ap;
  });
- const spaced=[],upper=[];
- for(const item of priority){
-  if(item.p.y<cy-R*.72){
-   if(upper.every(q=>Math.abs(q.p.x-item.p.x)>=20||Math.abs(q.p.y-item.p.y)>=20))upper.push(item);
-  }else{
-   spaced.push(item);
-  }
+ const topLimit=cy-R*.58,upper=priority.filter(item=>item.p.y<topLimit),lower=priority.filter(item=>item.p.y>=topLimit);
+ const spaced=[];
+ for(const item of upper){
+  if(spaced.every(q=>Math.abs(q.p.x-item.p.x)>=20||Math.abs(q.p.y-item.p.y)>=20))spaced.push(item);
  }
- spaced.push(...upper);
+ // Zwykłe pola poza górnym obszarem pozostają bez zmian, poza tymi,
+ // które fizycznie weszłyby na kwadraciki górnego brzegu.
+ for(const item of lower){
+  const overlapsTop=spaced.some(q=>Math.abs(q.p.x-item.p.x)<20&&Math.abs(q.p.y-item.p.y)<20);
+  if(!overlapsTop)spaced.push(item);
+ }
  spaced.sort((a,b)=>a.p.z-b.p.z);
  for(const item of spaced){
   const t=item.t,p=item.p;
